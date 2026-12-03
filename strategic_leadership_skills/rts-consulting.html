@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>03 · RTS & 4X Strategy in Enterprise Execution | Strategic Leadership &amp; Executive Playbook</title>
+
+    <script>
+        document.documentElement.className = 'js';
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- KaTeX for Fast & Reliable Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
+    <style>
+        :root {
+            --bg-primary: #FAF9F6;
+            --bg-surface: #F1EFEA;
+            --border-subtle: #DFDDD6;
+            --text-muted: #5C5B57;
+            --text-primary: #1F1E1C;
+            --accent-primary: #121110;
+        }
+
+        /* Base Reset & Academic Layout */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Typography Hierarchy */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Newsreader', 'Georgia', serif;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+        }
+
+        h1 {
+            font-size: clamp(2.25rem, 5vw, 3.25rem);
+            margin-bottom: 1.25rem;
+        }
+
+        h2 {
+            font-size: clamp(1.6rem, 3vw, 2.25rem);
+            margin-top: 3.5rem;
+            margin-bottom: 1.25rem;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 2rem;
+            scroll-margin-top: 5rem;
+        }
+
+        h2:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        h3 {
+            font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+            margin-top: 2rem;
+            margin-bottom: 0.85rem;
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            color: var(--text-primary);
+        }
+
+        p.sub,
+        p.lead {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 52rem;
+            line-height: 1.7;
+        }
+
+        p.act {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        ul,
+        ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.88em;
+            background: var(--bg-surface);
+            padding: 0.15rem 0.4rem;
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* Text Links & Interactive States */
+        a {
+            color: var(--text-primary);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border-subtle);
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        a:hover {
+            border-bottom-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Container & Layout */
+        .wrap {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .page-grid {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 3.5rem;
+            padding: 4rem 0 6rem;
+        }
+
+        /* Header Navigation */
+        header.nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1.1rem 0;
+        }
+
+        header.nav .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        a.brand {
+            font-family: 'Newsreader', 'Georgia', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: none;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.1rem;
+            height: 2.1rem;
+            background-color: var(--accent-primary);
+            color: var(--bg-primary);
+            font-family: 'Newsreader', serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border-radius: 2px;
+        }
+
+        ul.menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+        ul.menu li {
+            position: relative;
+            margin-bottom: 0;
+        }
+
+        ul.menu a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            border-bottom: none;
+        }
+
+        ul.menu a:hover,
+        ul.menu a.active {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        ul.menu button {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0;
+        }
+
+        ul.menu button:hover {
+            color: var(--accent-primary);
+        }
+
+        .drop {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 0.75rem 0;
+            min-width: 260px;
+            box-shadow: none;
+            z-index: 10;
+        }
+
+        li:hover .drop,
+        li:focus-within .drop {
+            display: block;
+        }
+
+        .drop a {
+            display: block;
+            padding: 0.5rem 1.25rem;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            border-bottom: none;
+        }
+
+        .drop a:hover {
+            background-color: var(--bg-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Buttons & CTA */
+        .btn,
+        a.cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.7rem 1.4rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 2px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        a.cta {
+            background-color: var(--accent-primary);
+            color: var(--bg-primary);
+            border: 1px solid var(--accent-primary);
+        }
+
+        a.cta:hover {
+            background-color: var(--bg-surface);
+            color: var(--accent-primary);
+            border: 1px solid var(--accent-primary);
+        }
+
+        /* Sidebar Navigation / TOC */
+        aside.sidebar-toc {
+            position: sticky;
+            top: 5.5rem;
+            height: fit-content;
+        }
+
+        .sidebar-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .toc-menu {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc-menu li {
+            margin-bottom: 0.75rem;
+        }
+
+        .toc-link {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            border-bottom: none;
+            display: block;
+            line-height: 1.4;
+        }
+
+        .toc-link:hover,
+        .toc-link.active {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        /* Main Article Content */
+        .hero-banner {
+            margin-bottom: 3rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.3rem 0.75rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Hero Split Layout */
+        .hero-split {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        @media (max-width: 820px) {
+            .hero-split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Doodle Container Card */
+        .hero-doodle-canvas {
+            background: #F1EFEA;
+            border: 1px solid #DFDDD6;
+            border-radius: 6px;
+            padding: 1.25rem 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 270px;
+        }
+
+        .doodle-caption {
+            margin-top: 0.65rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.72rem;
+            color: #5C5B57;
+            letter-spacing: 0.02em;
+            text-align: center;
+        }
+
+        /* Doodle Animations */
+        .svg-flow-line {
+            stroke-dasharray: 6 4;
+            animation: dashFlow 2.2s linear infinite;
+        }
+
+        .svg-node-pulse {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: nodePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dashFlow {
+            to {
+                stroke-dashoffset: -20;
+            }
+        }
+
+        @keyframes nodePulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                stroke-width: 2;
+            }
+
+            50% {
+                transform: scale(1.28);
+                stroke-width: 2.6;
+            }
+        }
+
+        /* Table Styling - Warm Academic Zero Blue */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin: 2rem 0;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-primary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        thead {
+            background-color: var(--bg-surface);
+            border-bottom: 2px solid var(--border-subtle);
+        }
+
+        th {
+            padding: 1rem 1.1rem;
+            font-family: 'Newsreader', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        td {
+            padding: 1rem 1.1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            vertical-align: top;
+            line-height: 1.55;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg-surface);
+        }
+
+        /* Callout & Detail Boxes */
+        .callout {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-primary);
+            padding: 1.75rem;
+            margin: 2rem 0;
+        }
+
+        .callout-translation {
+            border-left-color: #C98A1C;
+            background-color: #FDF9F3;
+        }
+
+        .callout-rule {
+            border-left-color: #2D6A4F;
+            background-color: #F6F9F7;
+        }
+
+        .callout-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.65rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Case & Archetype Cards Layout */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .case-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+            margin: 2rem 0;
+        }
+
+        .card,
+        .case-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 1.75rem;
+            position: relative;
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .card:hover,
+        .case-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        .badge-tag {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            padding: 0.2rem 0.55rem;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+
+        .card h3,
+        .case-card h3 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p,
+        .case-card .case-body {
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: var(--text-primary);
+        }
+
+        .card-meta,
+        .case-strategy {
+            margin-top: 1.25rem;
+            padding-top: 0.85rem;
+            border-top: 1px dashed var(--border-subtle);
+            font-size: 0.88rem;
+            color: var(--text-primary);
+        }
+
+        /* Formula / Strategy Callout Box */
+        .formula-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-primary);
+            padding: 1.75rem;
+            margin: 2rem 0;
+        }
+
+        .formula-label {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Simulator Box */
+        .simulator-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .sim-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .slider-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.35rem;
+        }
+
+        .slider-header label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .slider-val {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        .slider-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: var(--bg-primary);
+            border-radius: 3px;
+            border: 1px solid var(--border-subtle);
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            cursor: pointer;
+        }
+
+        .sim-output {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            padding: 1.5rem;
+        }
+
+        .sim-result-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+            color: var(--text-primary);
+        }
+
+        .sim-stats-grid {
+            display: flex;
+            gap: 1rem;
+            background: var(--bg-surface);
+            padding: 0.75rem;
+            border: 1px solid var(--border-subtle);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        .sim-prescription {
+            margin-top: 1rem;
+            padding-top: 0.85rem;
+            border-top: 1px dashed var(--border-subtle);
+            font-size: 0.88rem;
+        }
+
+        /* Beautiful Mermaid Diagram Container */
+        .bm-diagram {
+            width: 100%;
+            overflow-x: auto;
+            display: flex;
+            justify-content: center;
+            margin: 2.5rem 0;
+            padding: 2rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .bm-diagram svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        footer {
+            padding: 3.5rem 0;
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 900px) {
+            .page-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            aside.sidebar-toc {
+                position: static;
+                margin-bottom: 2rem;
+            }
+
+            .card-grid,
+            .sim-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <!-- Beautiful Mermaid Import Script -->
+    <script type="module">
+        import { renderMermaid, THEMES } from 'https://esm.sh/beautiful-mermaid';
+
+        async function renderAllBeautifulMermaid() {
+            const blocks = document.querySelectorAll('pre.mermaid');
+            for (const block of blocks) {
+                const rawCode = block.textContent.trim();
+                const theme = THEMES['github-light'];
+
+                try {
+                    const svg = await renderMermaid(rawCode, {
+                        ...theme,
+                        font: 'Inter, system-ui, -apple-system, sans-serif',
+                        line: '#5C5B57',
+                        nodeSpacing: 38,
+                        layerSpacing: 58,
+                        padding: 24,
+                        transparent: true
+                    });
+
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'bm-diagram';
+                    wrapper.innerHTML = svg;
+                    block.replaceWith(wrapper);
+                } catch (err) {
+                    console.error('beautiful-mermaid render failed:', err);
+                }
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', renderAllBeautifulMermaid);
+        } else {
+            renderAllBeautifulMermaid();
+        }
+    </script>
+</head>
+
+<body id="top">
+    <!-- Header Navigation -->
+    <header class="nav">
+        <div class="wrap">
+            <a class="brand" href="index.html"><span class="logo">E</span>Executive Playbook</a>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><button type="button" aria-haspopup="true">Chapters ▾</button>
+                    <div class="drop">
+                        <a href="game-diagnostics.html">00 · Game Diagnostics</a>
+                        <a href="mental-model-matrix.html">01 · Mental Model Matrix</a>
+                        <a href="deep-game-theory.html">02 · Deep Game Theory</a>
+                        <a href="rts-consulting.html" class="active">03 · RTS &amp; 4X Strategy</a>
+                        <a href="management-playbooks.html">04 · Management Playbooks A–P</a>
+                        <a href="executive-comms.html">05–06 · Executive Comms</a>
+                        <a href="execution-engine.html">07–08 · Execution Engine</a>
+                    </div>
+                </li>
+                <li><a href="#sec-3-4">Cheat Sheet</a></li>
+                <li><a class="cta" href="index.html#act2">Explore Playbook</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="wrap">
+        <div class="page-grid">
+            <!-- Table of Contents Sidebar -->
+            <aside class="sidebar-toc">
+                <div class="sidebar-title">Section 03 · RTS &amp; 4X Strategy</div>
+                <ul class="toc-menu">
+                    <li><a href="#sec-3-1" class="toc-link">3.1 StarCraft Mechanics</a></li>
+                    <li><a href="#sec-3-1-1" class="toc-link">&nbsp;&nbsp;• Micro vs. Macro APM</a></li>
+                    <li><a href="#sec-3-1-2" class="toc-link">&nbsp;&nbsp;• Supply Blocks</a></li>
+                    <li><a href="#sec-3-1-3" class="toc-link">&nbsp;&nbsp;• Scouting &amp; Fog of War</a></li>
+                    <li><a href="#sec-3-2" class="toc-link">3.2 Civilization 4X Strategy</a></li>
+                    <li><a href="#sec-3-2-1" class="toc-link">&nbsp;&nbsp;• The 4X Lifecycle Loop</a></li>
+                    <li><a href="#sec-3-2-2" class="toc-link">&nbsp;&nbsp;• Win-Condition Alignment</a></li>
+                    <li><a href="#sec-3-2-3" class="toc-link">&nbsp;&nbsp;• Golden Ages &amp; Fatigue</a></li>
+                    <li><a href="#sec-3-3" class="toc-link">3.3 Applied Case Studies</a></li>
+                    <li><a href="#sec-3-4" class="toc-link">3.4 Diagnostic Cheat Sheet</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="content-body">
+                <div class="hero-banner">
+                    <span class="hero-badge">Section 03 · Macro Execution &amp; Strategic Velocity</span>
+                    <h1>RTS &amp; 4X Strategy in Enterprise Execution</h1>
+                    <p class="lead">Corporate execution requires mastering two distinct temporal modes: real-time
+                        tactical velocity (StarCraft RTS mechanics) and multi-quarter empire positioning (Civilization
+                        4X strategy). Executive burnout and organizational stagnation stem directly from applying
+                        tactical micromanagement to macro strategic bottlenecks.</p>
+
+                    <div class="hero-split">
+                        <div class="hero-copy">
+                            <p class="sub">This framework translates high-speed gaming mental models—APM allocation,
+                                supply cap bottlenecks, fog-of-war scouting, 4X lifecycle loops, and golden age
+                                resets—into rigorous tools for corporate VPs, Product/Engineering leads, and Operations
+                                Directors.</p>
+                            <div class="hero-actions">
+                                <a href="#sec-3-1" class="cta">Explore StarCraft Mechanics →</a>
+                                <a href="#sec-3-2" class="btn"
+                                    style="border:1px solid var(--border-subtle); background:var(--bg-surface);">Civilization
+                                    4X Strategy</a>
+                            </div>
+                        </div>
+
+                        <!-- Animated SVG Doodle Column -->
+                        <div class="hero-doodle-canvas">
+                            <svg width="250" height="180" viewBox="0 0 250 180" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" role="img"
+                                aria-label="RTS base building and tech tree doodle">
+                                <!-- Grid lines -->
+                                <line x1="20" y1="30" x2="230" y2="30" stroke="#DFDDD6" stroke-width="1"
+                                    stroke-dasharray="2 2"></line>
+                                <line x1="20" y1="90" x2="230" y2="90" stroke="#DFDDD6" stroke-width="1"
+                                    stroke-dasharray="2 2"></line>
+                                <line x1="20" y1="150" x2="230" y2="150" stroke="#DFDDD6" stroke-width="1"
+                                    stroke-dasharray="2 2"></line>
+
+                                <!-- Macro Base / Command Center -->
+                                <rect x="25" y="70" width="40" height="40" rx="3" fill="#1F1E1C"></rect>
+                                <text x="28" y="94" font-family="Fira Code, monospace" font-size="8" fill="#FAF9F6"
+                                    font-weight="600">MACRO</text>
+
+                                <!-- Worker Flow Lines -->
+                                <path d="M65 82 L 115 50" stroke="#1F1E1C" stroke-width="1.8" fill="none"></path>
+                                <path d="M65 98 L 115 130" stroke="#B84A27" stroke-width="1.8" class="svg-flow-line"
+                                    fill="none"></path>
+
+                                <!-- Supply Depot Node -->
+                                <circle cx="120" cy="50" r="8" fill="#FAF9F6" stroke="#1F1E1C" stroke-width="2">
+                                </circle>
+                                <text x="100" y="36" font-family="Fira Code, monospace" font-size="8"
+                                    fill="#5C5B57">Supply Cap</text>
+
+                                <!-- Tech Tree Node -->
+                                <circle cx="120" cy="130" r="8" fill="#FAF9F6" stroke="#B84A27" stroke-width="2"
+                                    class="svg-node-pulse"></circle>
+                                <text x="102" y="148" font-family="Fira Code, monospace" font-size="8"
+                                    fill="#B84A27">Tech Tree</text>
+
+                                <!-- Output Branches -->
+                                <path d="M128 50 L 185 30" stroke="#2D6A4F" stroke-width="1.6"></path>
+                                <path d="M128 50 L 185 70" stroke="#5C5B57" stroke-width="1.3"></path>
+                                <path d="M128 130 L 185 110" stroke="#C98A1C" stroke-width="1.6"></path>
+                                <path d="M128 130 L 185 150" stroke="#2D6A4F" stroke-width="1.6"></path>
+
+                                <!-- Win Condition Outcomes -->
+                                <rect x="188" y="22" width="48" height="16" rx="2" fill="#E8F3EE" stroke="#2D6A4F">
+                                </rect>
+                                <text x="191" y="33" font-family="Fira Code, monospace" font-size="8"
+                                    fill="#2D6A4F">Throughput</text>
+
+                                <rect x="188" y="62" width="48" height="16" rx="2" fill="#F1EFEA" stroke="#C2BFB6">
+                                </rect>
+                                <text x="194" y="73" font-family="Fira Code, monospace" font-size="8"
+                                    fill="#5C5B57">Scout Fog</text>
+
+                                <rect x="188" y="102" width="48" height="16" rx="2" fill="#FDF4E3" stroke="#C98A1C">
+                                </rect>
+                                <text x="192" y="113" font-family="Fira Code, monospace" font-size="8"
+                                    fill="#9A650D">Golden Age</text>
+
+                                <rect x="188" y="142" width="48" height="16" rx="2" fill="#E8F3EE" stroke="#2D6A4F">
+                                </rect>
+                                <text x="192" y="153" font-family="Fira Code, monospace" font-size="8"
+                                    fill="#2D6A4F">Win Alignment</text>
+                            </svg>
+                            <div class="doodle-caption">Fig 03.1 — RTS macro engine &amp; 4X tech tree topology</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Master Top Diagram -->
+                <section id="sec-3-0">
+                    <h2>03.0 Executive Master Topography: Gaming Mental Models</h2>
+                    <p>The complete enterprise execution engine maps StarCraft tactical mechanics to Civilization
+                        multi-quarter empire strategy.</p>
+
+                    <!-- Zero-Dependency HTML/CSS Master Topography -->
+                    <div
+                        style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:6px; padding:1.35rem; margin:1.25rem 0; font-family:'Inter', sans-serif;">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #DFDDD6; padding-bottom:0.65rem; margin-bottom:1.15rem; font-family:'Fira Code', monospace; font-size:0.74rem; color:#5C5B57;">
+                            <span>MASTER EXECUTION TOPOGRAPHY · DUAL-HORIZON ARCHITECTURE</span>
+                            <span
+                                style="background:#F1EFEA; padding:0.15rem 0.5rem; border:1px solid #DFDDD6; border-radius:3px;">Tactical
+                                → Macro</span>
+                        </div>
+
+                        <!-- Two-Column Architecture Grid -->
+                        <div
+                            style="display:grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap:1.25rem; align-items:stretch;">
+
+                            <!-- Subgraph 1: StarCraft Mechanics -->
+                            <div
+                                style="background:#FAF9F6; border:1.5px solid #DFDDD6; border-radius:6px; padding:1rem;">
+                                <div
+                                    style="font-family:'Fira Code', monospace; font-size:0.74rem; font-weight:600; color:#2D6A4F; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.85rem; padding-bottom:0.45rem; border-bottom:1px solid #DFDDD6;">
+                                    1. StarCraft Mechanics · Tactical Velocity
+                                </div>
+
+                                <!-- Row A1 -> A2 -->
+                                <div
+                                    style="display:grid; grid-template-columns: 1fr auto 1fr; gap:0.5rem; align-items:center; margin-bottom:0.75rem;">
+                                    <div
+                                        style="background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #2D6A4F; border-radius:4px; padding:0.6rem 0.7rem;">
+                                        <div
+                                            style="font-size:0.82rem; font-weight:600; color:#1F1E1C; line-height:1.3;">
+                                            Micro vs. Macro APM</div>
+                                        <div
+                                            style="font-family:'Fira Code', monospace; font-size:0.7rem; color:#5C5B57; margin-top:0.2rem;">
+                                            80% Systems / 20% Fires</div>
+                                    </div>
+                                    <div
+                                        style="font-family:'Fira Code', monospace; font-size:0.9rem; font-weight:600; color:#5C5B57;">
+                                        ⇒</div>
+                                    <div
+                                        style="background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.6rem 0.7rem; position:relative;">
+                                        <div
+                                            style="font-size:0.82rem; font-weight:600; color:#1F1E1C; line-height:1.3;">
+                                            Clearing Cross-Team Blockers</div>
+                                        <div
+                                            style="font-family:'Fira Code', monospace; font-size:0.68rem; color:#2D6A4F; margin-top:0.2rem;">
+                                            Feeds 4X Lifecycle ↗</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row A3 -> A4 -->
+                                <div
+                                    style="display:grid; grid-template-columns: 1fr auto 1fr; gap:0.5rem; align-items:center; margin-bottom:0.75rem;">
+                                    <div
+                                        style="background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #B84A27; border-radius:4px; padding:0.6rem 0.7rem;">
+                                        <div
+                                            style="font-size:0.82rem; font-weight:600; color:#1F1E1C; line-height:1.3;">
+                                            Supply Blocks &amp; Capacity</div>
+                                        <div
+                                            style="font-family:'Fira Code', monospace; font-size:0.7rem; color:#5C5B57; margin-top:0.2rem;">
+                                            Infra Before Unit Intake</div>
+                                    </div>
+                                    <div
+                                        style="font-family:'Fira Code', monospace; font-size:0.9rem; font-weight:600; color:#5C5B57;">
+                                        ⇒</div>
+                                    <div
+                                        style="background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.6rem 0.7rem;">
+                                        <div
+                                            style="font-size:0.82rem; font-weight:600; color:#1F1E1C; line-height:1.3;">
+                                            DevOps / Legal Pipeline Cap</div>
+                                        <div
+                                            style="font-family:'Fira Code', monospace; font-size:0.68rem; color:#B84A27; margin-top:0.2rem;">
+                                            Feeds Debt Reset ↘</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row A5 -> A6 -->
+                                <div
+                                    style="display:grid; grid-template-columns: 1fr auto 1fr; gap:0.5rem; align-items:center;">
+                                    <div
+                                        style="background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #C98A1C; border-radius:4px; padding:0.6rem 0.7rem;">
+                                        <div
+                                            style="font-size:0.82rem; font-weight:600; color:#1F1E1C; line-height:1.3;">
+                                            Scouting &amp; Fog of War</div>
+                                        <div
+                                            style="font-family:'Fira Code', monospace; font-size:0.7rem; color:#5C5B57; margin-top:0.2rem;">
+                                            5–10% Early Sprint Spikes</div>
+                                    </div>
+                                    <div
+                                        style="font-family:'Fira Code', monospace; font-size:0.9rem; font-weight:600; color:#5C5B57;">
+                                        ⇒</div>
+                                    <div
+                                        style="background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.6rem 0.7rem;">
+                                        <div
+                                            style="font-size:0.82rem; font-weight:600; color:#1F1E1C; line-height:1.3;">
+                                            Hypothesis Validation</div>
+                                        <div
+                                            style="font-family:'Fira Code', monospace; font-size:0.68rem; color:#9A650D; margin-top:0.2rem;">
+                                            De-Risked Capital Bets</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Subgraph 2: Civilization 4X Strategy -->
+                            <div
+                                style="background:#FAF9F6; border:1.5px solid #DFDDD6; border-radius:6px; padding:1rem;">
+                                <div
+                                    style="font-family:'Fira Code', monospace; font-size:0.74rem; font-weight:600; color:#1F1E1C; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.85rem; padding-bottom:0.45rem; border-bottom:1px solid #DFDDD6;">
+                                    2. Civilization 4X Strategy · Multi-Quarter Lifecycle
+                                </div>
+
+                                <!-- Row B1 -> B2 -->
+                                <div
+                                    style="display:grid; grid-template-columns: 1fr auto 1fr; gap:0.5rem; align-items:center; margin-bottom:0.75rem;">
+                                    <div
+                                        style="background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #2D6A4F; border-radius:4px; padding:0.6rem 0.7rem;">
+                                        <div
+                                            style="font-size:0.82rem; font-weight:600; color:#1F1E1C; line-height:1.3;">
+                                            4X Lifecycle Loop</div>
+                                        <div
+                                            style="font-family:'Fira Code', monospace; font-size:0.7rem; color:#5C5B57; margin-top:0.2rem;">
+                                            Explore · Expand · Exploit · Outpace</div>
+                                    </div>
+                                    <div
+                                        style="font-family:'Fira Code', monospace; font-size:0.9rem; font-weight:600; color:#5C5B57;">
+                                        ⇒</div>
+                                    <div
+                                        style="background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.6rem 0.7rem;">
+                                        <div
+                                            style="font-size:0.82rem; font-weight:600; color:#1F1E1C; line-height:1.3;">
+                                            Phase-Appropriate KPIs</div>
+                                        <div
+                                            style="font-family:'Fira Code', monospace; font-size:0.68rem; color:#2D6A4F; margin-top:0.2rem;">
+                                            Stage-Matched Governance</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row B3 -> B4 -->
+                                <div
+                                    style="display:grid; grid-template-columns: 1fr auto 1fr; gap:0.5rem; align-items:center; margin-bottom:0.75rem;">
+                                    <div
+                                        style="background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #C98A1C; border-radius:4px; padding:0.6rem 0.7rem;">
+                                        <div
+                                            style="font-size:0.82rem; font-weight:600; color:#1F1E1C; line-height:1.3;">
+                                            Win-Condition Alignment</div>
+                                        <div
+                                            style="font-family:'Fira Code', monospace; font-size:0.7rem; color:#5C5B57; margin-top:0.2rem;">
+                                            Scientific · Economic · Diplomatic</div>
+                                    </div>
+                                    <div
+                                        style="font-family:'Fira Code', monospace; font-size:0.9rem; font-weight:600; color:#5C5B57;">
+                                        ⇒</div>
+                                    <div
+                                        style="background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.6rem 0.7rem;">
+                                        <div
+                                            style="font-size:0.82rem; font-weight:600; color:#1F1E1C; line-height:1.3;">
+                                            Annual Fiscal Strategy</div>
+                                        <div
+                                            style="font-family:'Fira Code', monospace; font-size:0.68rem; color:#9A650D; margin-top:0.2rem;">
+                                            70 / 20 / 10 Portfolio Split</div>
+                                    </div>
+                                </div>
+
+                                <!-- Row B5 -> B6 -->
+                                <div
+                                    style="display:grid; grid-template-columns: 1fr auto 1fr; gap:0.5rem; align-items:center;">
+                                    <div
+                                        style="background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #B84A27; border-radius:4px; padding:0.6rem 0.7rem;">
+                                        <div
+                                            style="font-size:0.82rem; font-weight:600; color:#1F1E1C; line-height:1.3;">
+                                            Golden Ages &amp; Unhappiness</div>
+                                        <div
+                                            style="font-family:'Fira Code', monospace; font-size:0.7rem; color:#5C5B57; margin-top:0.2rem;">
+                                            Sprint Bursts vs. Tech Debt Reset</div>
+                                    </div>
+                                    <div
+                                        style="font-family:'Fira Code', monospace; font-size:0.9rem; font-weight:600; color:#5C5B57;">
+                                        ⇒</div>
+                                    <div
+                                        style="background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.6rem 0.7rem;">
+                                        <div
+                                            style="font-size:0.82rem; font-weight:600; color:#1F1E1C; line-height:1.3;">
+                                            Sustainable Velocity</div>
+                                        <div
+                                            style="font-family:'Fira Code', monospace; font-size:0.68rem; color:#B84A27; margin-top:0.2rem;">
+                                            Zero Burnout Scaling</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                </section>
+
+                <!-- Section 3.1: StarCraft Mechanics -->
+                <section id="sec-3-1">
+                    <h2>3.1 StarCraft Mechanics in High-Velocity Teams</h2>
+                    <p class="sub">In real-time strategy (RTS) games like StarCraft, top-tier professional players win
+                        not by clicking faster in combat (Micro), but by continuously expanding base production,
+                        managing supply limits, and scouting enemy builds (Macro). Corporate leadership operates on
+                        identical principles.</p>
+
+                    <!-- Section 3.1.1: Micro vs Macro -->
+                    <section id="sec-3-1-1">
+                        <h3>3.1.1 Micro vs. Macro Management (APM Allocation &amp; the 80/20 Rule)</h3>
+
+                        <div class="callout callout-translation">
+                            <div class="callout-title">Mechanic → Enterprise Translation</div>
+                            <p><strong>RTS Mechanic:</strong> <em>Micro</em> is controlling individual army units during
+                                combat; <em>Macro</em> is expanding bases, spending resources continuously, and
+                                maintaining unit production queues. Novices over-index on Micro; Grandmasters spend 80%
+                                of their Actions-Per-Minute (APM) on Macro.</p>
+                        </div>
+
+                        <p>In corporate leadership, <strong>Actions-Per-Minute (APM)</strong> represents an executive's
+                            finite cognitive energy and attention. A VP or Engineering Manager who spends 70 hours a
+                            week answering individual Slack messages, rewriting junior code, or stepping into routine
+                            vendor meetings is executing 100% Micro. Consequently, their macro base collapses—tech debt
+                            accumulates, strategic hiring stalls, and cross-functional friction blocks releases.</p>
+
+                        <div class="callout callout-rule">
+                            <div class="callout-title">The 80/20 Executive APM Rule</div>
+                            <p>Structure your weekly calendar to allocate <strong>80% Macro APM</strong> (clearing
+                                cross-team blockers, removing hiring/upskilling bottlenecks, aligning quarterly OKRs,
+                                automating reporting) and reserve <strong>20% Micro APM</strong> (stepping into
+                                high-stakes customer escalations, reviewing critical architecture decisions, or
+                                unblocking a stalled launch).</p>
+                        </div>
+                    </section>
+
+                    <!-- Section 3.1.2: Supply Blocks -->
+                    <section id="sec-3-1-2">
+                        <h3>3.1.2 Supply Blocks &amp; Capacity Bottlenecks</h3>
+
+                        <div class="callout callout-translation">
+                            <div class="callout-title">Mechanic → Enterprise Translation</div>
+                            <p><strong>RTS Mechanic:</strong> In StarCraft, unit production instantly freezes—regardless
+                                of how much gold or mineral wealth you have—if you hit your maximum Supply Cap without
+                                building Supply Depots or Overlords first.</p>
+                        </div>
+
+                        <p><strong>Corporate Context (Product, Engineering &amp; Operations):</strong> Executive
+                            leadership routinely approves four new Q3 product initiatives ("unit production") without
+                            evaluating whether the DevOps review pipeline, QA testing grid, or Legal compliance team
+                            ("supply cap") has surplus throughput. When a team hits a corporate <em>Supply Block</em>,
+                            new initiatives do not accelerate growth; they pile up in review queues, context-switching
+                            explodes, and cycle time degrades exponentially.</p>
+
+                        <div class="formula-box">
+                            <div class="formula-label">Golden Rule of Throughput Governance</div>
+                            <p style="margin-bottom:0;"><strong>Never greenlight net-new project initiatives without
+                                    first expanding the throughput capacity of the bottleneck function.</strong> If
+                                Legal or DevOps is at 100% utilization, every new project start reduces net throughput
+                                across the entire enterprise.</p>
+                        </div>
+                    </section>
+
+                    <!-- Section 3.1.3: Scouting & Fog of War -->
+                    <section id="sec-3-1-3">
+                        <h3>3.1.3 Scouting &amp; Clearing the Fog of War</h3>
+
+                        <div class="callout callout-translation">
+                            <div class="callout-title">Mechanic → Enterprise Translation</div>
+                            <p><strong>RTS Mechanic:</strong> Operating blind in unexplored map territory ("Fog of War")
+                                leaves a player vulnerable to sudden, fatal surprise attacks because capital was
+                                committed before discovering the rival's strategy.</p>
+                        </div>
+
+                        <p><strong>Corporate Context (Enterprise Transformation &amp; M&amp;A):</strong> Committing a
+                            $10M capital budget to a 12-month ERP migration or new market expansion based purely on
+                            vendor slide decks is the equivalent of moving an entire army into the Fog of War without
+                            scouting. Unexpected legacy API debt, regulatory hurdles, or customer mismatch act as
+                            surprise enemy ambushes.</p>
+
+                        <div class="callout callout-rule">
+                            <div class="callout-title">The 5–10% Scout Allocation Rule</div>
+                            <p>Before locking in full-scale multi-quarter budget allocations, dedicate <strong>5–10% of
+                                    early sprint capacity</strong> to low-cost "scouts"—such as customer discovery
+                                interviews, 48-hour technical spikes, or shadow-testing legacy data. Clear the Fog of
+                                War before moving your main forces.</p>
+                        </div>
+                    </section>
+                    <!-- Section 3.1.4: Tech Tree vs. Mass Production -->
+                    <section id="sec-3-1-4">
+                        <h3>3.1.4 Tech Tree vs. Mass Production (The Infrastructure Dilemma)</h3>
+
+                        <div class="callout callout-translation">
+                            <div class="callout-title">Mechanic → Enterprise Translation</div>
+                            <p><strong>RTS Mechanic:</strong> Investing early resources in high-tier technology
+                                buildings ("Tech Tree") delays immediate combat unit deployment, whereas spamming cheap
+                                Tier-1 units ("Mass Production") yields fast initial presence but collapses against
+                                upgraded opponents.</p>
+                        </div>
+
+                        <p><strong>Corporate &amp; Consulting Context (Scalable Delivery vs. Manual Execution):</strong>
+                            Building reusable analytical engines, standardized delivery templates, and automated data
+                            pipelines feels like lost time early in a project or quarter. However, skipping
+                            infrastructure and relying on brute-force manual reporting creates linear operational drag,
+                            quality regressions, and team burnout as complexity scales.</p>
+
+                        <!-- Zero-Dependency Pure HTML/CSS Gantt Chart -->
+                        <div
+                            style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:6px; padding:1.25rem; margin:1.25rem 0; font-family:'Inter', sans-serif;">
+                            <div
+                                style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #DFDDD6; padding-bottom:0.6rem; margin-bottom:1rem; font-family:'Fira Code', monospace; font-size:0.75rem; color:#5C5B57;">
+                                <span>INFRASTRUCTURE (TECH TREE) VS. IMMEDIATE EXECUTION TRADE-OFF</span>
+                                <span
+                                    style="background:#F1EFEA; padding:0.15rem 0.5rem; border:1px solid #DFDDD6; border-radius:3px;">60-Day
+                                    Horizon</span>
+                            </div>
+
+                            <!-- Timeline Axis Header -->
+                            <div
+                                style="display:grid; grid-template-columns: 210px 1fr; gap:1rem; margin-bottom:0.6rem; font-family:'Fira Code', monospace; font-size:0.72rem; color:#7D7B75;">
+                                <div>WORKSTREAM</div>
+                                <div style="display:flex; justify-content:space-between;">
+                                    <span>Day 1</span>
+                                    <span>Day 15</span>
+                                    <span>Day 30</span>
+                                    <span>Day 45</span>
+                                    <span>Day 60</span>
+                                </div>
+                            </div>
+
+                            <!-- Strategy A Header -->
+                            <div
+                                style="font-family:'Fira Code', monospace; font-size:0.72rem; font-weight:600; color:#B84A27; margin:0.75rem 0 0.45rem; text-transform:uppercase; letter-spacing:0.04em;">
+                                Strategy A: Pure Mass Production (No Tech Tree)
+                            </div>
+
+                            <!-- Task A1 -->
+                            <div
+                                style="display:grid; grid-template-columns: 210px 1fr; gap:1rem; align-items:center; margin-bottom:0.5rem;">
+                                <div style="font-size:0.84rem; color:#1F1E1C;">Manual Reports (Low Scale)</div>
+                                <div
+                                    style="background:#F1EFEA; border-radius:4px; height:26px; position:relative; border:1px solid #DFDDD6;">
+                                    <div
+                                        style="position:absolute; left:0%; width:50%; height:100%; background:#FDF4E3; border-right:2px solid #C98A1C; border-radius:3px 0 0 3px; display:flex; align-items:center; justify-content:center; font-family:'Fira Code', monospace; font-size:0.72rem; color:#9A650D; font-weight:500;">
+                                        30d Linear Output
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Task A2 -->
+                            <div
+                                style="display:grid; grid-template-columns: 210px 1fr; gap:1rem; align-items:center; margin-bottom:1rem;">
+                                <div style="font-size:0.84rem; color:#1F1E1C;">Operational Drag &amp; Burnout</div>
+                                <div
+                                    style="background:#F1EFEA; border-radius:4px; height:26px; position:relative; border:1px solid #DFDDD6;">
+                                    <div
+                                        style="position:absolute; left:25%; width:75%; height:100%; background:#FCECE8; border-left:2px solid #B84A27; border-radius:0 3px 3px 0; display:flex; align-items:center; justify-content:center; font-family:'Fira Code', monospace; font-size:0.72rem; color:#B84A27; font-weight:600;">
+                                        45d Bottlenecks &amp; Rework
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Strategy B Header -->
+                            <div
+                                style="font-family:'Fira Code', monospace; font-size:0.72rem; font-weight:600; color:#2D6A4F; margin:0.9rem 0 0.45rem; text-transform:uppercase; letter-spacing:0.04em; border-top:1px solid #DFDDD6; padding-top:0.75rem;">
+                                Strategy B: Tech Tree Upfront Investment
+                            </div>
+
+                            <!-- Task B1 + B2 Combined Pipeline -->
+                            <div style="display:grid; grid-template-columns: 210px 1fr; gap:1rem; align-items:center;">
+                                <div style="font-size:0.84rem; color:#1F1E1C;">Templates → Automated Output</div>
+                                <div
+                                    style="background:#F1EFEA; border-radius:4px; height:28px; display:flex; overflow:hidden; border:1px solid #DFDDD6;">
+                                    <div style="width:16.7%; background:#1F1E1C; color:#FAF9F6; display:flex; align-items:center; justify-content:center; font-family:'Fira Code', monospace; font-size:0.7rem; font-weight:500;"
+                                        title="Days 1-10: Build Automation Templates & Pipelines">
+                                        10d Build
+                                    </div>
+                                    <div
+                                        style="width:83.3%; background:#E8F3EE; color:#2D6A4F; border-left:2px solid #2D6A4F; display:flex; align-items:center; justify-content:center; font-family:'Fira Code', monospace; font-size:0.72rem; font-weight:600;">
+                                        50d Automated High-Velocity Output
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="callout callout-rule">
+                            <div class="callout-title">The Upfront Infrastructure Rule</div>
+                            <p>Whenever a deliverable or workflow will be repeated <strong>more than three
+                                    times</strong>, ring-fence the first <strong>15–20% of project time</strong> to
+                                build automated pipelines and standardized templates before scaling execution.</p>
+                        </div>
+                    </section>
+
+                </section>
+
+
+                <!-- Section 3.2: Civilization 4X -->
+                <section id="sec-3-2">
+                    <h2>3.2 Civilization 4X &amp; Multi-Quarter Strategy</h2>
+                    <p class="sub">While RTS strategy governs weekly execution velocity, turn-based 4X games
+                        (<em>eXplore, eXpand, eXploit, eXterminate/outpace</em>) like Sid Meier's Civilization provide
+                        the definitive playbook for multi-quarter corporate positioning, resource allocation, and
+                        organizational stamina.</p>
+
+                    <!-- 3.2.1 The 4X Lifecycle Loop -->
+                    <section id="sec-3-2-1">
+                        <h3>3.2.1 The 4X Loop as Corporate Lifecycle Management</h3>
+                        <p>Every business unit, product line, or engineering team progresses through the four distinct
+                            phases of the 4X lifecycle loop. Applying the wrong management KPIs to a phase destroys
+                            value.</p>
+
+                        <div class="card-grid">
+                            <div class="card">
+                                <span class="badge-tag">PHASE 1 · EXPLORE</span>
+                                <h3>1. eXplore (R&amp;D &amp; Discovery)</h3>
+                                <p>Uncovering new market opportunities, testing prototypes, and mapping customer pain
+                                    points. Requires high autonomy and rapid experimentation.</p>
+                                <div class="card-meta">
+                                    <strong>Management Trap:</strong> Applying rigid "Exploit" cost-cutting KPIs or
+                                    strict margin metrics too early, stifling innovation.
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <span class="badge-tag">PHASE 2 · EXPAND</span>
+                                <h3>2. eXpand (GTM &amp; Scaling)</h3>
+                                <p>Capturing market share, rapidly onboarding headcount, and opening new distribution
+                                    channels once product-market fit is proven.</p>
+                                <div class="card-meta">
+                                    <strong>Management Trap:</strong> Premature scaling before fixing unit economics or
+                                    core platform architecture.
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <span class="badge-tag">PHASE 3 · EXPLOIT</span>
+                                <h3>3. eXploit (Margin Optimization)</h3>
+                                <p>Standardizing operations, automating manual workflows, negotiating vendor terms, and
+                                    maximizing gross margin on mature lines.</p>
+                                <div class="card-meta">
+                                    <strong>Management Trap:</strong> Starving the unit of maintenance capital, leading
+                                    to severe technical and operational debt.
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <span class="badge-tag">PHASE 4 · OUTPACE</span>
+                                <h3>4. eXterminate / Outpace (Moat Defense)</h3>
+                                <p>Leveraging platform scale, switching costs, and network effects to render competitor
+                                    alternatives obsolete in mature markets.</p>
+                                <div class="card-meta">
+                                    <strong>Management Trap:</strong> Complacency and ignoring disruptive lower-cost
+                                    market entrants.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 3.2.2 Win-Condition Alignment -->
+                    <section id="sec-3-2-2">
+                        <h3>3.2.2 Win-Condition Alignment (Scientific vs. Diplomatic vs. Economic)</h3>
+                        <p>In Civilization, attempting to achieve a Scientific, Diplomatic, Culture, and Military
+                            victory simultaneously spreads resources thin, resulting in a mediocre empire that loses to
+                            a focused competitor. Corporate organizations suffer from the exact same strategic dilution.
+                        </p>
+
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Corporate Function</th>
+                                        <th>4X Victory Condition Equivalent</th>
+                                        <th>Primary Operational Focus</th>
+                                        <th>Potential Inter-Departmental Conflict</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Product &amp; Engineering</strong></td>
+                                        <td><strong>Scientific Victory</strong></td>
+                                        <td>Proprietary IP, architectural purity, platform moats, technical scalability.
+                                        </td>
+                                        <td>Resists short-term client customizations that introduce technical debt.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Sales &amp; Finance</strong></td>
+                                        <td><strong>Economic Victory</strong></td>
+                                        <td>ARR growth, quarterly margin expansion, immediate deal closures.</td>
+                                        <td>Pushes for ad-hoc custom feature promises to close near-term deals.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Corporate Dev &amp; Partnerships</strong></td>
+                                        <td><strong>Diplomatic Victory</strong></td>
+                                        <td>Ecosystem lock-in, channel partnerships, strategic M&amp;A alliances.</td>
+                                        <td>Demands API exposure and co-marketing commitments over internal tooling.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="formula-box">
+                            <div class="formula-label">Executive Alignment Imperative</div>
+                            <p style="margin-bottom:0;"><strong>The CEO and Executive Committee must explicitly declare
+                                    ONE primary enterprise win condition per fiscal year.</strong> If the declared
+                                fiscal priority is Economic Victory (ARR expansion), Sales customization rules; if
+                                Scientific Victory (Platform Re-architecture), Product freezes non-standard builds.
+                                Clarifying the win condition eliminates 80% of inter-departmental budget friction.</p>
+                        </div>
+                    </section>
+
+                    <!-- 3.2.3 Golden Ages vs Empire Unhappiness -->
+                    <section id="sec-3-2-3">
+                        <h3>3.2.3 Golden Ages vs. Empire Unhappiness (Sprint Bursts &amp; Tech Debt Reset)</h3>
+                        <p>In Civilization, rapid expansion without civic infrastructure triggers "Empire
+                            Unhappiness"—slowing growth, reducing productivity, and risking rebellion. To restore
+                            growth, leaders invest in culture and infrastructure to trigger a <strong>Golden
+                                Age</strong>.</p>
+
+                        <p>In enterprise management, back-to-back "crunch quarters" generate severe corporate
+                            unhappiness: high engineering turnover, brittle systems, documentation gaps, and meeting
+                            bloat. High-performing leaders manage organizational stamina strategically:</p>
+
+                        <div class="callout callout-rule">
+                            <div class="callout-title">The Golden Age Stabilization Rule</div>
+                            <p>Pair every 2 quarters of aggressive delivery ("Sprint Bursts") with a mandatory
+                                <strong>Golden Age Reset Sprint</strong>—a dedicated 2-week period where feature
+                                development freezes completely, allowing engineering and operations to refactor legacy
+                                code, automate reporting, clear compliance backlogs, and eliminate operational debt.
+                            </p>
+                        </div>
+                    </section>
+                </section>
+
+                <!-- Section 3.3: Applied Enterprise Case Studies -->
+                <section id="sec-3-3">
+                    <h2>3.3 Applied Enterprise Case Studies</h2>
+                    <p class="sub">Practical breakdowns illustrating how RTS and 4X frameworks resolve complex internal
+                        corporate bottlenecks and executive alignment challenges.</p>
+
+                    <div class="case-grid">
+                        <!-- Case Study 1 -->
+                        <article class="case-card">
+                            <span class="badge-tag">Case Example 01 · Consulting &amp; Scope Creep</span>
+                            <h3>Managing Scope Creep in Enterprise Transformations</h3>
+                            <div class="case-body">
+                                <strong>Scenario:</strong> An external analytics transformation project experiences
+                                continuous scope creep as client stakeholders demand ad-hoc custom dashboards, stalling
+                                core data pipeline delivery.<br><br>
+                                <strong>RTS Diagnosis:</strong> The team is caught in a 100% Micro trap—spending all APM
+                                responding to individual stakeholder requests while ignoring Macro pipeline
+                                infrastructure.
+                            </div>
+
+                            <!-- Zero-Dependency HTML/CSS Decision Flowchart: Ad-Hoc Dashboards (Micro vs. Macro Check) -->
+                            <div
+                                style="background:#FAF9F6;border:1px solid #DFDDD6;border-radius:6px;padding:1.25rem;margin:1.25rem 0;font-family:'Inter',sans-serif;overflow-x:auto;">
+                                <div style="min-width:560px;display:flex;flex-direction:column;align-items:center;">
+
+                                    <!-- Node C1 -->
+                                    <div
+                                        style="background:#F1EFEA;border:1.5px solid #5C5B57;border-radius:5px;padding:0.65rem 1.25rem;text-align:center;min-width:270px;">
+                                        <div
+                                            style="font-family:'Fira Code',monospace;font-size:0.65rem;font-weight:600;color:#5C5B57;text-transform:uppercase;letter-spacing:0.05em;">
+                                            Incoming Request</div>
+                                        <div style="font-size:0.86rem;font-weight:600;color:#1F1E1C;">Client Requests
+                                            Ad-Hoc Dashboards</div>
+                                    </div>
+
+                                    <!-- Connector C1 ==> C2 -->
+                                    <div style="width:2px;height:12px;background:#5C5B57;"></div>
+                                    <div
+                                        style="font-family:'Fira Code',monospace;font-size:0.75rem;line-height:0.6;color:#5C5B57;margin-bottom:2px;">
+                                        ▼</div>
+
+                                    <!-- Node C2 (Decision Gate) -->
+                                    <div
+                                        style="background:#121110;color:#FAF9F6;border:1.5px solid #121110;border-radius:5px;padding:0.65rem 1.25rem;text-align:center;min-width:270px;">
+                                        <div
+                                            style="font-family:'Fira Code',monospace;font-size:0.65rem;color:#DFDDD6;text-transform:uppercase;letter-spacing:0.05em;">
+                                            Diagnostic Gate</div>
+                                        <div style="font-size:0.86rem;font-weight:600;">Micro vs. Macro Check</div>
+                                    </div>
+
+                                    <!-- Split Rail from C2 -->
+                                    <div style="width:2px;height:14px;background:#5C5B57;"></div>
+                                    <div
+                                        style="width:100%;max-width:600px;display:grid;grid-template-columns:1fr 1.2fr;gap:1.25rem;position:relative;align-items:start;">
+                                        <div
+                                            style="position:absolute;top:0;left:22.7%;right:27.3%;height:2px;background:#5C5B57;">
+                                        </div>
+
+                                        <!-- LEFT BRANCH: Micro Response ==> C3 (alert) -->
+                                        <div style="display:flex;flex-direction:column;align-items:center;">
+                                            <div style="width:2px;height:10px;background:#5C5B57;"></div>
+                                            <div
+                                                style="background:#FCECE8;border:1px solid #B84A27;color:#B84A27;font-family:'Fira Code',monospace;font-size:0.69rem;font-weight:600;padding:0.18rem 0.6rem;border-radius:3px;">
+                                                Micro Response
+                                            </div>
+                                            <div style="width:2px;height:10px;background:#5C5B57;"></div>
+                                            <div
+                                                style="font-family:'Fira Code',monospace;font-size:0.75rem;line-height:0.6;color:#5C5B57;margin-bottom:2px;">
+                                                ▼</div>
+
+                                            <!-- Node C3 -->
+                                            <div
+                                                style="width:100%;background:#FAF9F6;border:1.5px solid #B84A27;border-radius:5px;padding:0.7rem 0.85rem;text-align:center;color:#B84A27;">
+                                                <div style="font-size:0.84rem;font-weight:600;">Build Custom Dashboards
+                                                </div>
+                                                <div style="font-size:0.76rem;margin-top:0.2rem;">(Macro Pipeline
+                                                    Frozen)</div>
+                                            </div>
+                                        </div>
+
+                                        <!-- RIGHT BRANCH: Macro RTS Strategy ==> C4 ==> C5 (success) -->
+                                        <div style="display:flex;flex-direction:column;align-items:center;">
+                                            <div style="width:2px;height:10px;background:#5C5B57;"></div>
+                                            <div
+                                                style="background:#E8F3EE;border:1px solid #2D6A4F;color:#2D6A4F;font-family:'Fira Code',monospace;font-size:0.69rem;font-weight:600;padding:0.18rem 0.6rem;border-radius:3px;">
+                                                Macro RTS Strategy
+                                            </div>
+                                            <div style="width:2px;height:10px;background:#5C5B57;"></div>
+                                            <div
+                                                style="font-family:'Fira Code',monospace;font-size:0.75rem;line-height:0.6;color:#5C5B57;margin-bottom:2px;">
+                                                ▼</div>
+
+                                            <!-- Node C4 -->
+                                            <div
+                                                style="width:100%;background:#F1EFEA;border:1px solid #DFDDD6;border-left:3px solid #2D6A4F;border-radius:4px;padding:0.65rem 0.85rem;text-align:center;font-size:0.84rem;font-weight:600;color:#1F1E1C;">
+                                                Pause Custom Builds &amp; Expand Data Warehouse Capacity
+                                            </div>
+
+                                            <!-- Connector C4 ==> C5 -->
+                                            <div style="width:2px;height:12px;background:#5C5B57;"></div>
+                                            <div
+                                                style="font-family:'Fira Code',monospace;font-size:0.75rem;line-height:0.6;color:#5C5B57;margin-bottom:2px;">
+                                                ▼</div>
+
+                                            <!-- Node C5 -->
+                                            <div
+                                                style="width:100%;background:#F6F9F7;border:1.5px solid #2D6A4F;border-radius:5px;padding:0.7rem 0.85rem;text-align:center;color:#2D6A4F;">
+                                                <div style="font-size:0.84rem;font-weight:600;">Deploy Self-Service BI
+                                                    Tool</div>
+                                                <div style="font-size:0.76rem;margin-top:0.2rem;">(Clears Supply Cap)
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="case-strategy">
+                                <strong>Intervention:</strong> Freeze custom report generation. Invest sprint capacity
+                                into building a self-service data layer (Supply Depot expansion), empowering clients to
+                                build their own reports without blocking core engineering.
+                            </div>
+                        </article>
+
+                        <!-- Case Study 2 -->
+                        <article class="case-card">
+                            <span class="badge-tag">Case Example 02 · Product &amp; Operations</span>
+                            <h3>Breaking a Cross-Functional "Supply Block"</h3>
+                            <div class="case-body">
+                                <strong>Scenario:</strong> A mid-sized tech enterprise launches four major product
+                                features simultaneously. However, release deployments stall for 6 weeks because a
+                                two-person Security &amp; Legal review team is overwhelmed.<br><br>
+                                <strong>RTS Diagnosis:</strong> Severe Supply Block. Unit production (engineering
+                                output) exceeds the infrastructure capacity (Legal/Security review SLA).
+                            </div>
+
+                            <!-- Zero-Dependency HTML/CSS Pipeline Flowchart: RTS Supply Block Intervention -->
+                            <div
+                                style="background:#FAF9F6;border:1px solid #DFDDD6;border-radius:6px;padding:1.25rem;margin:1.25rem 0;font-family:'Inter',sans-serif;">
+                                <div
+                                    style="max-width:540px;margin:0 auto;display:flex;flex-direction:column;align-items:center;">
+
+                                    <!-- Node S1 (step) -->
+                                    <div
+                                        style="width:100%;background:#F1EFEA;border:1px solid #DFDDD6;border-radius:5px;padding:0.65rem 1rem;text-align:center;">
+                                        <div
+                                            style="font-family:'Fira Code',monospace;font-size:0.65rem;font-weight:600;color:#5C5B57;text-transform:uppercase;letter-spacing:0.05em;">
+                                            Step 01 · Upstream Output</div>
+                                        <div
+                                            style="font-size:0.86rem;font-weight:600;color:#1F1E1C;margin-top:0.15rem;">
+                                            Engineering Completes 4 Features</div>
+                                    </div>
+
+                                    <!-- Connector S1 ==> S2 -->
+                                    <div style="width:2px;height:12px;background:#5C5B57;"></div>
+                                    <div
+                                        style="font-family:'Fira Code',monospace;font-size:0.75rem;line-height:0.6;color:#5C5B57;margin-bottom:2px;">
+                                        ▼</div>
+
+                                    <!-- Node S2 (step) -->
+                                    <div
+                                        style="width:100%;background:#F1EFEA;border:1px solid #DFDDD6;border-left:3px solid #B84A27;border-radius:5px;padding:0.65rem 1rem;text-align:center;">
+                                        <div
+                                            style="font-family:'Fira Code',monospace;font-size:0.65rem;font-weight:600;color:#B84A27;text-transform:uppercase;letter-spacing:0.05em;">
+                                            Step 02 · Supply Cap Hit</div>
+                                        <div
+                                            style="font-size:0.86rem;font-weight:600;color:#1F1E1C;margin-top:0.15rem;">
+                                            Queue Stalls at 2-Person Security/Legal Team</div>
+                                    </div>
+
+                                    <!-- Connector S2 ==> S3 -->
+                                    <div style="width:2px;height:12px;background:#5C5B57;"></div>
+                                    <div
+                                        style="font-family:'Fira Code',monospace;font-size:0.75rem;line-height:0.6;color:#5C5B57;margin-bottom:2px;">
+                                        ▼</div>
+
+                                    <!-- Node S3 (Decision / Pivot) -->
+                                    <div
+                                        style="width:100%;background:#121110;color:#FAF9F6;border:1.5px solid #121110;border-radius:5px;padding:0.65rem 1rem;text-align:center;">
+                                        <div
+                                            style="font-family:'Fira Code',monospace;font-size:0.65rem;color:#DFDDD6;text-transform:uppercase;letter-spacing:0.05em;">
+                                            Step 03 · Governance Pivot</div>
+                                        <div style="font-size:0.86rem;font-weight:600;margin-top:0.15rem;">RTS Supply
+                                            Block Intervention</div>
+                                    </div>
+
+                                    <!-- Connector S3 ==> S4 -->
+                                    <div style="width:2px;height:12px;background:#5C5B57;"></div>
+                                    <div
+                                        style="font-family:'Fira Code',monospace;font-size:0.75rem;line-height:0.6;color:#5C5B57;margin-bottom:2px;">
+                                        ▼</div>
+
+                                    <!-- Node S4 (step) -->
+                                    <div
+                                        style="width:100%;background:#F1EFEA;border:1px solid #DFDDD6;border-radius:5px;padding:0.65rem 1rem;text-align:center;">
+                                        <div style="font-size:0.85rem;font-weight:600;color:#1F1E1C;">Pause Net-New
+                                            Feature Intake</div>
+                                        <div
+                                            style="font-family:'Fira Code',monospace;font-size:0.72rem;color:#5C5B57;margin-top:0.15rem;">
+                                            (Halt Unit Production)</div>
+                                    </div>
+
+                                    <!-- Connector S4 ==> S5 -->
+                                    <div style="width:2px;height:12px;background:#5C5B57;"></div>
+                                    <div
+                                        style="font-family:'Fira Code',monospace;font-size:0.75rem;line-height:0.6;color:#5C5B57;margin-bottom:2px;">
+                                        ▼</div>
+
+                                    <!-- Node S5 (step) -->
+                                    <div
+                                        style="width:100%;background:#F1EFEA;border:1px solid #DFDDD6;border-radius:5px;padding:0.65rem 1rem;text-align:center;">
+                                        <div style="font-size:0.85rem;font-weight:600;color:#1F1E1C;">Embed Automated
+                                            Compliance Templates into CI/CD Pipeline</div>
+                                        <div
+                                            style="font-family:'Fira Code',monospace;font-size:0.72rem;color:#5C5B57;margin-top:0.15rem;">
+                                            (Build Supply Depot)</div>
+                                    </div>
+
+                                    <!-- Connector S5 ==> S6 -->
+                                    <div style="width:2px;height:12px;background:#2D6A4F;"></div>
+                                    <div
+                                        style="font-family:'Fira Code',monospace;font-size:0.75rem;line-height:0.6;color:#2D6A4F;margin-bottom:2px;">
+                                        ▼</div>
+
+                                    <!-- Node S6 (result) -->
+                                    <div
+                                        style="width:100%;background:#F6F9F7;border:1.5px solid #2D6A4F;border-radius:5px;padding:0.7rem 1rem;text-align:center;color:#2D6A4F;">
+                                        <div
+                                            style="font-family:'Fira Code',monospace;font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;">
+                                            Outcome · Cap Expanded</div>
+                                        <div style="font-size:0.86rem;font-weight:600;margin-top:0.15rem;">Clear Queue
+                                            &amp; Resume Sprint Intake</div>
+                                        <div style="font-size:0.76rem;margin-top:0.15rem;">with 4× Throughput Capacity
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                            <div class="case-strategy">
+                                <strong>Intervention:</strong> Leadership pauses feature intake for 10 days, embeds
+                                self-service security compliance checklists directly into the developer workflow, and
+                                automates 80% of routine legal checks—expanding the supply cap permanently.
+                            </div>
+                        </article>
+
+                        <!-- Case Study 3 -->
+                        <article class="case-card">
+                            <span class="badge-tag">Case Example 03 · Executive Leadership</span>
+                            <h3>Resolving Competing "Win Conditions" During Annual Planning</h3>
+                            <div class="case-body">
+                                <strong>Scenario:</strong> During annual planning, Enterprise Sales demands custom
+                                features to close Q4 deals (Economic Victory), while Platform Engineering demands a
+                                6-month feature freeze to rebuild legacy architecture (Scientific Victory). The
+                                executive team is deadlocked.<br><br>
+                                <strong>4X Diagnosis:</strong> Unaligned Win Conditions. The enterprise has failed to
+                                rank its primary victory condition for the fiscal year.
+                            </div>
+
+                            <!-- Zero-Dependency HTML/CSS Decision Flowchart: Executive 4X Re-Alignment -->
+                            <div
+                                style="background:#FAF9F6;border:1px solid #DFDDD6;border-radius:6px;padding:1.25rem;margin:1.25rem 0;font-family:'Inter',sans-serif;overflow-x:auto;">
+                                <div
+                                    style="min-width:560px;max-width:600px;margin:0 auto;display:flex;flex-direction:column;align-items:center;">
+
+                                    <!-- Top Converging Row: W1 & W2 (clash) -->
+                                    <div
+                                        style="width:100%;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;align-items:stretch;">
+
+                                        <!-- Node W1 -->
+                                        <div
+                                            style="background:#FDF9F7;border:1px solid #B84A27;border-radius:5px;padding:0.65rem 0.85rem;text-align:center;color:#1F1E1C;display:flex;flex-direction:column;justify-content:center;">
+                                            <div
+                                                style="font-family:'Fira Code',monospace;font-size:0.65rem;font-weight:600;color:#B84A27;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.2rem;">
+                                                Competing Goal A</div>
+                                            <div style="font-size:0.84rem;font-weight:600;">Sales: Economic Victory
+                                            </div>
+                                            <div style="font-size:0.75rem;color:#5C5B57;margin-top:0.15rem;">(Ad-hoc
+                                                Custom Builds)</div>
+                                        </div>
+
+                                        <!-- Node W2 -->
+                                        <div
+                                            style="background:#FDF9F7;border:1px solid #B84A27;border-radius:5px;padding:0.65rem 0.85rem;text-align:center;color:#1F1E1C;display:flex;flex-direction:column;justify-content:center;">
+                                            <div
+                                                style="font-family:'Fira Code',monospace;font-size:0.65rem;font-weight:600;color:#B84A27;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.2rem;">
+                                                Competing Goal B</div>
+                                            <div style="font-size:0.84rem;font-weight:600;">Engineering: Scientific
+                                                Victory</div>
+                                            <div style="font-size:0.75rem;color:#5C5B57;margin-top:0.15rem;">(6-Month
+                                                Total Feature Freeze)</div>
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Converging Merge Rail from W1 & W2 into W3 -->
+                                    <div style="width:100%;position:relative;height:22px;">
+                                        <div
+                                            style="position:absolute;top:0;left:24%;width:2px;height:11px;background:#5C5B57;">
+                                        </div>
+                                        <div
+                                            style="position:absolute;top:0;right:24%;width:2px;height:11px;background:#5C5B57;">
+                                        </div>
+                                        <div
+                                            style="position:absolute;top:11px;left:24%;right:24%;height:2px;background:#5C5B57;">
+                                        </div>
+                                        <div
+                                            style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:2px;height:11px;background:#5C5B57;">
+                                        </div>
+                                    </div>
+                                    <div
+                                        style="font-family:'Fira Code',monospace;font-size:0.75rem;line-height:0.6;color:#5C5B57;margin-bottom:2px;">
+                                        ▼</div>
+
+                                    <!-- Node W3 (Executive 4X Re-Alignment Gate) -->
+                                    <div
+                                        style="width:100%;background:#121110;color:#FAF9F6;border:1.5px solid #121110;border-radius:5px;padding:0.65rem 1rem;text-align:center;">
+                                        <div
+                                            style="font-family:'Fira Code',monospace;font-size:0.65rem;color:#DFDDD6;text-transform:uppercase;letter-spacing:0.05em;">
+                                            Arbitration Gate</div>
+                                        <div style="font-size:0.86rem;font-weight:600;margin-top:0.15rem;">Executive 4X
+                                            Re-Alignment</div>
+                                    </div>
+
+                                    <!-- Connector W3 ==> W4 -->
+                                    <div style="width:2px;height:12px;background:#2D6A4F;"></div>
+                                    <div
+                                        style="font-family:'Fira Code',monospace;font-size:0.75rem;line-height:0.6;color:#2D6A4F;margin-bottom:2px;">
+                                        ▼</div>
+
+                                    <!-- Node W4 (align) -->
+                                    <div
+                                        style="width:100%;background:#F6F9F7;border:1.5px solid #2D6A4F;border-radius:5px;padding:0.7rem 1rem;text-align:center;color:#2D6A4F;">
+                                        <div
+                                            style="font-family:'Fira Code',monospace;font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;">
+                                            Strategic Lock</div>
+                                        <div style="font-size:0.86rem;font-weight:600;margin-top:0.15rem;">Declare
+                                            Primary Win Condition:</div>
+                                        <div style="font-size:0.78rem;margin-top:0.15rem;">Scientific Platform
+                                            Scalability for H1</div>
+                                    </div>
+
+                                    <!-- Connector W4 ==> W5 -->
+                                    <div style="width:2px;height:12px;background:#2D6A4F;"></div>
+                                    <div
+                                        style="font-family:'Fira Code',monospace;font-size:0.75rem;line-height:0.6;color:#2D6A4F;margin-bottom:2px;">
+                                        ▼</div>
+
+                                    <!-- Node W5 (align) -->
+                                    <div
+                                        style="width:100%;background:#F6F9F7;border:1.5px solid #2D6A4F;border-radius:5px;padding:0.75rem 1.1rem;text-align:center;color:#2D6A4F;">
+                                        <div style="font-size:0.86rem;font-weight:600;margin-bottom:0.45rem;">Implement
+                                            70/20/10 Capacity Allocation:</div>
+                                        <div
+                                            style="display:inline-block;text-align:left;font-size:0.79rem;line-height:1.55;">
+                                            <div>• <strong>70%</strong> Core Platform Tech Tree</div>
+                                            <div>• <strong>20%</strong> Standard Repeatable Features</div>
+                                            <div>• <strong>10%</strong> Strict Cap on Deal-Closers</div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                            <div class="case-strategy">
+                                <strong>Intervention:</strong> Executive leadership explicitly declares Scientific
+                                Victory (Platform Modernization) as the H1 priority, establishing a strict 70/20/10
+                                capacity allocation rule that eliminates ad-hoc roadmap hijacking.
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Section 3.4: Executive Diagnostic Cheat Sheet -->
+                <section id="sec-3-4">
+                    <h2>3.4 Executive Diagnostic Cheat Sheet</h2>
+                    <p class="sub">Scan organizational symptoms and identify immediate game-theoretic interventions in
+                        under 10 seconds.</p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Organizational Symptom</th>
+                                    <th>Root Cause (RTS / 4X Diagnosis)</th>
+                                    <th>Executive Intervention</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Leaders working 70-hour weeks yet missing deadlines</strong></td>
+                                    <td><strong>Inverted APM Ratio</strong><br>(Too much Micro, zero Macro)</td>
+                                    <td>Delegate tactical reviews immediately; enforce the 80/20 rule to focus on
+                                        systems, hiring, and cross-team blockers.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Projects pile up in QA, Legal, Data, or DevOps</strong></td>
+                                    <td><strong>Supply Block</strong><br>(Unit output exceeds infrastructure cap)</td>
+                                    <td>Freeze net-new project intake; invest capacity into automation, self-service
+                                        templates, or headcount at the bottleneck.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Teams deliver fast in Q1–Q2, then stall in Q3–Q4</strong></td>
+                                    <td><strong>Empire Unhappiness</strong><br>(Unpaid technical &amp; operational debt)
+                                    </td>
+                                    <td>Schedule a mandatory 2-week Golden Age stabilization &amp; refactoring sprint
+                                        before launching the next product cycle.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Departments fight over budget &amp; roadmap priorities</strong></td>
+                                    <td><strong>Unaligned Win Conditions</strong><br>(Scientific vs. Economic vs.
+                                        Diplomatic)</td>
+                                    <td>Explicitly declare and rank the company's #1 primary enterprise win condition
+                                        for the current fiscal year.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="wrap">
+            <p>Strategic Leadership &amp; Executive Playbook © 2026. Self-Contained Multi-Page Web Application.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

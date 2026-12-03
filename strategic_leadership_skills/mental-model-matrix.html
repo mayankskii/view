@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>01 · Mental Model Matrix | Strategic Leadership &amp; Executive Playbook</title>
+
+    <script>
+        document.documentElement.className = 'js';
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- KaTeX for Fast & Reliable Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
+    <style>
+        :root {
+            --bg-primary: #FAF9F6;
+            --bg-surface: #F1EFEA;
+            --border-subtle: #DFDDD6;
+            --text-muted: #5C5B57;
+            --text-primary: #1F1E1C;
+            --accent-primary: #121110;
+        }
+
+        /* Base Reset & Academic Layout */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Typography Hierarchy */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Newsreader', 'Georgia', serif;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+        }
+
+        h1 {
+            font-size: clamp(2.25rem, 5vw, 3.25rem);
+            margin-bottom: 1.25rem;
+        }
+
+        h2 {
+            font-size: clamp(1.6rem, 3vw, 2.25rem);
+            margin-top: 3.5rem;
+            margin-bottom: 1.25rem;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 2rem;
+            scroll-margin-top: 5rem;
+        }
+
+        h2:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        h3 {
+            font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+            margin-top: 2rem;
+            margin-bottom: 0.85rem;
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            color: var(--text-primary);
+        }
+
+        p.sub,
+        p.lead {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 52rem;
+            line-height: 1.7;
+        }
+
+        p.act {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        ul,
+        ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.88em;
+            background: var(--bg-surface);
+            padding: 0.15rem 0.4rem;
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* Text Links & Interactive States */
+        a {
+            color: var(--text-primary);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border-subtle);
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        a:hover {
+            border-bottom-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Container & Layout */
+        .wrap {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .page-grid {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 3.5rem;
+            padding: 4rem 0 6rem;
+        }
+
+        /* Header Navigation */
+        header.nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1.1rem 0;
+        }
+
+        header.nav .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        a.brand {
+            font-family: 'Newsreader', 'Georgia', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: none;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.1rem;
+            height: 2.1rem;
+            background-color: var(--accent-primary);
+            color: var(--bg-primary);
+            font-family: 'Newsreader', serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border-radius: 2px;
+        }
+
+        ul.menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+        ul.menu li {
+            position: relative;
+            margin-bottom: 0;
+        }
+
+        ul.menu a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            border-bottom: none;
+        }
+
+        ul.menu a:hover,
+        ul.menu a.active {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        ul.menu button {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0;
+        }
+
+        ul.menu button:hover {
+            color: var(--accent-primary);
+        }
+
+        .drop {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 0.75rem 0;
+            min-width: 260px;
+            box-shadow: none;
+            z-index: 10;
+        }
+
+        li:hover .drop,
+        li:focus-within .drop {
+            display: block;
+        }
+
+        .drop a {
+            display: block;
+            padding: 0.5rem 1.25rem;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            border-bottom: none;
+        }
+
+        .drop a:hover {
+            background-color: var(--bg-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Buttons & CTA */
+        .btn,
+        a.cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.7rem 1.4rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 2px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        a.cta {
+            background-color: var(--accent-primary);
+            color: var(--bg-primary);
+            border: 1px solid var(--accent-primary);
+        }
+
+        a.cta:hover {
+            background-color: var(--bg-surface);
+            color: var(--accent-primary);
+            border: 1px solid var(--accent-primary);
+        }
+
+        /* Sidebar Navigation / TOC */
+        aside.sidebar-toc {
+            position: sticky;
+            top: 5.5rem;
+            height: fit-content;
+        }
+
+        .sidebar-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .toc-menu {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc-menu li {
+            margin-bottom: 0.75rem;
+        }
+
+        .toc-link {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            border-bottom: none;
+            display: block;
+            line-height: 1.4;
+        }
+
+        .toc-link:hover,
+        .toc-link.active {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        /* Main Article Content */
+        .hero-banner {
+            margin-bottom: 3rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.3rem 0.75rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-doodle-canvas {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .doodle-caption {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.75rem;
+            text-align: center;
+        }
+
+        /* Table Styling - Warm Academic Zero Blue */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin: 2rem 0;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-primary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        thead {
+            background-color: var(--bg-surface);
+            border-bottom: 2px solid var(--border-subtle);
+        }
+
+        th {
+            padding: 1rem 1.1rem;
+            font-family: 'Newsreader', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        td {
+            padding: 1rem 1.1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            vertical-align: top;
+            line-height: 1.55;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg-surface);
+        }
+
+        /* Callout & Detail Boxes */
+        .callout {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-primary);
+            padding: 1.75rem;
+            margin: 2rem 0;
+        }
+
+        .callout-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.65rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Case & Archetype Cards Layout */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 1.75rem;
+            position: relative;
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        .badge-tag {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            padding: 0.2rem 0.55rem;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: var(--text-primary);
+        }
+
+        .card-meta {
+            margin-top: 1.25rem;
+            padding-top: 0.85rem;
+            border-top: 1px dashed var(--border-subtle);
+            font-size: 0.88rem;
+            color: var(--text-primary);
+        }
+
+        /* Formula Callout Box */
+        .formula-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-primary);
+            padding: 1.75rem;
+            margin: 2rem 0;
+        }
+
+        .formula-label {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Interactive Simulator Box */
+        .simulator-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .sim-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .slider-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.35rem;
+        }
+
+        .slider-header label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .slider-val {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        .slider-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        select,
+        input[type="range"] {
+            width: 100%;
+            padding: 0.5rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            height: 6px;
+            border-radius: 3px;
+            outline: none;
+            padding: 0;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            cursor: pointer;
+        }
+
+        .sim-output {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            padding: 1.5rem;
+        }
+
+        .sim-result-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+            color: var(--text-primary);
+        }
+
+        .sim-stats-grid {
+            display: flex;
+            gap: 1rem;
+            background: var(--bg-surface);
+            padding: 0.75rem;
+            border: 1px solid var(--border-subtle);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        .sim-prescription {
+            margin-top: 1rem;
+            padding-top: 0.85rem;
+            border-top: 1px dashed var(--border-subtle);
+            font-size: 0.88rem;
+        }
+
+        /* Mermaid Diagram Container */
+        .bm-diagram {
+            width: 100%;
+            overflow-x: auto;
+            display: flex;
+            justify-content: center;
+            margin: 2.5rem 0;
+            padding: 2rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .bm-diagram svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        footer {
+            padding: 3.5rem 0;
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 900px) {
+            .page-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            aside.sidebar-toc {
+                position: static;
+                margin-bottom: 2rem;
+            }
+
+            .card-grid,
+            .sim-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .game-matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+            margin: 24px 0 32px 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .game-tile {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #F1EFEA;
+            border: 1px solid #DFDDD6;
+            box-shadow: 0 2px 6px rgba(18, 17, 16, 0.04);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .game-tile:hover {
+            transform: translateY(-3px);
+            background: #FAF9F6;
+            border-color: #1F1E1C;
+            box-shadow: 0 8px 18px rgba(18, 17, 16, 0.08);
+        }
+
+        .game-tile svg.tile-art {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .game-tile:hover svg.tile-art {
+            transform: scale(1.04);
+        }
+
+        .game-tile-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(241, 239, 234, 0.96) 0%, rgba(241, 239, 234, 0.72) 48%, rgba(250, 249, 246, 0.0) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 11px 12px;
+            pointer-events: none;
+        }
+
+        .game-tile-tag {
+            font-size: 0.62rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #5C5B57;
+            margin-bottom: 2px;
+        }
+
+        .game-tile-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #121110;
+            line-height: 1.2;
+        }
+
+        @media (max-width: 1024px) {
+            .game-matrix-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .game-matrix-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+
+    <!-- Beautiful Mermaid Import Script -->
+    <script type="module">
+        import { renderMermaid, THEMES } from 'https://esm.sh/beautiful-mermaid';
+
+        async function renderAllBeautifulMermaid() {
+            const blocks = document.querySelectorAll('pre.mermaid');
+            for (const block of blocks) {
+                const rawCode = block.textContent.trim();
+                const theme = THEMES['github-light'];
+
+                try {
+                    const svg = await renderMermaid(rawCode, {
+                        ...theme,
+                        font: 'Inter, system-ui, -apple-system, sans-serif',
+                        line: '#5C5B57',
+                        nodeSpacing: 38,
+                        layerSpacing: 58,
+                        padding: 24,
+                        transparent: true
+                    });
+
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'bm-diagram';
+                    wrapper.innerHTML = svg;
+                    block.replaceWith(wrapper);
+                } catch (err) {
+                    console.error('beautiful-mermaid render failed:', err);
+                }
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', renderAllBeautifulMermaid);
+        } else {
+            renderAllBeautifulMermaid();
+        }
+    </script>
+</head>
+
+<body id="top">
+    <!-- Header Navigation -->
+    <header class="nav">
+        <div class="wrap">
+            <a class="brand" href="index.html"><span class="logo">E</span>Executive Playbook</a>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><button type="button" aria-haspopup="true">Chapters ▾</button>
+                    <div class="drop">
+                        <a href="game-diagnostics.html">00 · Game Diagnostics</a>
+                        <a href="mental-model-matrix.html" class="active">01 · Mental Model Matrix</a>
+                        <a href="deep-game-theory.html">02 · Deep Game Theory</a>
+                        <a href="rts-consulting.html">03 · RTS &amp; 4X Strategy</a>
+                        <a href="management-playbooks.html">04 · Management Playbooks A–P</a>
+                        <a href="executive-comms.html">05–06 · Executive Comms</a>
+                        <a href="execution-engine.html">07–08 · Execution Engine</a>
+                    </div>
+                </li>
+                <li><a href="#sec-1-matrix">Master Matrix</a></li>
+                <li><a class="cta" href="index.html#act2">Explore Playbook</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="wrap">
+        <div class="page-grid">
+            <!-- Table of Contents Sidebar -->
+            <aside class="sidebar-toc">
+                <div class="sidebar-title">Section 01 · Models</div>
+                <ul class="toc-menu">
+                    <li><a href="#sec-1-tree" class="toc-link">1.0 Decision Tree Topology</a></li>
+                    <li><a href="#sec-1-matrix" class="toc-link">1.1 Master Model Matrix</a></li>
+                    <li><a href="#sec-1-1" class="toc-link">1.2 Complete &amp; Imperfect Info</a></li>
+                    <li><a href="#sec-1-3" class="toc-link">1.3 Cooperative &amp; System Mechanics</a></li>
+                    <li><a href="#sec-1-4" class="toc-link">1.4 Interactive Scenario Evaluator</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="content-body">
+                <div class="hero-banner">
+                    <span class="hero-badge">Section 01 · Strategic Frameworks</span>
+                    <h1>Master Game Mental Model Matrix</h1>
+                    <p class="lead">Every game domain models a specific operational reality within corporate
+                        environments. This section synthesizes 12 canonical gaming domains into concrete organizational
+                        mental models, performance metrics, and 7-year strategic career leverage mechanisms.</p>
+                    <div class="hero-actions">
+                        <a href="#sec-1-matrix" class="cta">Explore Master Matrix →</a>
+                        <a href="#sec-1-4" class="btn"
+                            style="border:1px solid var(--border-subtle); background:var(--bg-surface);">Scenario
+                            Evaluator</a>
+                    </div>
+
+                    <!-- Hand-Crafted Animated SVG Strategic Network Doodle -->
+                    <div class="hero-doodle-canvas">
+                        <svg width="260" height="150" viewBox="0 0 260 150" fill="none"
+                            xmlns="http://www.w3.org/2000/svg" role="img"
+                            aria-label="12 Domain Cognitive Mapping Architecture">
+                            <!-- Background Grid -->
+                            <line x1="20" y1="20" x2="240" y2="20" stroke="#DFDDD6" stroke-width="1"
+                                stroke-dasharray="2 2" />
+                            <line x1="20" y1="75" x2="240" y2="75" stroke="#DFDDD6" stroke-width="1"
+                                stroke-dasharray="2 2" />
+                            <line x1="20" y1="130" x2="240" y2="130" stroke="#DFDDD6" stroke-width="1"
+                                stroke-dasharray="2 2" />
+
+                            <!-- Strategic Nodes -->
+                            <circle cx="40" cy="75" r="8" fill="#1F1E1C" />
+                            <text x="25" y="58" font-family="Fira Code, monospace" font-size="8.5"
+                                fill="#1F1E1C">Chess/Go</text>
+
+                            <circle cx="110" cy="35" r="6" fill="#F1EFEA" stroke="#1F1E1C" stroke-width="1.8" />
+                            <text x="95" y="22" font-family="Fira Code, monospace" font-size="8" fill="#5C5B57">Poker
+                                (EV)</text>
+
+                            <circle cx="110" cy="115" r="6" fill="#F1EFEA" stroke="#1F1E1C" stroke-width="1.8" />
+                            <text x="92" y="132" font-family="Fira Code, monospace" font-size="8"
+                                fill="#5C5B57">Overcooked</text>
+
+                            <circle cx="180" cy="75" r="7" fill="#1F1E1C" />
+                            <text x="165" y="60" font-family="Fira Code, monospace" font-size="8.5"
+                                fill="#1F1E1C">MOBAs/D&amp;D</text>
+
+                            <circle cx="230" cy="75" r="6" fill="#F1EFEA" stroke="#1F1E1C" stroke-width="1.8" />
+                            <text x="210" y="92" font-family="Fira Code, monospace" font-size="8" fill="#5C5B57">Hades
+                                (Meta)</text>
+
+                            <!-- Connecting Vectors -->
+                            <path d="M48 75 L104 35" stroke="#1F1E1C" stroke-width="1.5" />
+                            <path d="M48 75 L104 115" stroke="#1F1E1C" stroke-width="1.5" />
+                            <path d="M116 35 L173 75" stroke="#1F1E1C" stroke-width="1.5" />
+                            <path d="M116 115 L173 75" stroke="#1F1E1C" stroke-width="1.5" />
+                            <path d="M187 75 L224 75" stroke="#1F1E1C" stroke-width="1.5" stroke-dasharray="3 3" />
+                        </svg>
+                        <div class="doodle-caption">Fig 1.1 — Integrated 12-Domain Mental Model Network Topology</div>
+                    </div>
+                </div>
+
+                <!-- Section 1.0 -->
+                <section id="sec-1-tree">
+                    <h2>1.0 Decision Tree Topology &amp; Positional Evaluation</h2>
+                    <p class="sub">In complete-information games such as Chess and Go, strategic evaluation relies on
+                        mapping branching decision trees, anticipating rival counter-moves, and pruning suboptimal paths
+                        using <strong>Minimax Search with Alpha-Beta Pruning</strong>.</p>
+
+                    <!-- Zero-Dependency HTML/CSS Top-Down Game Tree Diagram -->
+                    <div
+                        style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:6px; padding:1.35rem; margin:1.25rem 0; font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif; overflow-x:auto;">
+                        <div style="min-width:740px;">
+
+                            <!-- Root Node -->
+                            <div style="display:flex; flex-direction:column; align-items:center;">
+                                <div
+                                    style="background:#121110; color:#FAF9F6; border:1.5px solid #121110; border-radius:5px; padding:0.65rem 1.25rem; text-align:center;">
+                                    <div
+                                        style="font-family:'Fira Code', monospace; font-size:0.68rem; color:#DFDDD6; text-transform:uppercase; letter-spacing:0.05em;">
+                                        Root Node</div>
+                                    <div style="font-size:0.88rem; font-weight:600;">Current State: Initiative Node
+                                    </div>
+                                </div>
+                                <!-- Vertical Stem Down from Root -->
+                                <div style="width:1.5px; height:18px; background:#5C5B57;"></div>
+                            </div>
+
+                            <!-- Horizontal Tree Branch Bar Across 3 Primary Moves (2fr : 2fr : 1fr proportional grid) -->
+                            <div
+                                style="display:grid; grid-template-columns: 2fr 2fr 1fr; gap:0.85rem; position:relative;">
+                                <!-- Top Horizontal Connecting Rail spanning centers of Col 1 (20%) to Col 3 (90%) -->
+                                <div
+                                    style="position:absolute; top:0; left:20%; right:10%; height:1.5px; background:#5C5B57;">
+                                </div>
+
+                                <!-- BRANCH 1: Move A (2 Leaf Columns) -->
+                                <div style="display:flex; flex-direction:column; align-items:center;">
+                                    <div style="width:1.5px; height:16px; background:#5C5B57;"></div>
+                                    <div
+                                        style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.65rem 0.75rem; text-align:center;">
+                                        <div
+                                            style="font-family:'Fira Code', monospace; font-size:0.68rem; color:#5C5B57; text-transform:uppercase;">
+                                            Move A</div>
+                                        <div style="font-size:0.83rem; font-weight:600; color:#1F1E1C;">Direct Scope
+                                            Claim</div>
+                                    </div>
+                                    <div style="width:1.5px; height:16px; background:#5C5B57;"></div>
+
+                                    <!-- Sub-branches A1 & A2 -->
+                                    <div
+                                        style="width:100%; display:grid; grid-template-columns: 1fr 1fr; gap:0.6rem; position:relative;">
+                                        <div
+                                            style="position:absolute; top:0; left:25%; right:25%; height:1.5px; background:#5C5B57;">
+                                        </div>
+
+                                        <!-- A1 -> LeafA1 -->
+                                        <div style="display:flex; flex-direction:column; align-items:center;">
+                                            <div style="width:1.5px; height:14px; background:#5C5B57;"></div>
+                                            <div
+                                                style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.55rem 0.5rem; text-align:center; font-size:0.78rem; color:#1F1E1C; flex:1; display:flex; align-items:center; justify-content:center;">
+                                                Opponent: Direct Escalation
+                                            </div>
+                                            <div style="width:1.5px; height:14px; background:#5C5B57;"></div>
+                                            <div
+                                                style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.6rem 0.5rem; text-align:center;">
+                                                <div
+                                                    style="font-family:'Fira Code', monospace; font-size:0.76rem; font-weight:600; color:#1F1E1C;">
+                                                    Eval Score: -5.0</div>
+                                                <div style="font-size:0.74rem; color:#5C5B57; margin-top:0.15rem;">High
+                                                    Loss Risk</div>
+                                            </div>
+                                        </div>
+
+                                        <!-- A2 -> LeafA2 -->
+                                        <div style="display:flex; flex-direction:column; align-items:center;">
+                                            <div style="width:1.5px; height:14px; background:#5C5B57;"></div>
+                                            <div
+                                                style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.55rem 0.5rem; text-align:center; font-size:0.78rem; color:#1F1E1C; flex:1; display:flex; align-items:center; justify-content:center;">
+                                                Opponent: Regulatory Block
+                                            </div>
+                                            <div style="width:1.5px; height:14px; background:#5C5B57;"></div>
+                                            <div
+                                                style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.6rem 0.5rem; text-align:center;">
+                                                <div
+                                                    style="font-family:'Fira Code', monospace; font-size:0.76rem; font-weight:600; color:#1F1E1C;">
+                                                    Eval Score: -2.5</div>
+                                                <div style="font-size:0.74rem; color:#5C5B57; margin-top:0.15rem;">
+                                                    Stalled Initiative</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- BRANCH 2: Move B (2 Leaf Columns — Optimal Path) -->
+                                <div style="display:flex; flex-direction:column; align-items:center;">
+                                    <div style="width:1.5px; height:16px; background:#5C5B57;"></div>
+                                    <div
+                                        style="width:100%; background:#F1EFEA; border:1.5px solid #121110; border-radius:4px; padding:0.65rem 0.75rem; text-align:center;">
+                                        <div
+                                            style="font-family:'Fira Code', monospace; font-size:0.68rem; color:#121110; font-weight:600; text-transform:uppercase;">
+                                            Move B · Optimal</div>
+                                        <div style="font-size:0.83rem; font-weight:600; color:#1F1E1C;">Positional
+                                            Center Control</div>
+                                    </div>
+                                    <div style="width:1.5px; height:16px; background:#5C5B57;"></div>
+
+                                    <!-- Sub-branches B1 & B2 -->
+                                    <div
+                                        style="width:100%; display:grid; grid-template-columns: 1fr 1fr; gap:0.6rem; position:relative;">
+                                        <div
+                                            style="position:absolute; top:0; left:25%; right:25%; height:1.5px; background:#5C5B57;">
+                                        </div>
+
+                                        <!-- B1 -> LeafB1 (winNode) -->
+                                        <div style="display:flex; flex-direction:column; align-items:center;">
+                                            <div style="width:1.5px; height:14px; background:#5C5B57;"></div>
+                                            <div
+                                                style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.55rem 0.5rem; text-align:center; font-size:0.78rem; color:#1F1E1C; flex:1; display:flex; align-items:center; justify-content:center;">
+                                                Opponent: Zugzwang / Forced Move
+                                            </div>
+                                            <div style="width:1.5px; height:14px; background:#5C5B57;"></div>
+                                            <div
+                                                style="width:100%; background:#F1EFEA; border:2px solid #121110; border-radius:4px; padding:0.6rem 0.5rem; text-align:center;">
+                                                <div
+                                                    style="font-family:'Fira Code', monospace; font-size:0.76rem; font-weight:600; color:#121110;">
+                                                    Eval Score: +8.5</div>
+                                                <div
+                                                    style="font-size:0.74rem; font-weight:600; color:#1F1E1C; margin-top:0.15rem;">
+                                                    Zugzwang Dominance</div>
+                                            </div>
+                                        </div>
+
+                                        <!-- B2 -> LeafB2 (winNode) -->
+                                        <div style="display:flex; flex-direction:column; align-items:center;">
+                                            <div style="width:1.5px; height:14px; background:#5C5B57;"></div>
+                                            <div
+                                                style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.55rem 0.5rem; text-align:center; font-size:0.78rem; color:#1F1E1C; flex:1; display:flex; align-items:center; justify-content:center;">
+                                                Opponent: Yield Central Territory
+                                            </div>
+                                            <div style="width:1.5px; height:14px; background:#5C5B57;"></div>
+                                            <div
+                                                style="width:100%; background:#F1EFEA; border:2px solid #121110; border-radius:4px; padding:0.6rem 0.5rem; text-align:center;">
+                                                <div
+                                                    style="font-family:'Fira Code', monospace; font-size:0.76rem; font-weight:600; color:#121110;">
+                                                    Eval Score: +6.0</div>
+                                                <div
+                                                    style="font-size:0.74rem; font-weight:600; color:#1F1E1C; margin-top:0.15rem;">
+                                                    Broad Area Influence</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- BRANCH 3: Move C (1 Leaf Column) -->
+                                <div style="display:flex; flex-direction:column; align-items:center;">
+                                    <div style="width:1.5px; height:16px; background:#5C5B57;"></div>
+                                    <div
+                                        style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.65rem 0.75rem; text-align:center;">
+                                        <div
+                                            style="font-family:'Fira Code', monospace; font-size:0.68rem; color:#5C5B57; text-transform:uppercase;">
+                                            Move C</div>
+                                        <div style="font-size:0.83rem; font-weight:600; color:#1F1E1C;">Defensive
+                                            Tactical Retreat</div>
+                                    </div>
+                                    <div style="width:1.5px; height:30px; background:#5C5B57;"></div>
+
+                                    <!-- C1 -> LeafC1 -->
+                                    <div
+                                        style="width:100%; display:flex; flex-direction:column; align-items:center; flex:1;">
+                                        <div
+                                            style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.55rem 0.5rem; text-align:center; font-size:0.78rem; color:#1F1E1C; flex:1; display:flex; align-items:center; justify-content:center;">
+                                            Opponent: Rapid Scope Advance
+                                        </div>
+                                        <div style="width:1.5px; height:14px; background:#5C5B57;"></div>
+                                        <div
+                                            style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.6rem 0.5rem; text-align:center;">
+                                            <div
+                                                style="font-family:'Fira Code', monospace; font-size:0.76rem; font-weight:600; color:#1F1E1C;">
+                                                Eval Score: -1.0</div>
+                                            <div style="font-size:0.74rem; color:#5C5B57; margin-top:0.15rem;">Low
+                                                Leverage</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <div class="callout">
+                                <div class="callout-title">Strategic Insight: Minimax &amp; Zugzwang</div>
+                                <p>Executive leadership in complete-information domains requires forcing the
+                                    counterparty into <em>Zugzwang</em>—a structural position in which every legal move
+                                    available to the adversary deteriorates their strategic posture.</p>
+                            </div>
+                </section>
+
+                <!-- Section 1.1 Visual Domain Grid (3x5 Warm Editorial Theme) -->
+
+                <div class="game-matrix-grid">
+                    <!-- 01. Chess -->
+                    <div class="game-tile">
+                        <svg class="tile-art" viewBox="0 0 320 200" fill="none">
+                            <g stroke="#DFDDD6" stroke-width="1">
+                                <rect x="88" y="14" width="36" height="36" fill="#FAF9F6" />
+                                <rect x="124" y="14" width="36" height="36" fill="#DFDDD6" fill-opacity="0.45" />
+                                <rect x="160" y="14" width="36" height="36" fill="#FAF9F6" />
+                                <rect x="196" y="14" width="36" height="36" fill="#DFDDD6" fill-opacity="0.45" />
+                                <rect x="88" y="50" width="36" height="36" fill="#DFDDD6" fill-opacity="0.45" />
+                                <rect x="124" y="50" width="36" height="36" fill="#DFDDD6" fill-opacity="0.85" />
+                                <rect x="160" y="50" width="36" height="36" fill="#DFDDD6" fill-opacity="0.85" />
+                                <rect x="196" y="50" width="36" height="36" fill="#DFDDD6" fill-opacity="0.45" />
+                                <rect x="88" y="86" width="36" height="36" fill="#FAF9F6" />
+                                <rect x="124" y="86" width="36" height="36" fill="#DFDDD6" fill-opacity="0.45" />
+                                <rect x="160" y="86" width="36" height="36" fill="#FAF9F6" />
+                                <rect x="196" y="86" width="36" height="36" fill="#DFDDD6" fill-opacity="0.45" />
+                            </g>
+                            <circle cx="160" cy="68" r="9" fill="#121110" />
+                            <path d="M160 32V104M124 68H196M134 42L186 94M186 42L134 94" stroke="#5C5B57"
+                                stroke-width="1.4" stroke-dasharray="3 3" />
+                        </svg>
+                        <div class="game-tile-overlay">
+                            <span class="game-tile-tag">Zugzwang</span>
+                            <span class="game-tile-title">Chess</span>
+                        </div>
+                    </div>
+
+                    <!-- 02. Poker (NLHE) -->
+                    <div class="game-tile">
+                        <svg class="tile-art" viewBox="0 0 320 200" fill="none">
+                            <path d="M35 122 Q 95 122, 135 44 T 235 122" stroke="#1F1E1C" stroke-width="2"
+                                fill="#DFDDD6" fill-opacity="0.6" />
+                            <line x1="135" y1="26" x2="135" y2="126" stroke="#5C5B57" stroke-dasharray="3 3"
+                                stroke-width="1.4" />
+                            <rect x="195" y="28" width="32" height="44" rx="4" transform="rotate(-10 195 28)"
+                                fill="#FAF9F6" stroke="#5C5B57" stroke-width="1.5" />
+                            <rect x="214" y="32" width="32" height="44" rx="4" transform="rotate(8 214 32)"
+                                fill="#FAF9F6" stroke="#121110" stroke-width="1.6" />
+                            <circle cx="230" cy="54" r="3.5" fill="#121110" />
+                        </svg>
+                        <div class="game-tile-overlay">
+                            <span class="game-tile-tag">Expected Value</span>
+                            <span class="game-tile-title">Poker (NLHE)</span>
+                        </div>
+                    </div>
+
+                    <!-- 03. Go (Weiqi) -->
+                    <div class="game-tile">
+                        <svg class="tile-art" viewBox="0 0 320 200" fill="none">
+                            <g stroke="#DFDDD6" stroke-width="1.2">
+                                <line x1="65" y1="28" x2="255" y2="28" />
+                                <line x1="65" y1="56" x2="255" y2="56" />
+                                <line x1="65" y1="84" x2="255" y2="84" />
+                                <line x1="65" y1="112" x2="255" y2="112" />
+                                <line x1="95" y1="18" x2="95" y2="126" />
+                                <line x1="135" y1="18" x2="135" y2="126" />
+                                <line x1="175" y1="18" x2="175" y2="126" />
+                                <line x1="215" y1="18" x2="215" y2="126" />
+                            </g>
+                            <circle cx="95" cy="56" r="24" fill="#DFDDD6" fill-opacity="0.65" />
+                            <circle cx="95" cy="56" r="7.5" fill="#121110" />
+                            <circle cx="135" cy="84" r="7.5" fill="#FAF9F6" stroke="#1F1E1C" stroke-width="1.8" />
+                            <path d="M103 54 Q 160 22, 208 27" stroke="#5C5B57" stroke-width="1.6"
+                                stroke-dasharray="4 3" />
+                            <circle cx="215" cy="28" r="7.5" fill="#121110" />
+                        </svg>
+                        <div class="game-tile-overlay">
+                            <span class="game-tile-tag">Tenuki &amp; Shape</span>
+                            <span class="game-tile-title">Go (Weiqi)</span>
+                        </div>
+                    </div>
+
+                    <!-- 04. Diplomacy -->
+                    <div class="game-tile">
+                        <svg class="tile-art" viewBox="0 0 320 200" fill="none">
+                            <polygon points="160,24 230,66 202,116 118,116 90,66" stroke="#DFDDD6" stroke-width="1.6"
+                                fill="#FAF9F6" />
+                            <line x1="160" y1="24" x2="202" y2="116" stroke="#121110" stroke-width="1.8" />
+                            <line x1="90" y1="66" x2="230" y2="66" stroke="#5C5B57" stroke-width="1.4"
+                                stroke-dasharray="4 3" />
+                            <circle cx="160" cy="24" r="6.5" fill="#121110" />
+                            <circle cx="230" cy="66" r="6.5" fill="#5C5B57" />
+                            <circle cx="202" cy="116" r="6.5" fill="#121110" />
+                            <circle cx="118" cy="116" r="6.5" fill="#FAF9F6" stroke="#5C5B57" stroke-width="1.8" />
+                            <circle cx="90" cy="66" r="6.5" fill="#5C5B57" />
+                        </svg>
+                        <div class="game-tile-overlay">
+                            <span class="game-tile-tag">Alliances</span>
+                            <span class="game-tile-title">Diplomacy</span>
+                        </div>
+                    </div>
+
+                    <!-- 05. Bridge -->
+                    <div class="game-tile">
+                        <svg class="tile-art" viewBox="0 0 320 200" fill="none">
+                            <rect x="70" y="46" width="36" height="48" rx="4" fill="#FAF9F6" stroke="#1F1E1C"
+                                stroke-width="1.6" />
+                            <rect x="214" y="46" width="36" height="48" rx="4" fill="#FAF9F6" stroke="#1F1E1C"
+                                stroke-width="1.6" />
+                            <path d="M114 70 H206" stroke="#5C5B57" stroke-width="1.6" stroke-dasharray="3 3" />
+                            <path d="M144 54 Q 158 70, 144 86" stroke="#121110" stroke-width="1.8" fill="none" />
+                            <path d="M158 48 Q 176 70, 158 92" stroke="#121110" stroke-width="1.8" fill="none" />
+                            <circle cx="206" cy="70" r="3.5" fill="#121110" />
+                        </svg>
+                        <div class="game-tile-overlay">
+                            <span class="game-tile-tag">Signaling</span>
+                            <span class="game-tile-title">Bridge</span>
+                        </div>
+                    </div>
+
+                    <!-- 06. Settlers of Catan -->
+                    <div class="game-tile">
+                        <svg class="tile-art" viewBox="0 0 320 200" fill="none">
+                            <polygon points="160,20 190,37 190,71 160,88 130,71 130,37" stroke="#5C5B57"
+                                stroke-width="1.4" fill="#FAF9F6" />
+                            <polygon points="130,71 160,88 160,122 130,139 100,122 100,88" stroke="#5C5B57"
+                                stroke-width="1.4" fill="#FAF9F6" />
+                            <polygon points="190,71 220,88 220,122 190,139 160,122 160,88" stroke="#5C5B57"
+                                stroke-width="1.4" fill="#FAF9F6" />
+                            <circle cx="160" cy="88" r="13" fill="#DFDDD6" />
+                            <circle cx="160" cy="88" r="6.5" fill="#121110" />
+                        </svg>
+                        <div class="game-tile-overlay">
+                            <span class="game-tile-tag">Bottlenecks</span>
+                            <span class="game-tile-title">Settlers of Catan</span>
+                        </div>
+                    </div>
+
+                    <!-- 07. MOBAs (Dota 2 / LoL) -->
+                    <div class="game-tile">
+                        <svg class="tile-art" viewBox="0 0 320 200" fill="none">
+                            <path d="M88 116 L88 30 L232 30" stroke="#DFDDD6" stroke-width="6" stroke-linecap="round" />
+                            <path d="M88 116 L232 116 L232 30" stroke="#DFDDD6" stroke-width="6"
+                                stroke-linecap="round" />
+                            <line x1="88" y1="116" x2="232" y2="30" stroke="#5C5B57" stroke-opacity="0.35"
+                                stroke-width="5" stroke-linecap="round" />
+                            <circle cx="134" cy="56" r="8" fill="#121110" />
+                            <circle cx="186" cy="90" r="8" fill="#5C5B57" />
+                            <circle cx="160" cy="73" r="4" fill="#FAF9F6" stroke="#121110" stroke-width="1.5" />
+                        </svg>
+                        <div class="game-tile-overlay">
+                            <span class="game-tile-tag">Objective Control</span>
+                            <span class="game-tile-title">MOBAs</span>
+                        </div>
+                    </div>
+
+                    <!-- 08. Co-op Chaos (Overcooked) -->
+                    <div class="game-tile">
+                        <svg class="tile-art" viewBox="0 0 320 200" fill="none">
+                            <rect x="48" y="54" width="50" height="34" rx="5" fill="#FAF9F6" stroke="#5C5B57"
+                                stroke-width="1.6" />
+                            <rect x="135" y="54" width="50" height="34" rx="5" fill="#FAF9F6" stroke="#121110"
+                                stroke-width="1.8" />
+                            <rect x="222" y="54" width="50" height="34" rx="5" fill="#FAF9F6" stroke="#5C5B57"
+                                stroke-width="1.6" />
+                            <path d="M103 71 H128 M122 65 L129 71 L122 77" stroke="#121110" stroke-width="1.8" />
+                            <path d="M190 71 H215 M209 65 L216 71 L209 77" stroke="#121110" stroke-width="1.8" />
+                        </svg>
+                        <div class="game-tile-overlay">
+                            <span class="game-tile-tag">Handoffs</span>
+                            <span class="game-tile-title">Co-op Chaos</span>
+                        </div>
+                    </div>
+
+                    <!-- 09. Hidden Role (Among Us) -->
+                    <div class="game-tile">
+                        <svg class="tile-art" viewBox="0 0 320 200" fill="none">
+                            <circle cx="160" cy="72" r="42" stroke="#DFDDD6" stroke-width="1.5"
+                                stroke-dasharray="4 3" />
+                            <circle cx="118" cy="50" r="7.5" fill="#5C5B57" />
+                            <circle cx="202" cy="50" r="7.5" fill="#5C5B57" />
+                            <circle cx="118" cy="94" r="7.5" fill="#5C5B57" />
+                            <circle cx="160" cy="72" r="8.5" fill="#5C5B57" />
+                            <circle cx="202" cy="94" r="11" fill="#DFDDD6" />
+                            <circle cx="202" cy="94" r="6.5" fill="#121110" />
+                        </svg>
+                        <div class="game-tile-overlay">
+                            <span class="game-tile-tag">Asymmetry</span>
+                            <span class="game-tile-title">Hidden Role</span>
+                        </div>
+                    </div>
+
+                    <!-- 10. Tabletop RPGs (D&D) -->
+                    <div class="game-tile">
+                        <svg class="tile-art" viewBox="0 0 320 200" fill="none">
+                            <polygon points="160,20 208,48 208,100 160,128 112,100 112,48" stroke="#1F1E1C"
+                                stroke-width="1.8" fill="#FAF9F6" />
+                            <polygon points="160,38 192,92 128,92" stroke="#5C5B57" stroke-width="1.4" fill="#DFDDD6"
+                                fill-opacity="0.6" />
+                            <line x1="160" y1="20" x2="160" y2="38" stroke="#5C5B57" stroke-width="1.4" />
+                            <line x1="112" y1="48" x2="128" y2="92" stroke="#5C5B57" stroke-width="1.4" />
+                            <line x1="208" y1="48" x2="192" y2="92" stroke="#5C5B57" stroke-width="1.4" />
+                        </svg>
+                        <div class="game-tile-overlay">
+                            <span class="game-tile-tag">Action Economy</span>
+                            <span class="game-tile-title">Tabletop DnD</span>
+                        </div>
+                    </div>
+
+                    <!-- 11. Auto Battlers (TFT) -->
+                    <div class="game-tile">
+                        <svg class="tile-art" viewBox="0 0 320 200" fill="none">
+                            <rect x="80" y="40" width="42" height="42" rx="6" fill="#FAF9F6" stroke="#1F1E1C"
+                                stroke-width="1.6" />
+                            <rect x="139" y="40" width="42" height="42" rx="6" fill="#FAF9F6" stroke="#1F1E1C"
+                                stroke-width="1.6" />
+                            <rect x="198" y="40" width="42" height="42" rx="6" fill="#FAF9F6" stroke="#5C5B57"
+                                stroke-width="1.6" stroke-dasharray="4 3" />
+                            <path d="M122 61 H139 M181 61 H198" stroke="#5C5B57" stroke-width="1.6" />
+                            <path d="M160 102 C 195 102, 219 96, 219 85" stroke="#121110" stroke-width="1.8"
+                                fill="none" />
+                        </svg>
+                        <div class="game-tile-overlay">
+                            <span class="game-tile-tag">Tactics</span>
+                            <span class="game-tile-title">Auto Battlers</span>
+                        </div>
+                    </div>
+
+                    <!-- 12. Roguelikes (Hades) -->
+                    <div class="game-tile">
+                        <svg class="tile-art" viewBox="0 0 320 200" fill="none">
+                            <path
+                                d="M62 108 C 86 108, 86 80, 110 80 C 134 80, 134 94, 150 94 C 174 94, 174 56, 198 56 C 222 56, 222 70, 238 70 L 260 36"
+                                stroke="#121110" stroke-width="2" fill="none" />
+                            <circle cx="110" cy="80" r="3.5" fill="#5C5B57" />
+                            <circle cx="198" cy="56" r="3.5" fill="#5C5B57" />
+                            <circle cx="260" cy="36" r="4.5" fill="#121110" />
+                        </svg>
+                        <div class="game-tile-overlay">
+                            <span class="game-tile-tag">Meta-Progress</span>
+                            <span class="game-tile-title">Roguelikes</span>
+                        </div>
+                    </div>
+
+                    <!-- 13. RTS (StarCraft) -->
+                    <div class="game-tile">
+                        <svg class="tile-art" viewBox="0 0 320 200" fill="none">
+                            <rect x="85" y="32" width="150" height="84" rx="4" stroke="#DFDDD6" stroke-width="1.4"
+                                fill="#FAF9F6" />
+                            <circle cx="115" cy="92" r="14" stroke="#121110" stroke-width="1.5" fill="#DFDDD6"
+                                fill-opacity="0.5" />
+                            <circle cx="205" cy="54" r="14" stroke="#5C5B57" stroke-width="1.4"
+                                stroke-dasharray="3 3" />
+                            <path d="M128 84 L192 60" stroke="#121110" stroke-width="1.6" stroke-dasharray="4 3" />
+                            <circle cx="115" cy="92" r="4" fill="#121110" />
+                        </svg>
+                        <div class="game-tile-overlay">
+                            <span class="game-tile-tag">Macro Tempo</span>
+                            <span class="game-tile-title">RTS (StarCraft)</span>
+                        </div>
+                    </div>
+
+                    <!-- 14. 4X Strategy (Civilization) -->
+                    <div class="game-tile">
+                        <svg class="tile-art" viewBox="0 0 320 200" fill="none">
+                            <circle cx="160" cy="72" r="44" stroke="#DFDDD6" stroke-width="1.5" fill="#FAF9F6" />
+                            <circle cx="160" cy="72" r="26" stroke="#5C5B57" stroke-width="1.4"
+                                stroke-dasharray="3 3" />
+                            <circle cx="160" cy="72" r="7" fill="#121110" />
+                            <path d="M160 28 V116 M116 72 H204" stroke="#DFDDD6" stroke-width="1.2" />
+                        </svg>
+                        <div class="game-tile-overlay">
+                            <span class="game-tile-tag">Tech Tree + Scale</span>
+                            <span class="game-tile-title">4X Strategy</span>
+                        </div>
+                    </div>
+
+                    <!-- 15. Automation (Factorio) -->
+                    <div class="game-tile">
+                        <svg class="tile-art" viewBox="0 0 320 200" fill="none">
+                            <path d="M68 50 H148 V92 H252" stroke="#1F1E1C" stroke-width="2" fill="none" />
+                            <rect x="92" y="38" width="24" height="24" rx="3" fill="#FAF9F6" stroke="#121110"
+                                stroke-width="1.6" />
+                            <rect x="186" y="80" width="24" height="24" rx="3" fill="#FAF9F6" stroke="#121110"
+                                stroke-width="1.6" />
+                            <circle cx="148" cy="71" r="4.5" fill="#5C5B57" />
+                            <path d="M244 86 L253 92 L244 98" stroke="#121110" stroke-width="1.8" fill="none" />
+                        </svg>
+                        <div class="game-tile-overlay">
+                            <span class="game-tile-tag">Throughput</span>
+                            <span class="game-tile-title">Automation</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Section 1.1 -->
+                <section id="sec-1-matrix">
+                    <h2>1.1 The Master Game Model Matrix Table</h2>
+                    <p class="sub">The comprehensive synthesis below outlines the 12 core game domains, their underlying
+                        strategic principles, real-world operational applications, 7-year executive career leverage, and
+                        quantitative diagnostic metrics.</p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Game Domain</th>
+                                    <th>Core Strategic Principle</th>
+                                    <th>Operational Application (Management &amp; Politics)</th>
+                                    <th>Strategic Career &amp; Executive Application (7-Year Mark)</th>
+                                    <th>Key Metric / Diagnostic</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Chess</strong></td>
+                                    <td><strong>Positional Advantage &amp; Zugzwang</strong></td>
+                                    <td>Control core organizational nodes. Force adversaries into <em>Zugzwang</em>
+                                        where any action damages their standing.</td>
+                                    <td>Build deep structural leverage. Never trade high-value career leverage for
+                                        minor, short-term tactical praise.</td>
+                                    <td><strong>Piece Activity Index ($PAI$):</strong> High-leverage vs. low-leverage
+                                        bandwidth ratio.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Poker (NLHE)</strong></td>
+                                    <td><strong>Expected Value ($EV$) &amp; Bayesian Updating</strong></td>
+                                    <td>Decouple process quality from short-term outcomes ("resulting"). Protect team
+                                        morale when optimal execution hits bad luck.</td>
+                                    <td>Operate under imperfect information. Bet aggressively when holding a structural
+                                        edge; fold unviable leads early without sunk-cost bias.</td>
+                                    <td><strong>Expected Value ($EV$):</strong> $$EV = \sum (P_i \cdot V_i)$$</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Go (Weiqi)</strong></td>
+                                    <td><strong>Influence, Shape &amp; Tenuki</strong></td>
+                                    <td>Build broad organizational influence rather than hyper-local micromanagement.
+                                        Practice <em>Tenuki</em>—concede minor battles to win global goals.</td>
+                                    <td>Expand horizontally across business domains rather than getting trapped in a
+                                        single technical niche.</td>
+                                    <td><strong>Influence-to-Territory Ratio:</strong> Scope of organizational reach
+                                        relative to direct footprint.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Diplomacy</strong></td>
+                                    <td><strong>Shadow of the Future &amp; Non-Zero-Sum Alliances</strong></td>
+                                    <td>Build peer alliances (Engineering, Product, Ops) based on incentive alignment
+                                        rather than formal authority.</td>
+                                    <td>Verbal promises fail without aligned incentives. Construct win-win scenarios for
+                                        client sponsors and internal teams.</td>
+                                    <td><strong>Alliance Durability Index ($ADI$):</strong> Alignment percentage of
+                                        cross-functional incentives.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Bridge</strong></td>
+                                    <td><strong>Implicit Signaling &amp; Information Transfer</strong></td>
+                                    <td>Establish precise, low-friction communication protocols. High-performing teams
+                                        act on implicit signals.</td>
+                                    <td>Translate complex technical realities into clear strategic choices for steering
+                                        committees.</td>
+                                    <td><strong>Signal Clarity Ratio:</strong> Speed and accuracy of team response to
+                                        directives.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Settlers of Catan</strong></td>
+                                    <td><strong>Bottleneck Control &amp; Resource Trading</strong></td>
+                                    <td>Identify rate-limiting resources (e.g., SME domain sign-off) and secure control
+                                        over that pipeline early.</td>
+                                    <td>Trade surplus operational capabilities for critical client access or strategic
+                                        project ownership.</td>
+                                    <td><strong>Bottleneck Monopolization Rate:</strong> Degree of control over critical
+                                        path resources.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>MOBAs (Dota 2 / LoL)</strong></td>
+                                    <td><strong>Role Specialization &amp; Objective Control</strong></td>
+                                    <td>Balance team roles ("Carries" vs. "Supports"). Supports remove operational
+                                        friction so Carries scale.</td>
+                                    <td>Control high-value strategic objectives (Baron/Dragon equivalent = core revenue
+                                        programs) over low-impact skirmishes.</td>
+                                    <td><strong>Objective Capture Efficiency:</strong> Success rate on strategic
+                                        milestones vs. tactical noise.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Co-op Chaos (Overcooked)</strong></td>
+                                    <td><strong>Pipeline Bottlenecks &amp; Asymmetric Handoffs</strong></td>
+                                    <td>Eliminate verbal noise during crises. Standardize interfaces ($Inputs
+                                        \rightarrow Transformations \rightarrow Outputs$).</td>
+                                    <td>Map exact processing times per stage to prevent task backlogs at key operational
+                                        choke points.</td>
+                                    <td><strong>Handoff Friction Index ($HFI$):</strong> Time lost during inter-team
+                                        task transitions.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hidden Role (Among Us)</strong></td>
+                                    <td><strong>Information Asymmetry &amp; Hidden Incentives</strong></td>
+                                    <td>Detect passive political resistance. Watch voting patterns and non-verbal
+                                        alignment over spoken promises.</td>
+                                    <td>Screen stakeholders using forced-choice decisions to reveal hidden political
+                                        agendas or passive-aggressive sabotage.</td>
+                                    <td><strong>Behavioral Variance Score:</strong> Deviation between public commitments
+                                        and voting actions.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Tabletop RPGs (D&amp;D)</strong></td>
+                                    <td><strong>Action Economy, Stat Alignment &amp; Aggro</strong></td>
+                                    <td>Match tasks to individual skill profiles. Manage organizational "aggro"
+                                        (political exposure) to shield junior staff.</td>
+                                    <td>Optimize party action economy—ensure every team member executes high-impact
+                                        actions without burning spell slots (mental capacity).</td>
+                                    <td><strong>Action Efficiency Ratio ($AER$):</strong> Ratio of high-impact strategic
+                                        actions to tactical noise per week.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Auto Battlers (TFT)</strong></td>
+                                    <td><strong>Composition Synergy &amp; Tactical Pivoting</strong></td>
+                                    <td>Build modular team compositions with passive synergies. Keep resource reserves
+                                        to pivot without friction.</td>
+                                    <td>Avoid fixating on a single tech stack. Build compound career capital and pivot
+                                        as market dynamics shift.</td>
+                                    <td><strong>Pivot Friction Coefficient:</strong> Cost and downtime incurred when
+                                        shifting team focus or technology.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Roguelikes (Hades)</strong></td>
+                                    <td><strong>Iterative Meta-Progression &amp; Run Optimization</strong></td>
+                                    <td>Treat failed project runs as data points. Build permanent assets (runbooks,
+                                        templates) to raise future baselines.</td>
+                                    <td>Decouple personal identity from single project failures; optimize for long-term
+                                        career meta-progression across a 10–15 year horizon.</td>
+                                    <td><strong>Meta-Asset Accumulation Rate:</strong> Velocity of creating reusable
+                                        tools/IP per project.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 1.2 -->
+                <section id="sec-1-1">
+                    <h2>1.2 Complete &amp; Imperfect Information Game Mechanics</h2>
+                    <p class="sub">High-stakes corporate environments switch fluidly between complete positional board
+                        states and imperfect-information probabilistic betting scenarios.</p>
+
+                    <div class="card-grid">
+                        <div class="card">
+                            <span class="badge-tag">Poker &amp; Probabilistic EV</span>
+                            <h3>Decoupling Process from Outcome ("Resulting")</h3>
+                            <p>In high-variance environments, excellent decisions can produce negative short-term
+                                outcomes due to stochastic variance. Executives must evaluate decisions purely on
+                                expected value ($EV$) prior to outcome realization.</p>
+                            <div class="card-meta">
+                                <strong>Mathematical Expected Value:</strong>
+                                $$EV = \sum_{i=1}^{n} (P_i \cdot V_i)$$
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <span class="badge-tag">Go (Weiqi) &amp; Global Influence</span>
+                            <h3>Tenuki (Strategic Pivoting)</h3>
+                            <p><em>Tenuki</em> is the principle of ignoring a local tactical skirmishes to play a move
+                                of vastly greater global value elsewhere on the board. Leaders who master Tenuki avoid
+                                getting bogged down in low-margin operational disputes.</p>
+                            <div class="card-meta">
+                                <strong>Core Rule:</strong> Concede a $-2$ local tactical loss to capture a $+10$ global
+                                strategic position.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 1.3 -->
+                <section id="sec-1-3">
+                    <h2>1.3 Cooperative, Pipeline &amp; System Mechanics</h2>
+                    <p class="sub">Operational scaling requires optimizing party action economy, standardizing handoff
+                        interfaces, and building resilient meta-assets.</p>
+
+                    <div class="formula-box">
+                        <div class="formula-label">Party Action Economy &amp; Throughput Formula</div>
+                        <p style="margin-bottom:0.75rem;">System throughput in cross-functional execution
+                            ($S_{throughput}$) is governed by the ratio of high-impact strategic actions ($A_{strat}$)
+                            to total action capacity ($A_{total}$), constrained by handoff friction ($HFI$):</p>
+                        $$S_{throughput} = \left( \frac{\sum A_{strat}}{\sum A_{total}} \right) \cdot (1 - HFI)$$
+                    </div>
+
+                    <div class="card-grid">
+                        <div class="card">
+                            <span class="badge-tag">Co-op Chaos (Overcooked)</span>
+                            <h3>Standardized Interface Handoffs</h3>
+                            <p>Execution bottlenecks occur during inter-team handoffs. Standardizing inputs and outputs
+                                ($Inputs \rightarrow Transformations \rightarrow Outputs$) removes verbal noise and
+                                operational friction during high-pressure delivery.</p>
+                            <div class="card-meta">
+                                <strong>Metric:</strong> Handoff Friction Index ($HFI$).
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <span class="badge-tag">Roguelikes (Hades)</span>
+                            <h3>Permanent Meta-Progression</h3>
+                            <p>Failed project initiatives are converted into organizational capital by
+                                institutionalizing permanent runbooks, templates, and automated pipelines, raising the
+                                baseline for all future execution runs.</p>
+                            <div class="card-meta">
+                                <strong>Metric:</strong> Meta-Asset Accumulation Rate.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 1.4 -->
+                <section id="sec-1-4">
+                    <h2>1.4 Interactive Scenario Mental Model Evaluator</h2>
+                    <p class="sub">Select your current operational scenario attributes to calculate the primary
+                        recommended game domain, target metric, and tactical execution focus.</p>
+
+                    <div class="simulator-box">
+                        <div class="sim-grid">
+                            <div>
+                                <div class="slider-group">
+                                    <div class="slider-header">
+                                        <label for="infoSelect">Information Visibility</label>
+                                    </div>
+                                    <select id="infoSelect">
+                                        <option value="complete">Complete Visibility (Perfect Info)</option>
+                                        <option value="hidden" selected>Hidden State / Imperfect Info</option>
+                                        <option value="asymmetric">High Asymmetry / Hidden Motives</option>
+                                    </select>
+                                </div>
+
+                                <div class="slider-group">
+                                    <div class="slider-header">
+                                        <label for="speedSelect">Operational Execution Speed</label>
+                                    </div>
+                                    <select id="speedSelect">
+                                        <option value="turn">Turn-Based / Deliberate Strategy</option>
+                                        <option value="realtime" selected>Real-Time Execution / High Speed</option>
+                                    </select>
+                                </div>
+
+                                <div class="slider-group">
+                                    <div class="slider-header">
+                                        <label for="teamSelect">Team Alignment &amp; Dynamics</label>
+                                    </div>
+                                    <select id="teamSelect">
+                                        <option value="coalition">Multi-Faction Coalition</option>
+                                        <option value="coop" selected>Cooperative Squad / Pipeline</option>
+                                        <option value="adversarial">Direct Adversarial / Zero-Sum</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="sim-output">
+                                <span class="badge-tag" id="evalBadge">RECOMMENDED DOMAIN</span>
+                                <div class="sim-result-title" id="evalTitle">Poker (NLHE) &amp; Overcooked</div>
+                                <p id="evalDesc"
+                                    style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.85rem;">Focus on
+                                    expected value under uncertainty while standardizing pipeline handoffs to eliminate
+                                    execution bottlenecks.</p>
+
+                                <div class="sim-stats-grid">
+                                    <div>
+                                        <span style="color:var(--text-muted); display:block; font-size:0.7rem;">KEY
+                                            METRIC</span>
+                                        <strong id="evalMetric" style="color:var(--text-primary);">HFI / EV
+                                            Ratio</strong>
+                                    </div>
+                                    <div style="border-left:1px solid var(--border-subtle); padding-left:1rem;">
+                                        <span
+                                            style="color:var(--text-muted); display:block; font-size:0.7rem;">STRATEGIC
+                                            FOCUS</span>
+                                        <strong id="evalFocus" style="color:var(--text-primary);">Bayesian
+                                            Updating</strong>
+                                    </div>
+                                </div>
+
+                                <div class="sim-prescription">
+                                    <strong
+                                        style="display:block; margin-bottom:0.25rem; color:var(--text-primary);">Executive
+                                        Actionable Rule:</strong>
+                                    <span id="evalRule" style="color:var(--text-muted);">Standardize team interfaces to
+                                        prevent backlogs while protecting team morale from variance.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="wrap">
+            <p>Strategic Leadership &amp; Executive Playbook © 2026. Self-Contained Multi-Page Web Application.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Evaluator Logic -->
+    <script>
+        const infoSelect = document.getElementById('infoSelect');
+        const speedSelect = document.getElementById('speedSelect');
+        const teamSelect = document.getElementById('teamSelect');
+
+        const evalBadge = document.getElementById('evalBadge');
+        const evalTitle = document.getElementById('evalTitle');
+        const evalDesc = document.getElementById('evalDesc');
+        const evalMetric = document.getElementById('evalMetric');
+        const evalFocus = document.getElementById('evalFocus');
+        const evalRule = document.getElementById('evalRule');
+
+        function updateEvaluator() {
+            const info = infoSelect.value;
+            const speed = speedSelect.value;
+            const team = teamSelect.value;
+
+            if (info === 'complete' && speed === 'turn' && team === 'adversarial') {
+                evalTitle.textContent = "Chess (Positional Advantage)";
+                evalDesc.textContent = "Complete visibility zero-sum game. Focus on board control, calculated sacrifices, and forcing Zugzwang.";
+                evalMetric.textContent = "Piece Activity Index (PAI)";
+                evalFocus.textContent = "Positional Control";
+                evalRule.textContent = "Control core organizational nodes and force adversaries into moves that degrade their standing.";
+            } else if (info === 'hidden' && team === 'adversarial') {
+                evalTitle.textContent = "Poker (NLHE / Expected Value)";
+                evalDesc.textContent = "Imperfect information with stochastic variance. Decouple decision quality from short-term results.";
+                evalMetric.textContent = "Expected Value (EV)";
+                evalFocus.textContent = "Bayesian Updating";
+                evalRule.textContent = "Bet aggressively when holding structural odds; fold unviable initiatives early without sunk-cost bias.";
+            } else if (speed === 'realtime' && team === 'coop') {
+                evalTitle.textContent = "Co-op Chaos (Overcooked)";
+                evalDesc.textContent = "High-speed cooperative execution. Eliminate verbal noise and standardize inter-team interfaces.";
+                evalMetric.textContent = "Handoff Friction Index (HFI)";
+                evalFocus.textContent = "Pipeline Optimization";
+                evalRule.textContent = "Establish clear input-transformation-output boundaries to prevent task backlogs at bottlenecks.";
+            } else if (team === 'coalition') {
+                evalTitle.textContent = "Diplomacy & Settlers of Catan";
+                evalDesc.textContent = "Multi-faction negotiation. Build alliances based on incentive alignment and bottleneck control.";
+                evalMetric.textContent = "Alliance Durability Index (ADI)";
+                evalFocus.textContent = "Non-Zero-Sum Alliances";
+                evalRule.textContent = "Trade surplus operational capabilities for critical path access and strategic sponsor alignment.";
+            } else if (info === 'asymmetric') {
+                evalTitle.textContent = "Hidden Role (Among Us)";
+                evalDesc.textContent = "High information asymmetry and potential political resistance. Evaluate actions over spoken commitments.";
+                evalMetric.textContent = "Behavioral Variance Score";
+                evalFocus.textContent = "Behavioral Screening";
+                evalRule.textContent = "Screen stakeholders using forced-choice decisions to reveal hidden political agendas.";
+            } else {
+                evalTitle.textContent = "Go (Weiqi) & Hades (Meta)";
+                evalDesc.textContent = "Broad area control and long-term iterative meta-progression across your 10-15 year career horizon.";
+                evalMetric.textContent = "Influence & Meta-Asset Rate";
+                evalFocus.textContent = "Tenuki & System Assets";
+                evalRule.textContent = "Concede minor local battles to capture broad global influence and build permanent reusable assets.";
+            }
+        }
+
+        [infoSelect, speedSelect, teamSelect].forEach(select => {
+            select.addEventListener('change', updateEvaluator);
+        });
+        updateEvaluator();
+    </script>
+</body>
+
+</html>

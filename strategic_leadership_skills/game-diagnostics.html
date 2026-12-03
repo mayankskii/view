@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>00 · Game Diagnostics | Strategic Leadership &amp; Executive Playbook</title>
+
+    <script>
+        document.documentElement.className = 'js';
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- KaTeX for Fast & Reliable Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
+    <style>
+        :root {
+            --bg-primary: #FAF9F6;
+            --bg-surface: #F1EFEA;
+            --border-subtle: #DFDDD6;
+            --text-muted: #5C5B57;
+            --text-primary: #1F1E1C;
+            --accent-primary: #121110;
+        }
+
+        /* Base Reset & Academic Layout */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Typography Hierarchy */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Newsreader', 'Georgia', serif;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+        }
+
+        h1 {
+            font-size: clamp(2.25rem, 5vw, 3.25rem);
+            margin-bottom: 1.25rem;
+        }
+
+        h2 {
+            font-size: clamp(1.6rem, 3vw, 2.25rem);
+            margin-top: 3.5rem;
+            margin-bottom: 1.25rem;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 2rem;
+            scroll-margin-top: 5rem;
+        }
+
+        h2:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        h3 {
+            font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+            margin-top: 2rem;
+            margin-bottom: 0.85rem;
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            color: var(--text-primary);
+        }
+
+        p.sub,
+        p.lead {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 52rem;
+            line-height: 1.7;
+        }
+
+        p.act {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        ul,
+        ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.88em;
+            background: var(--bg-surface);
+            padding: 0.15rem 0.4rem;
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* Text Links & Interactive States */
+        a {
+            color: var(--text-primary);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border-subtle);
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        a:hover {
+            border-bottom-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Container & Layout */
+        .wrap {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .page-grid {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 3.5rem;
+            padding: 4rem 0 6rem;
+        }
+
+        /* Header Navigation */
+        header.nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1.1rem 0;
+        }
+
+        header.nav .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        a.brand {
+            font-family: 'Newsreader', 'Georgia', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: none;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.1rem;
+            height: 2.1rem;
+            background-color: var(--accent-primary);
+            color: var(--bg-primary);
+            font-family: 'Newsreader', serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border-radius: 2px;
+        }
+
+        ul.menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+        ul.menu li {
+            position: relative;
+            margin-bottom: 0;
+        }
+
+        ul.menu a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            border-bottom: none;
+        }
+
+        ul.menu a:hover,
+        ul.menu a.active {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        ul.menu button {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0;
+        }
+
+        ul.menu button:hover {
+            color: var(--accent-primary);
+        }
+
+        .drop {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 0.75rem 0;
+            min-width: 260px;
+            box-shadow: none;
+            z-index: 10;
+        }
+
+        li:hover .drop,
+        li:focus-within .drop {
+            display: block;
+        }
+
+        .drop a {
+            display: block;
+            padding: 0.5rem 1.25rem;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            border-bottom: none;
+        }
+
+        .drop a:hover {
+            background-color: var(--bg-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Buttons & CTA */
+        .btn,
+        a.cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.7rem 1.4rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 2px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        a.cta {
+            background-color: var(--accent-primary);
+            color: var(--bg-primary);
+            border: 1px solid var(--accent-primary);
+        }
+
+        a.cta:hover {
+            background-color: var(--bg-surface);
+            color: var(--accent-primary);
+            border: 1px solid var(--accent-primary);
+        }
+
+        /* Sidebar Navigation / TOC */
+        aside.sidebar-toc {
+            position: sticky;
+            top: 5.5rem;
+            height: fit-content;
+        }
+
+        .sidebar-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .toc-menu {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc-menu li {
+            margin-bottom: 0.75rem;
+        }
+
+        .toc-link {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            border-bottom: none;
+            display: block;
+            line-height: 1.4;
+        }
+
+        .toc-link:hover,
+        .toc-link.active {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        /* Main Article Content */
+        .hero-banner {
+            margin-bottom: 3rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.3rem 0.75rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Hero Split Layout (places doodle cleanly on the right on desktop, stacks on mobile) */
+        .hero-split {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        @media (max-width: 820px) {
+            .hero-split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Doodle Container Card */
+        .hero-doodle-canvas {
+            background: #F1EFEA;
+            border: 1px solid #DFDDD6;
+            border-radius: 6px;
+            padding: 1.25rem 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 270px;
+        }
+
+        .doodle-caption {
+            margin-top: 0.65rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.72rem;
+            color: #5C5B57;
+            letter-spacing: 0.02em;
+            text-align: center;
+        }
+
+        /* Doodle Animations */
+        .svg-flow-line {
+            stroke-dasharray: 6 4;
+            animation: dashFlow 2.2s linear infinite;
+        }
+
+        .svg-node-pulse {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: nodePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dashFlow {
+            to {
+                stroke-dashoffset: -20;
+            }
+        }
+
+        @keyframes nodePulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                stroke-width: 2;
+            }
+
+            50% {
+                transform: scale(1.28);
+                stroke-width: 2.6;
+            }
+        }
+
+
+        /* Table Styling - Warm Academic Zero Blue */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin: 2rem 0;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-primary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        thead {
+            background-color: var(--bg-surface);
+            border-bottom: 2px solid var(--border-subtle);
+        }
+
+        th {
+            padding: 1rem 1.1rem;
+            font-family: 'Newsreader', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        td {
+            padding: 1rem 1.1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            vertical-align: top;
+            line-height: 1.55;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg-surface);
+        }
+
+        /* Callout & Detail Boxes */
+        .callout {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-primary);
+            padding: 1.75rem;
+            margin: 2rem 0;
+        }
+
+        .callout-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.65rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Case & Archetype Cards Layout */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .case-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+            margin: 2rem 0;
+        }
+
+        .card,
+        .case-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 1.75rem;
+            position: relative;
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .card:hover,
+        .case-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        .badge-tag {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            padding: 0.2rem 0.55rem;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+
+        .card h3,
+        .case-card h3 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p,
+        .case-card .case-body {
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: var(--text-primary);
+        }
+
+        .card-meta,
+        .case-strategy {
+            margin-top: 1.25rem;
+            padding-top: 0.85rem;
+            border-top: 1px dashed var(--border-subtle);
+            font-size: 0.88rem;
+            color: var(--text-primary);
+        }
+
+        /* Formula Callout Box */
+        .formula-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-primary);
+            padding: 1.75rem;
+            margin: 2rem 0;
+        }
+
+        .formula-label {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Simulator Box */
+        .simulator-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .sim-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .slider-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.35rem;
+        }
+
+        .slider-header label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .slider-val {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        .slider-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: var(--bg-primary);
+            border-radius: 3px;
+            border: 1px solid var(--border-subtle);
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            cursor: pointer;
+        }
+
+        .sim-output {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            padding: 1.5rem;
+        }
+
+        .sim-result-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+            color: var(--text-primary);
+        }
+
+        .sim-stats-grid {
+            display: flex;
+            gap: 1rem;
+            background: var(--bg-surface);
+            padding: 0.75rem;
+            border: 1px solid var(--border-subtle);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        .sim-prescription {
+            margin-top: 1rem;
+            padding-top: 0.85rem;
+            border-top: 1px dashed var(--border-subtle);
+            font-size: 0.88rem;
+        }
+
+        /* Checklist Styling */
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+            margin: 1.75rem 0;
+        }
+
+        .checklist li {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .checklist li:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .checklist li.checked {
+            background-color: var(--bg-primary);
+        }
+
+        .checklist li.checked .check-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .check-box {
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid var(--text-muted);
+            border-radius: 2px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: transparent;
+        }
+
+        .checklist li.checked .check-box {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        /* Mermaid Diagram Container */
+        .bm-diagram {
+            width: 100%;
+            overflow-x: auto;
+            display: flex;
+            justify-content: center;
+            margin: 2.5rem 0;
+            padding: 2rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .bm-diagram svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        footer {
+            padding: 3.5rem 0;
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 900px) {
+            .page-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            aside.sidebar-toc {
+                position: static;
+                margin-bottom: 2rem;
+            }
+
+            .card-grid,
+            .sim-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <!-- Beautiful Mermaid Import Script -->
+    <script type="module">
+        import { renderMermaid, THEMES } from 'https://esm.sh/beautiful-mermaid';
+
+        async function renderAllBeautifulMermaid() {
+            const blocks = document.querySelectorAll('pre.mermaid');
+            for (const block of blocks) {
+                const rawCode = block.textContent.trim();
+                const theme = THEMES['github-light'];
+
+                try {
+                    const svg = await renderMermaid(rawCode, {
+                        ...theme,
+                        font: 'Inter, system-ui, -apple-system, sans-serif',
+                        line: '#5C5B57',
+                        nodeSpacing: 38,
+                        layerSpacing: 58,
+                        padding: 24,
+                        transparent: true
+                    });
+
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'bm-diagram';
+                    wrapper.innerHTML = svg;
+                    block.replaceWith(wrapper);
+                } catch (err) {
+                    console.error('beautiful-mermaid render failed:', err);
+                }
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', renderAllBeautifulMermaid);
+        } else {
+            renderAllBeautifulMermaid();
+        }
+    </script>
+</head>
+
+<body id="top">
+    <!-- Header Navigation -->
+    <header class="nav">
+        <div class="wrap">
+            <a class="brand" href="index.html"><span class="logo">E</span>Executive Playbook</a>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><button type="button" aria-haspopup="true">Chapters ▾</button>
+                    <div class="drop">
+                        <a href="game-diagnostics.html" class="active">00 · Game Diagnostics</a>
+                        <a href="mental-model-matrix.html">01 · Mental Model Matrix</a>
+                        <a href="deep-game-theory.html">02 · Deep Game Theory</a>
+                        <a href="rts-consulting.html">03 · RTS &amp; 4X Strategy</a>
+                        <a href="management-playbooks.html">04 · Management Playbooks A–P</a>
+                        <a href="executive-comms.html">05–06 · Executive Comms</a>
+                        <a href="execution-engine.html">07–08 · Execution Engine</a>
+                    </div>
+                </li>
+                <li><a href="#sec-0-8">Politics Field Manual</a></li>
+                <li><a class="cta" href="index.html#act2">Explore Playbook</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="wrap">
+        <div class="page-grid">
+            <!-- Table of Contents Sidebar -->
+            <aside class="sidebar-toc">
+                <div class="sidebar-title">Section 00 · Diagnostics</div>
+                <ul class="toc-menu">
+                    <li><a href="#sec-0-1" class="toc-link">0.1 Diagnostic Decision Rubric</a></li>
+                    <li><a href="#sec-0-2" class="toc-link">0.2 Strategic Misattribution Error</a></li>
+                    <li><a href="#sec-0-3" class="toc-link">0.3 Finite vs. Infinite Games</a></li>
+                    <li><a href="#sec-0-4" class="toc-link">0.4 Four Strategic Archetypes</a></li>
+                    <li><a href="#sec-0-5" class="toc-link">0.5 Mathematical Foundations</a></li>
+                    <li><a href="#sec-0-6" class="toc-link">0.6 Live Game Classifier</a></li>
+                    <li><a href="#sec-0-7" class="toc-link">0.7 Market Signal Matrix</a></li>
+                    <li><a href="#sec-0-8" class="toc-link">0.8 Practical Office Politics Manual</a></li>
+                    <li><a href="#sec-0-9" class="toc-link">0.9 Pre-Decision Audit Checklist</a></li>
+                    <li><a href="#sec-0-10" class="toc-link">0.10 Master Operating Framework</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="content-body">
+                <div class="hero-banner">
+                    <span class="hero-badge">Section 00 · Diagnostic Calibration</span>
+                    <h1>Game Identification &amp; Operational Calibration</h1>
+                    <p class="lead">Most executive failures are not execution errors—they are <strong>classification
+                            errors</strong>. Before applying any strategic mental model, an executive must accurately
+                        diagnose the operational environment. Misidentifying a cooperative infinite game as a zero-sum
+                        finite game is a fatal executive mistake.</p>
+                    <div class="hero-split">
+                        <!-- Existing Hero Text Column -->
+                        <div class="hero-copy">
+                            <!-- Keep your existing "Section 00 · Diagnostic Calibration" eyebrow, <h1>, and <p> lead text here -->
+
+                            <div class="hero-actions">
+                                <a href="#sec-0-6" class="cta">Launch Interactive Classifier →</a>
+                                <a href="#sec-0-4" class="btn"
+                                    style="border:1px solid var(--border-subtle); background:var(--bg-surface);">Explore
+                                    Archetypes</a>
+                            </div>
+                        </div>
+
+                        <!-- Added Animated Hero Doodle Column -->
+                        <div class="hero-doodle-canvas">
+                            <svg width="240" height="175" viewBox="0 0 240 175" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" role="img"
+                                aria-label="Game tree topology doodle showing structural payoff branching">
+                                <!-- Grid sketch lines -->
+                                <line x1="20" y1="20" x2="220" y2="20" stroke="#DFDDD6" stroke-width="1"
+                                    stroke-dasharray="2 2"></line>
+                                <line x1="20" y1="88" x2="220" y2="88" stroke="#DFDDD6" stroke-width="1"
+                                    stroke-dasharray="2 2"></line>
+                                <line x1="20" y1="155" x2="220" y2="155" stroke="#DFDDD6" stroke-width="1"
+                                    stroke-dasharray="2 2"></line>
+
+                                <!-- Root Node -->
+                                <circle cx="38" cy="88" r="7" fill="#1F1E1C"></circle>
+                                <text x="22" y="72" font-family="Fira Code, monospace" font-size="9" fill="#1F1E1C"
+                                    font-weight="500">EGO (t₀)</text>
+
+                                <!-- Branches -->
+                                <path d="M45 84 C 75 65, 90 42, 122 42" stroke="#1F1E1C" stroke-width="1.8" fill="none">
+                                </path>
+                                <path d="M45 92 C 75 111, 90 134, 122 134" stroke="#B84A27" stroke-width="1.8"
+                                    class="svg-flow-line" fill="none"></path>
+
+                                <!-- Mid Nodes -->
+                                <circle cx="126" cy="42" r="6" fill="#FAF9F6" stroke="#1F1E1C" stroke-width="2">
+                                </circle>
+                                <circle cx="126" cy="134" r="6" fill="#FAF9F6" stroke="#B84A27" stroke-width="2"
+                                    class="svg-node-pulse"></circle>
+                                <text x="108" y="28" font-family="Fira Code, monospace" font-size="8.5"
+                                    fill="#5C5B57">Cooperate</text>
+                                <text x="108" y="152" font-family="Fira Code, monospace" font-size="8.5"
+                                    fill="#B84A27">Preempt</text>
+
+                                <!-- Terminal Branches -->
+                                <path d="M132 42 L 185 26" stroke="#2D6A4F" stroke-width="1.6"></path>
+                                <path d="M132 42 L 185 58" stroke="#5C5B57" stroke-width="1.3"></path>
+                                <path d="M132 134 L 185 116" stroke="#C98A1C" stroke-width="1.6"></path>
+                                <path d="M132 134 L 185 150" stroke="#B84A27" stroke-width="1.6"></path>
+
+                                <!-- Payoff Leaves -->
+                                <rect x="188" y="18" width="38" height="16" rx="2" fill="#E8F3EE" stroke="#2D6A4F">
+                                </rect>
+                                <text x="193" y="29" font-family="Fira Code, monospace" font-size="8.5"
+                                    fill="#2D6A4F">(4, 4)</text>
+
+                                <rect x="188" y="50" width="38" height="16" rx="2" fill="#F1EFEA" stroke="#C2BFB6">
+                                </rect>
+                                <text x="193" y="61" font-family="Fira Code, monospace" font-size="8.5"
+                                    fill="#5C5B57">(1, 5)</text>
+
+                                <rect x="188" y="108" width="38" height="16" rx="2" fill="#FDF4E3" stroke="#C98A1C">
+                                </rect>
+                                <text x="193" y="119" font-family="Fira Code, monospace" font-size="8.5"
+                                    fill="#9A650D">(5, 1)</text>
+
+                                <rect x="188" y="142" width="38" height="16" rx="2" fill="#FCECE8" stroke="#B84A27">
+                                </rect>
+                                <text x="193" y="153" font-family="Fira Code, monospace" font-size="8.5"
+                                    fill="#B84A27">(2, 2)</text>
+                            </svg>
+                            <div class="doodle-caption">Fig 0.1 — Extensive-form payoff asymmetry</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Section 0.1 -->
+                <section id="sec-0-1">
+                    <h2>0.1 The "What Game Are You Playing?" Diagnostic Decision Rubric</h2>
+                    <p>Use this decision rubric to evaluate any project, client interaction, or political dynamic across
+                        four structural axes: <em>Information Symmetry, Repeat Interactions, Payoff Structure, and
+                            Player Count</em>.</p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Information Symmetry</th>
+                                    <th>Repeat Interactions</th>
+                                    <th>Payoff Structure</th>
+                                    <th>Player Count</th>
+                                    <th>Mapped Game Model</th>
+                                    <th>Executive Strategic Focus</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Complete Visibility</strong><br>(No hidden state)</td>
+                                    <td>High<br>(Multi-round)</td>
+                                    <td>Zero-Sum / Strict Win-Lose</td>
+                                    <td>1v1 or Dual Coalitions</td>
+                                    <td><strong>Chess</strong></td>
+                                    <td>Positional depth, calculated sacrifices, Zugzwang.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Incomplete</strong><br>(Hidden cards/motives)</td>
+                                    <td>Medium<br>(High variance)</td>
+                                    <td>Expected Value ($EV$)</td>
+                                    <td>Multi-Player (2–8)</td>
+                                    <td><strong>Poker</strong></td>
+                                    <td>Bayesian updating, risk management, hand history audits.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Incomplete / Asymmetric</strong></td>
+                                    <td>High<br>(Long-term)</td>
+                                    <td>Non-Zero-Sum / Area Control</td>
+                                    <td>Multi-Faction</td>
+                                    <td><strong>Go (Weiqi)</strong></td>
+                                    <td>Influence mapping, Tenuki (knowing when to pivot away).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hidden Roles / Hidden Motives</strong></td>
+                                    <td>High<br>(High trust risk)</td>
+                                    <td>Asymmetric Survival</td>
+                                    <td>Team vs. Impostor</td>
+                                    <td><strong>Hidden Role</strong><br>(Among Us / Mafia)</td>
+                                    <td>Behavioral screening, voting pattern analysis, forced choices.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Asymmetric Info / High Speed</strong></td>
+                                    <td>Dynamic Real-Time</td>
+                                    <td>Resource Bottleneck</td>
+                                    <td>Co-op Teams</td>
+                                    <td><strong>Co-op Chaos</strong><br>(Overcooked)</td>
+                                    <td>Interface standardization, pipeline throughput optimization.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>No Verbal Info / High Trust</strong></td>
+                                    <td>High<br>(Partner Pairs)</td>
+                                    <td>Cooperative Synergy</td>
+                                    <td>2v2 Fixed Pairs</td>
+                                    <td><strong>Bridge</strong></td>
+                                    <td>Implicit signaling, standardized convention protocols.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 0.2 -->
+                <section id="sec-0-2">
+                    <h2>0.2 The Strategic Misattribution Error</h2>
+                    <div class="callout">
+                        <div class="callout-title">Diagnostic Insight: The Chess Trap</div>
+                        <p>The most common failure mode for mid-career leaders is assuming all corporate interactions
+                            are <strong>Chess</strong> (perfect information, pure logic, zero-sum). Corporate
+                            environments are almost universally <strong>Imperfect-Information Multi-Player
+                                Games</strong> (Poker + Diplomacy + Go). Treating an ambiguous stakeholder as a chess
+                            opponent leads to paranoid over-calculation, while ignoring variance leads to toxic
+                            "resulting" (judging decision quality purely by short-term outcomes).</p>
+                    </div>
+                </section>
+
+                <!-- Section 0.3 -->
+                <section id="sec-0-3">
+                    <h2>0.3 Finite vs. Infinite Games in Corporate Leadership</h2>
+                    <p>Derived from James Carse and Simon Sinek, corporate strategy operates across two distinct time
+                        horizons:</p>
+
+                    <!-- Zero-Dependency HTML/CSS Finite vs. Infinite Game Diagram -->
+                    <div
+                        style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:6px; padding:1.35rem; margin:1.25rem 0; font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">
+
+                        <div style="display:grid; grid-template-columns: 1fr auto 1fr; gap:1rem; align-items:center;">
+
+                            <!-- Left Column: Finite Game -->
+                            <div
+                                style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:6px; padding:1rem; height:100%; display:flex; flex-direction:column;">
+                                <div
+                                    style="font-family:'Fira Code', monospace; font-size:0.74rem; font-weight:600; color:#5C5B57; text-transform:uppercase; letter-spacing:0.04em; text-align:center; padding-bottom:0.65rem; margin-bottom:0.85rem; border-bottom:1px solid #DFDDD6;">
+                                    Finite Game · Quarterly Target
+                                </div>
+
+                                <div
+                                    style="display:flex; flex-direction:column; align-items:center; flex:1; justify-content:space-between;">
+                                    <div
+                                        style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.65rem 0.85rem; text-align:center; font-size:0.84rem; font-weight:500; color:#1F1E1C;">
+                                        Fixed Rules &amp; Boundaries
+                                    </div>
+
+                                    <div
+                                        style="color:#5C5B57; font-family:'Fira Code', monospace; font-size:0.8rem; line-height:1; padding:0.3rem 0;">
+                                        ↓</div>
+
+                                    <div
+                                        style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.65rem 0.85rem; text-align:center; font-size:0.84rem; font-weight:500; color:#1F1E1C;">
+                                        Known Players &amp; Metrics
+                                    </div>
+
+                                    <div
+                                        style="color:#5C5B57; font-family:'Fira Code', monospace; font-size:0.8rem; line-height:1; padding:0.3rem 0;">
+                                        ↓</div>
+
+                                    <div
+                                        style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.65rem 0.85rem; text-align:center; font-size:0.84rem; font-weight:500; color:#1F1E1C;">
+                                        Win / Lose Endpoint
+                                    </div>
+
+                                    <div
+                                        style="color:#5C5B57; font-family:'Fira Code', monospace; font-size:0.8rem; line-height:1; padding:0.3rem 0;">
+                                        ↓</div>
+
+                                    <div
+                                        style="width:100%; background:#FCECE8; border:1px solid #DFDDD6; border-left:3px solid #B84A27; border-radius:4px; padding:0.65rem 0.85rem; text-align:center; font-size:0.84rem; font-weight:600; color:#1F1E1C;">
+                                        Resource Depletion &amp; Friction
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Center Horizontal Connector: Subordinated To -->
+                            <div
+                                style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 0.25rem;">
+                                <div
+                                    style="background:#121110; color:#FAF9F6; font-family:'Fira Code', monospace; font-size:0.7rem; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; padding:0.35rem 0.65rem; border-radius:4px; white-space:nowrap; margin-bottom:0.35rem;">
+                                    Subordinated To
+                                </div>
+                                <div
+                                    style="font-family:'Fira Code', monospace; font-size:1.15rem; font-weight:600; color:#1F1E1C; line-height:1;">
+                                    ⟹
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Infinite Game -->
+                            <div
+                                style="background:#FAF9F6; border:1.5px solid #5C5B57; border-radius:6px; padding:1rem; height:100%; display:flex; flex-direction:column;">
+                                <div
+                                    style="font-family:'Fira Code', monospace; font-size:0.74rem; font-weight:600; color:#1F1E1C; text-transform:uppercase; letter-spacing:0.04em; text-align:center; padding-bottom:0.65rem; margin-bottom:0.85rem; border-bottom:1px solid #DFDDD6;">
+                                    Infinite Game · Career Trajectory
+                                </div>
+
+                                <div
+                                    style="display:flex; flex-direction:column; align-items:center; flex:1; justify-content:space-between;">
+                                    <div
+                                        style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.65rem 0.85rem; text-align:center; font-size:0.84rem; font-weight:500; color:#1F1E1C;">
+                                        Evolving Rules &amp; Boundaries
+                                    </div>
+
+                                    <div
+                                        style="color:#5C5B57; font-family:'Fira Code', monospace; font-size:0.8rem; line-height:1; padding:0.3rem 0;">
+                                        ↓</div>
+
+                                    <div
+                                        style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.65rem 0.85rem; text-align:center; font-size:0.84rem; font-weight:500; color:#1F1E1C;">
+                                        Unknown &amp; Changing Players
+                                    </div>
+
+                                    <div
+                                        style="color:#5C5B57; font-family:'Fira Code', monospace; font-size:0.8rem; line-height:1; padding:0.3rem 0;">
+                                        ↓</div>
+
+                                    <div
+                                        style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.65rem 0.85rem; text-align:center; font-size:0.84rem; font-weight:500; color:#1F1E1C;">
+                                        Perpetual System Continuity
+                                    </div>
+
+                                    <div
+                                        style="color:#5C5B57; font-family:'Fira Code', monospace; font-size:0.8rem; line-height:1; padding:0.3rem 0;">
+                                        ↓</div>
+
+                                    <div
+                                        style="width:100%; background:#E8F3EE; border:1px solid #DFDDD6; border-left:3px solid #2D6A4F; border-radius:4px; padding:0.65rem 0.85rem; text-align:center; font-size:0.84rem; font-weight:600; color:#1F1E1C;">
+                                        Compounding Capital &amp; Reputation
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <ul>
+                        <li><strong>The Finite Trap:</strong> Winning a tactical debate with a peer manager at the cost
+                            of permanent political friction. You won the round ($+1$ Finite) but degraded your coalition
+                            trust ($-10$ Infinite).</li>
+                        <li><strong>The Infinite Rule:</strong> Structure every tactical victory such that it
+                            strengthens your long-term position, optionality, and trust reserve for future rounds.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 0.4: Four Strategic Archetypes -->
+                <section id="sec-0-4">
+                    <h2>0.4 The Four Core Strategic Archetypes</h2>
+                    <p class="sub">Every competitive arena can be mapped onto four canonical $2 \times 2$ topologies
+                        defined by the ordering of four symmetric payoffs: <strong>Temptation ($T$)</strong> to defect
+                        unilaterally, <strong>Reward ($R$)</strong> for mutual cooperation, <strong>Punishment
+                            ($P$)</strong> for mutual defection, and the <strong>Sucker's Payoff ($S$)</strong> for
+                        unilateral cooperation.</p>
+
+                    <div class="card-grid">
+                        <div class="card">
+                            <span class="badge-tag">T &gt; R &gt; P &gt; S</span>
+                            <h3>1. Prisoner's Dilemma (Attrition)</h3>
+                            <p>Individual rationality strictly dominates collective welfare. Regardless of what rivals
+                                do, each actor gains by cutting price, escalating ad spend, or hoarding talent—driving
+                                the industry into a low-margin trap.</p>
+                            <div class="card-meta">
+                                <strong>Lever:</strong> Change the game via repeated-play shadow of the future
+                                ($\delta$) or binding price-match clauses.
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <span class="badge-tag">R &gt; T &gt; P &gt; S</span>
+                            <h3>2. Stag Hunt (Trust &amp; Ecosystem)</h3>
+                            <p>Two pure Nash equilibria exist: a high-payoff cooperative equilibrium (building a shared
+                                technical standard) and a low-payoff defensive equilibrium (proprietary silos). Failure
+                                stems from <em>strategic uncertainty</em>, not greed.</p>
+                            <div class="card-meta">
+                                <strong>Lever:</strong> Publicly burn bridges, publish open specifications, and lower
+                                rivals' perceived risk of coordination.
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <span class="badge-tag">T &gt; R &gt; S &gt; P</span>
+                            <h3>3. Hawk–Dove / Chicken (Brinkmanship)</h3>
+                            <p>Mutual escalation ($P$) is catastrophic for both players (e.g., mutually assured patent
+                                litigation or capacity gluts). Advantage belongs entirely to the player who can credibly
+                                commit to never swerving first.</p>
+                            <div class="card-meta">
+                                <strong>Lever:</strong> Irreversible sunk capital, public board mandates, or removing
+                                your own steering wheel early.
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <span class="badge-tag">R &gt; S &gt; T &gt; P</span>
+                            <h3>4. Battle of the Sexes (Standards)</h3>
+                            <p>Both players strongly prefer coordinating on <em>any</em> single standard over
+                                fragmentation, but each prefers a different standard (e.g., competing AI inference
+                                protocols or regional rail gauges).</p>
+                            <div class="card-meta">
+                                <strong>Lever:</strong> First-mover velocity, developer subsidies, and asymmetric
+                                side-payments to lock in focal points.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 0.5: Mathematical Foundations -->
+                <section id="sec-0-5">
+                    <h2>0.5 Mathematical Foundations: Cooperation Thresholds &amp; Repeated Play</h2>
+                    <p class="sub">One-shot games rarely reflect corporate reality. When competitors interact repeatedly
+                        across quarters, the <strong>discount factor</strong> $\delta \in (0,1)$—representing the
+                        probability that the relationship continues plus the time value of capital—determines whether
+                        cooperation is self-enforcing.</p>
+
+                    <div class="formula-box">
+                        <div class="formula-label">Grim Trigger Sustainability Condition</div>
+                        <p style="margin-bottom:0.75rem;">Under a grim-trigger strategy, mutual cooperation yields a
+                            geometric series of $R$, whereas defecting yields a one-time windfall $T$ followed by
+                            perpetual punishment $P$:</p>
+                        $$\sum_{t=0}^{\infty} \delta^t R \;\ge\; T + \sum_{t=1}^{\infty} \delta^t P
+                        \;\;\Longrightarrow\;\; \delta^* \ge \frac{T - R}{T - P}$$
+                    </div>
+
+                    <p>Notice the diagnostic insight hidden in $\delta^*$: if a market disruption (such as an imminent
+                        regulatory ban or expiring patent) causes $\delta$ to drop below $\frac{T - R}{T - P}$, rational
+                        incumbents will immediately abandon tacit pricing discipline and trigger a price war—even before
+                        the disruption occurs.</p>
+                </section>
+
+                <!-- Section 0.6: Interactive Live Game Classifier -->
+                <section id="sec-0-6">
+                    <h2>0.6 Live Strategic Arena Classifier Simulator</h2>
+                    <p class="sub">Adjust the four structural parameters below to model your current competitive
+                        environment. The engine computes the active game archetype, critical discount factor $\delta^*$,
+                        and recommended executive posture in real time.</p>
+
+                    <div class="simulator-box">
+                        <div class="sim-grid">
+                            <div>
+                                <div class="slider-group">
+                                    <div class="slider-header">
+                                        <label for="temptationSlider">Unilateral Defection Gain ($T$)</label>
+                                        <span class="slider-val" id="temptationVal">7.5</span>
+                                    </div>
+                                    <span class="slider-desc">Short-term share or margin captured if you undercut while
+                                        rivals hold firm.</span>
+                                    <input type="range" id="temptationSlider" min="1" max="10" step="0.5" value="7.5">
+                                </div>
+
+                                <div class="slider-group">
+                                    <div class="slider-header">
+                                        <label for="rewardSlider">Mutual Coordination Payoff ($R$)</label>
+                                        <span class="slider-val" id="rewardVal">6.0</span>
+                                    </div>
+                                    <span class="slider-desc">Sustainable industry profitability when all major players
+                                        maintain discipline.</span>
+                                    <input type="range" id="rewardSlider" min="1" max="10" step="0.5" value="6.0">
+                                </div>
+
+                                <div class="slider-group">
+                                    <div class="slider-header">
+                                        <label for="punishmentSlider">Mutual Escalation Payoff ($P$)</label>
+                                        <span class="slider-val" id="punishmentVal">3.0</span>
+                                    </div>
+                                    <span class="slider-desc">Outcome when everyone defects (e.g., protracted price war
+                                        or mutual litigation).</span>
+                                    <input type="range" id="punishmentSlider" min="0" max="9" step="0.5" value="3.0">
+                                </div>
+
+                                <div class="slider-group" style="margin-bottom:0;">
+                                    <div class="slider-header">
+                                        <label for="suckerSlider">Unilateral Cooperation Payoff ($S$)</label>
+                                        <span class="slider-val" id="suckerVal">1.5</span>
+                                    </div>
+                                    <span class="slider-desc">Your payoff if you hold pricing/standards while rivals
+                                        aggressively defect.</span>
+                                    <input type="range" id="suckerSlider" min="0" max="9" step="0.5" value="1.5">
+                                </div>
+                            </div>
+
+                            <div class="sim-output">
+                                <span class="badge-tag" id="simBadge">T &gt; R &gt; P &gt; S</span>
+                                <div class="sim-result-title" id="simArchetype">Prisoner's Dilemma</div>
+                                <p id="simSummary"
+                                    style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.85rem;">Defection
+                                    strictly dominates cooperation. Without repeated-game enforcement, rational actors
+                                    converge on mutual attrition.</p>
+
+                                <div class="sim-stats-grid">
+                                    <div>
+                                        <span style="color:var(--text-muted); display:block; font-size:0.7rem;">MIN
+                                            STABILITY (δ*)</span>
+                                        <strong id="simDelta" style="color:var(--text-primary);">0.33</strong>
+                                    </div>
+                                    <div style="border-left:1px solid var(--border-subtle); padding-left:1rem;">
+                                        <span
+                                            style="color:var(--text-muted); display:block; font-size:0.7rem;">EQUILIBRIUM
+                                            TYPE</span>
+                                        <strong id="simEqType" style="color:var(--text-primary);">Dominant
+                                            Defection</strong>
+                                    </div>
+                                </div>
+
+                                <div class="sim-prescription">
+                                    <strong
+                                        style="display:block; margin-bottom:0.25rem; color:var(--text-primary);">Prescribed
+                                        Executive Move:</strong>
+                                    <span id="simAction" style="color:var(--text-muted);">Increase observability of
+                                        rival pricing, institute transparent matching rules, and avoid one-off
+                                        discounting that erodes δ.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 0.7: Observable Market Signal Matrix -->
+                <section id="sec-0-7">
+                    <h2>0.7 Observable Market Signal Matrix</h2>
+                    <p class="sub">In practice, payoff matrices are never handed to you on a whiteboard. Use observable
+                        market telemetry to infer the structural game before committing capital.</p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Market Signal</th>
+                                    <th>Indicated Game</th>
+                                    <th>Common Strategic Trap</th>
+                                    <th>Corrective Mechanism</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>High fixed costs + undifferentiated product</strong></td>
+                                    <td>Prisoner's Dilemma</td>
+                                    <td>Chasing incremental volume via secret rebates</td>
+                                    <td>Capacity discipline &amp; transparent price books</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Strong network effects + low switching cost</strong></td>
+                                    <td>Stag Hunt</td>
+                                    <td>Waiting for competitors to validate demand first</td>
+                                    <td>Anchor partnerships &amp; open-source reference kits</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Binary regulatory or spectrum auction</strong></td>
+                                    <td>Hawk–Dove (Chicken)</td>
+                                    <td>Keeping optionality open during bidding rounds</td>
+                                    <td>Pre-committed credit lines &amp; irrevocable JV terms</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Fragmented supplier/API standards</strong></td>
+                                    <td>Battle of the Sexes</td>
+                                    <td>Over-engineering technical purity over adoption</td>
+                                    <td>Subsidize early integrators to establish focal point</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 0.8: Practical Office Politics Case Manual -->
+                <section id="sec-0-8">
+                    <h2>0.8 Practical Office Politics: High-Level Diagnostic Field Manual</h2>
+                    <p class="sub">Navigating organizational dynamics requires recognizing the hidden game underlying
+                        routine workplace friction. Below are practical case breakdowns from real-world enterprise
+                        politics.</p>
+
+                    <div class="case-grid">
+                        <article class="case-card">
+                            <span class="badge-tag">Case Example 01 · Hidden-Role Game</span>
+                            <h3>The Credit-Stealing Peer</h3>
+                            <div class="case-body">
+                                <strong>Scenario:</strong> A peer lead regularly adopts your architectural proposals in
+                                private 1:1 discussions, then presents them in director-level steering committees as
+                                their own strategic vision.<br><br>
+                                <strong>Naive Response (Chess Mindset):</strong> Confronting the peer publicly in the
+                                committee meeting. This creates a zero-sum, he-said-she-said debate that makes both of
+                                you look unprofessional to executive sponsors.<br><br>
+                                <strong>Executive Move (Poker &amp; Public Ledger Strategy):</strong> Establish a
+                                transparent public artifact trail prior to committee meetings. Publish timestamped RFCs,
+                                pre-meeting architectural briefs, and run live pre-demo dry-runs with key stakeholders.
+                                By making work visible early, you eliminate the hidden-state advantage without engaging
+                                in direct conflict.
+                            </div>
+                            <div class="case-strategy">
+                                <strong>Core Principle:</strong> Convert hidden-state games into transparent public
+                                ledgers.
+                            </div>
+                        </article>
+
+                        <article class="case-card">
+                            <span class="badge-tag">Case Example 02 · Go &amp; Area Control</span>
+                            <h3>The Territory-Guarding VP (Siloed Empire)</h3>
+                            <div class="case-body">
+                                <strong>Scenario:</strong> A VP of Infrastructure blocks cross-functional API
+                                integrations to protect their headcount and maintain strict operational gatekeeping over
+                                core data pipelines.<br><br>
+                                <strong>Naive Response (Direct Attack):</strong> Escalating to the CTO to force API
+                                access. This initiates a protracted political turf war that burns executive goodwill and
+                                creates permanent institutional enemies.<br><br>
+                                <strong>Executive Move (Tenuki / Pivot Strategy):</strong> Play away from the contested
+                                node. Build a coalition with adjacent affected business units (e.g., Analytics and
+                                Growth) to define a secondary lightweight data-streaming layer. Once 80% of downstream
+                                reporting bypasses the legacy bottleneck, the isolated VP must open integration access
+                                or face obsolescence.
+                            </div>
+                            <div class="case-strategy">
+                                <strong>Core Principle:</strong> Never fight for a heavily defended stronghold when you
+                                can surround it through external coalition building.
+                            </div>
+                        </article>
+
+                        <article class="case-card">
+                            <span class="badge-tag">Case Example 03 · Co-op Bottleneck</span>
+                            <h3>The Uncooperative Junior / Passive-Aggressive Bottleneck</h3>
+                            <div class="case-body">
+                                <strong>Scenario:</strong> A critical senior developer on a cross-functional squad
+                                resists new project requirements by nodding in meetings but delaying deliverables under
+                                the guise of "technical debt cleanup."<br><br>
+                                <strong>Naive Response (Micro-Management):</strong> Demanding daily status updates and
+                                micro-managing commit histories, increasing friction and passive resistance.<br><br>
+                                <strong>Executive Move (Micro-Quests &amp; Definition of Done):</strong> Reframe vague
+                                multi-week tasks into discrete 48-hour micro-quests with immutable Definitions of Done
+                                (DoD). Require public queue tracking via Weighted Shortest Job First (WSJF)
+                                prioritization. The developer's output is judged neutrally by system metrics, removing
+                                personal politics from performance review.
+                            </div>
+                            <div class="case-strategy">
+                                <strong>Core Principle:</strong> Depersonalize friction by replacing subjective
+                                management oversight with objective process constraints.
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Section 0.9: Pre-Decision Audit Checklist -->
+                <section id="sec-0-9">
+                    <h2>0.9 The 15-Minute Pre-Decision Audit Checklist</h2>
+                    <p class="sub">Run this four-step diagnostic checklist with your leadership team before approving
+                        any major pricing change, M&amp;A bid, or platform launch. Click items below to mark them
+                        complete during your review:</p>
+
+                    <ul class="checklist" id="auditChecklist">
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>Identify the Active Counterparties:</strong> List the 2–4
+                                actors whose simultaneous or sequential choices directly alter your ROI.</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>Rank Payoffs ($T, R, P, S$) Empirically:</strong> Verify
+                                whether mutual escalation ($P$) is worse than unilateral restraint ($S$)—distinguishing
+                                Chicken from Prisoner's Dilemma.</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>Audit Information Observability:</strong> Determine how
+                                quickly rivals can detect your move. Unobservable moves turn Stag Hunts into Prisoner's
+                                Dilemmas.</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>Design the Commitment Device:</strong> Specify what
+                                visible, costly action makes your intended strategy credible to every other player on
+                                the board.</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 0.10: Master Operating Framework Diagram -->
+                <section id="sec-0-10">
+                    <h2>0.10 Strategic Leadership &amp; Career Operating System</h2>
+                    <p class="sub">The complete executive engine synthesizes strategic game models, field-tested
+                        management playbooks, and boardroom communication frameworks into a single unified architecture.
+                    </p>
+                    <!-- Zero-Dependency HTML/CSS Leadership & Career Operating System Diagram -->
+                    <div
+                        style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:6px; padding:1.35rem; margin:1.25rem 0; font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">
+
+                        <!-- Tier 1: Strategic Game Models -->
+                        <div style="background:#FAF9F6; border:1.5px solid #DFDDD6; border-radius:6px; padding:1rem;">
+                            <div
+                                style="font-family:'Fira Code', monospace; font-size:0.74rem; font-weight:600; color:#5C5B57; text-transform:uppercase; letter-spacing:0.04em; text-align:center; padding-bottom:0.65rem; margin-bottom:0.85rem; border-bottom:1px solid #DFDDD6;">
+                                1. Strategic Game Models
+                            </div>
+
+                            <div
+                                style="display:grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap:0.65rem;">
+                                <div
+                                    style="background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.75rem 0.8rem; text-align:center;">
+                                    <div
+                                        style="font-size:0.84rem; font-weight:600; color:#1F1E1C; margin-bottom:0.2rem;">
+                                        ♟️ Chess</div>
+                                    <div style="font-size:0.78rem; color:#5C5B57; line-height:1.35;">Positional Control
+                                    </div>
+                                </div>
+
+                                <div
+                                    style="background:#F1EFEA; border:1.5px solid #5C5B57; border-radius:4px; padding:0.75rem 0.8rem; text-align:center; position:relative;">
+                                    <div
+                                        style="font-size:0.84rem; font-weight:600; color:#1F1E1C; margin-bottom:0.2rem;">
+                                        ♠️ Poker</div>
+                                    <div style="font-size:0.78rem; color:#5C5B57; line-height:1.35;">EV &amp; Bayesian
+                                        Updating</div>
+                                    <div
+                                        style="font-family:'Fira Code', monospace; font-size:0.66rem; color:#1F1E1C; font-weight:600; margin-top:0.35rem;">
+                                        Primary Bridge ↓</div>
+                                </div>
+
+                                <div
+                                    style="background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.75rem 0.8rem; text-align:center;">
+                                    <div
+                                        style="font-size:0.84rem; font-weight:600; color:#1F1E1C; margin-bottom:0.2rem;">
+                                        ⚡ StarCraft</div>
+                                    <div style="font-size:0.78rem; color:#5C5B57; line-height:1.35;">APM &amp; Macro
+                                        Allocation</div>
+                                </div>
+
+                                <div
+                                    style="background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.75rem 0.8rem; text-align:center;">
+                                    <div
+                                        style="font-size:0.84rem; font-weight:600; color:#1F1E1C; margin-bottom:0.2rem;">
+                                        ⚪ Go</div>
+                                    <div style="font-size:0.78rem; color:#5C5B57; line-height:1.35;">Territorial
+                                        Influence &amp; Tenuki</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vertical Connector: G2 ==> P3 -->
+                        <div style="display:flex; flex-direction:column; align-items:center; margin:0.45rem 0;">
+                            <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                            <div
+                                style="background:#121110; color:#FAF9F6; font-family:'Fira Code', monospace; font-size:0.68rem; font-weight:600; letter-spacing:0.04em; padding:0.22rem 0.65rem; border-radius:3px;">
+                                POKER (EV) ⟹ ESCALATION &amp; TENUKI
+                            </div>
+                            <div style="width:2px; height:10px; background:#5C5B57;"></div>
+                            <div
+                                style="font-family:'Fira Code', monospace; font-size:0.8rem; line-height:0.6; color:#5C5B57; margin-bottom:0.2rem;">
+                                ▼</div>
+                        </div>
+
+                        <!-- Tier 2: Workplace Execution Playbooks -->
+                        <div style="background:#FAF9F6; border:1.5px solid #DFDDD6; border-radius:6px; padding:1rem;">
+                            <div
+                                style="font-family:'Fira Code', monospace; font-size:0.74rem; font-weight:600; color:#5C5B57; text-transform:uppercase; letter-spacing:0.04em; text-align:center; padding-bottom:0.65rem; margin-bottom:0.85rem; border-bottom:1px solid #DFDDD6;">
+                                2. Workplace Execution Playbooks
+                            </div>
+
+                            <div
+                                style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:0.6rem;">
+                                <div
+                                    style="background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.75rem 0.7rem; text-align:center;">
+                                    <div
+                                        style="font-size:0.83rem; font-weight:600; color:#1F1E1C; margin-bottom:0.2rem;">
+                                        🛠️ Micro-Quests</div>
+                                    <div style="font-size:0.77rem; color:#5C5B57; line-height:1.35;">&amp; DoD</div>
+                                </div>
+
+                                <div
+                                    style="background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.75rem 0.7rem; text-align:center;">
+                                    <div
+                                        style="font-size:0.83rem; font-weight:600; color:#1F1E1C; margin-bottom:0.2rem;">
+                                        📜 Public Repos</div>
+                                    <div style="font-size:0.77rem; color:#5C5B57; line-height:1.35;">&amp; Demos</div>
+                                </div>
+
+                                <div
+                                    style="background:#F1EFEA; border:1.5px solid #5C5B57; border-radius:4px; padding:0.75rem 0.7rem; text-align:center;">
+                                    <div
+                                        style="font-size:0.83rem; font-weight:600; color:#1F1E1C; margin-bottom:0.2rem;">
+                                        ⚖️ Escalation</div>
+                                    <div style="font-size:0.77rem; color:#5C5B57; line-height:1.35;">&amp; Tenuki</div>
+                                    <div
+                                        style="font-family:'Fira Code', monospace; font-size:0.66rem; color:#1F1E1C; font-weight:600; margin-top:0.35rem;">
+                                        Decision Hinge ↓</div>
+                                </div>
+
+                                <div
+                                    style="background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.75rem 0.7rem; text-align:center;">
+                                    <div
+                                        style="font-size:0.83rem; font-weight:600; color:#1F1E1C; margin-bottom:0.2rem;">
+                                        📊 WSJF</div>
+                                    <div style="font-size:0.77rem; color:#5C5B57; line-height:1.35;">Backlog Queue</div>
+                                </div>
+
+                                <div
+                                    style="background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.75rem 0.7rem; text-align:center;">
+                                    <div
+                                        style="font-size:0.83rem; font-weight:600; color:#1F1E1C; margin-bottom:0.2rem;">
+                                        🛡️ Force</div>
+                                    <div style="font-size:0.77rem; color:#5C5B57; line-height:1.35;">Multipliers</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vertical Connector: P3 ==> C2 -->
+                        <div style="display:flex; flex-direction:column; align-items:center; margin:0.45rem 0;">
+                            <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                            <div
+                                style="background:#121110; color:#FAF9F6; font-family:'Fira Code', monospace; font-size:0.68rem; font-weight:600; letter-spacing:0.04em; padding:0.22rem 0.65rem; border-radius:3px;">
+                                ESCALATION &amp; TENUKI ⟹ TRADE-OFF MATRIX &amp; BATNA
+                            </div>
+                            <div style="width:2px; height:10px; background:#5C5B57;"></div>
+                            <div
+                                style="font-family:'Fira Code', monospace; font-size:0.8rem; line-height:0.6; color:#5C5B57; margin-bottom:0.2rem;">
+                                ▼</div>
+                        </div>
+
+                        <!-- Tier 3: Executive Communication Engine -->
+                        <div style="background:#FAF9F6; border:1.5px solid #5C5B57; border-radius:6px; padding:1rem;">
+                            <div
+                                style="font-family:'Fira Code', monospace; font-size:0.74rem; font-weight:600; color:#1F1E1C; text-transform:uppercase; letter-spacing:0.04em; text-align:center; padding-bottom:0.65rem; margin-bottom:0.85rem; border-bottom:1px solid #DFDDD6;">
+                                3. Executive Communication Engine
+                            </div>
+
+                            <div
+                                style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:0.65rem;">
+                                <div
+                                    style="background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.75rem 0.85rem; text-align:center;">
+                                    <div
+                                        style="font-size:0.84rem; font-weight:600; color:#1F1E1C; margin-bottom:0.2rem;">
+                                        📢 BLUF</div>
+                                    <div style="font-size:0.78rem; color:#5C5B57; line-height:1.35;">&amp; Framing</div>
+                                </div>
+
+                                <div
+                                    style="background:#F1EFEA; border:1.5px solid #121110; border-radius:4px; padding:0.75rem 0.85rem; text-align:center;">
+                                    <div
+                                        style="font-size:0.84rem; font-weight:600; color:#1F1E1C; margin-bottom:0.2rem;">
+                                        🤝 Trade-Off Matrix</div>
+                                    <div style="font-size:0.78rem; color:#5C5B57; line-height:1.35;">&amp; BATNA</div>
+                                </div>
+
+                                <div
+                                    style="background:#F1EFEA; border:1px solid #DFDDD6; border-radius:4px; padding:0.75rem 0.85rem; text-align:center;">
+                                    <div
+                                        style="font-size:0.84rem; font-weight:600; color:#1F1E1C; margin-bottom:0.2rem;">
+                                        📈 PERT &amp;</div>
+                                    <div style="font-size:0.78rem; color:#5C5B57; line-height:1.35;">Contingency Buffers
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="wrap">
+            <p>Strategic Leadership &amp; Executive Playbook © 2026. Self-Contained Multi-Page Web Application.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // 1. Interactive Game Classifier Logic
+        const sliders = {
+            T: document.getElementById('temptationSlider'),
+            R: document.getElementById('rewardSlider'),
+            P: document.getElementById('punishmentSlider'),
+            S: document.getElementById('suckerSlider')
+        };
+
+        const vals = {
+            T: document.getElementById('temptationVal'),
+            R: document.getElementById('rewardVal'),
+            P: document.getElementById('punishmentVal'),
+            S: document.getElementById('suckerVal')
+        };
+
+        const simBadge = document.getElementById('simBadge');
+        const simArchetype = document.getElementById('simArchetype');
+        const simSummary = document.getElementById('simSummary');
+        const simDelta = document.getElementById('simDelta');
+        const simEqType = document.getElementById('simEqType');
+        const simAction = document.getElementById('simAction');
+
+        function classifyGame() {
+            const T = parseFloat(sliders.T.value);
+            const R = parseFloat(sliders.R.value);
+            const P = parseFloat(sliders.P.value);
+            const S = parseFloat(sliders.S.value);
+
+            vals.T.textContent = T.toFixed(1);
+            vals.R.textContent = R.toFixed(1);
+            vals.P.textContent = P.toFixed(1);
+            vals.S.textContent = S.toFixed(1);
+
+            if (T > R && R > P && P > S) {
+                const delta = ((T - R) / (T - P)).toFixed(2);
+                simBadge.textContent = 'T > R > P > S';
+                simArchetype.textContent = "Prisoner's Dilemma";
+                simSummary.textContent = "Defection strictly dominates cooperation. Without repeated-game enforcement, rational actors converge on mutual attrition.";
+                simDelta.textContent = delta;
+                simEqType.textContent = "Dominant Defection";
+                simAction.textContent = "Increase observability of rival pricing, institute transparent matching rules, and avoid one-off discounting that erodes δ.";
+            } else if (R >= T && T > P && P >= S) {
+                simBadge.textContent = 'R > T > P > S';
+                simArchetype.textContent = "Stag Hunt (Assurance Game)";
+                simSummary.textContent = "Mutual cooperation is the highest payoff, but strategic fear of being left alone (S) can trap players in defensive silos.";
+                simDelta.textContent = "N/A (Payoff Dominant)";
+                simEqType.textContent = "Dual Nash Equilibria";
+                simAction.textContent = "Signal commitment publicly, publish open standards, and co-invest upfront to eliminate rivals' coordination anxiety.";
+            } else if (T > R && R >= S && S > P) {
+                simBadge.textContent = 'T > R > S > P';
+                simArchetype.textContent = "Hawk–Dove (Chicken)";
+                simSummary.textContent = "Mutual escalation (P) is worse than backing down (S). Victory goes to whoever credibly commits to holding course.";
+                simDelta.textContent = "Brinkmanship";
+                simEqType.textContent = "Anti-Coordination";
+                simAction.textContent = "Deploy irreversible sunk investments or public board mandates early so rivals must swerve to avoid P.";
+            } else if (R > S && S >= T && T > P) {
+                simBadge.textContent = 'R > S > T > P';
+                simArchetype.textContent = "Battle of the Sexes (Standards)";
+                simSummary.textContent = "Both sides lose heavily from fragmentation (P), but disagree on which standard or protocol should become dominant.";
+                simDelta.textContent = "Focal Point";
+                simEqType.textContent = "Asymmetric Coordination";
+                simAction.textContent = "Move first with developer subsidies or offer asymmetric revenue-sharing to lock in your preferred focal point.";
+            } else if (R >= T && S >= P) {
+                simBadge.textContent = 'R ≥ T & S ≥ P';
+                simArchetype.textContent = "Harmony / Pure Alignment";
+                simSummary.textContent = "Cooperation is a strictly dominant strategy for all players regardless of rival actions.";
+                simDelta.textContent = "0.00 (Unconditional)";
+                simEqType.textContent = "Dominant Cooperation";
+                simAction.textContent = "Execute at maximum speed; minimal governance friction is needed because incentives naturally align.";
+            } else {
+                simBadge.textContent = 'CUSTOM ORDERING';
+                simArchetype.textContent = "Asymmetric / Hybrid Regime";
+                simSummary.textContent = "Your payoff ordering sits outside the four symmetric canonical games, indicating asymmetric cost structures or niche protection.";
+                simDelta.textContent = T > P ? Math.max(0, (T - R) / (T - P)).toFixed(2) : "0.00";
+                simEqType.textContent = "Mixed / Context-Dependent";
+                simAction.textContent = "Map each competitor's specific payoff matrix separately rather than assuming symmetric incentives.";
+            }
+        }
+
+        Object.values(sliders).forEach(slider => {
+            slider.addEventListener('input', classifyGame);
+        });
+        classifyGame();
+
+        // 2. Interactive Checklist Toggle
+        function toggleCheck(el) {
+            el.classList.toggle('checked');
+        }
+    </script>
+</body>
+
+</html>

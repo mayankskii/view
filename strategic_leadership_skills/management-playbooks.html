@@ -1,0 +1,2786 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>04 · Management Playbooks A–T | Strategic Leadership &amp; Executive Playbook</title>
+
+    <script>
+        document.documentElement.className = 'js';
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- KaTeX for Fast & Reliable Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
+    <style>
+        :root {
+            --bg-primary: #FAF9F6;
+            --bg-surface: #F1EFEA;
+            --border-subtle: #DFDDD6;
+            --text-muted: #5C5B57;
+            --text-primary: #1F1E1C;
+            --accent-primary: #121110;
+        }
+
+        /* Base Reset & Academic Layout */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Typography Hierarchy */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Newsreader', 'Georgia', serif;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+        }
+
+        h1 {
+            font-size: clamp(2.25rem, 5vw, 3.25rem);
+            margin-bottom: 1.25rem;
+        }
+
+        h2 {
+            font-size: clamp(1.6rem, 3vw, 2.25rem);
+            margin-top: 3.5rem;
+            margin-bottom: 1.25rem;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 2rem;
+            scroll-margin-top: 5rem;
+        }
+
+        h2:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        h3 {
+            font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+            margin-top: 2.25rem;
+            margin-bottom: 0.85rem;
+            scroll-margin-top: 5rem;
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            color: var(--text-primary);
+        }
+
+        p.sub,
+        p.lead {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 52rem;
+            line-height: 1.7;
+        }
+
+        p.act {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        ul,
+        ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.88em;
+            background: var(--bg-surface);
+            padding: 0.15rem 0.4rem;
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* Text Links & Interactive States */
+        a {
+            color: var(--text-primary);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border-subtle);
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        a:hover {
+            border-bottom-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Container & Layout */
+        .wrap {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .page-grid {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 3.5rem;
+            padding: 4rem 0 6rem;
+        }
+
+        /* Header Navigation */
+        header.nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1.1rem 0;
+        }
+
+        header.nav .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        a.brand {
+            font-family: 'Newsreader', 'Georgia', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: none;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.1rem;
+            height: 2.1rem;
+            background-color: var(--accent-primary);
+            color: var(--bg-primary);
+            font-family: 'Newsreader', serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border-radius: 2px;
+        }
+
+        ul.menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+        ul.menu li {
+            position: relative;
+            margin-bottom: 0;
+        }
+
+        ul.menu a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            border-bottom: none;
+        }
+
+        ul.menu a:hover,
+        ul.menu a.active {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        ul.menu button {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0;
+        }
+
+        ul.menu button:hover {
+            color: var(--accent-primary);
+        }
+
+        .drop {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 0.75rem 0;
+            min-width: 260px;
+            box-shadow: none;
+            z-index: 10;
+        }
+
+        li:hover .drop,
+        li:focus-within .drop {
+            display: block;
+        }
+
+        .drop a {
+            display: block;
+            padding: 0.5rem 1.25rem;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            border-bottom: none;
+        }
+
+        .drop a:hover {
+            background-color: var(--bg-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Buttons & CTA */
+        .btn,
+        a.cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.7rem 1.4rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 2px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        a.cta {
+            background-color: var(--accent-primary);
+            color: var(--bg-primary);
+            border: 1px solid var(--accent-primary);
+        }
+
+        a.cta:hover {
+            background-color: var(--bg-surface);
+            color: var(--accent-primary);
+            border: 1px solid var(--accent-primary);
+        }
+
+        /* Sidebar Navigation / TOC */
+        aside.sidebar-toc {
+            position: sticky;
+            top: 5.5rem;
+            height: fit-content;
+            max-height: calc(100vh - 7rem);
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .sidebar-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .toc-menu {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc-menu li {
+            margin-bottom: 0.6rem;
+        }
+
+        .toc-link {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-bottom: none;
+            display: block;
+            line-height: 1.35;
+        }
+
+        .toc-link:hover,
+        .toc-link.active {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        /* Main Content Body */
+        .content-body {
+            width: 100%;
+            min-width: 0; /* Prevents flex/grid overflow */
+        }
+
+        .hero-banner {
+            margin-bottom: 3rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.3rem 0.75rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Hero Split Layout */
+        .hero-split {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        @media (max-width: 820px) {
+            .hero-split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Doodle Container Card */
+        .hero-doodle-canvas {
+            background: #F1EFEA;
+            border: 1px solid #DFDDD6;
+            border-radius: 6px;
+            padding: 1.25rem 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 270px;
+        }
+
+        .doodle-caption {
+            margin-top: 0.65rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.72rem;
+            color: #5C5B57;
+            letter-spacing: 0.02em;
+            text-align: center;
+        }
+
+        /* Doodle Animations */
+        .svg-flow-line {
+            stroke-dasharray: 6 4;
+            animation: dashFlow 2.2s linear infinite;
+        }
+
+        .svg-node-pulse {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: nodePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dashFlow {
+            to {
+                stroke-dashoffset: -20;
+            }
+        }
+
+        @keyframes nodePulse {
+            0%, 100% {
+                transform: scale(1);
+                stroke-width: 2;
+            }
+            50% {
+                transform: scale(1.28);
+                stroke-width: 2.6;
+            }
+        }
+
+        /* Scenario Content Blocks (Clean Academic Flow, No Overused Outer Boxes) */
+        .scenario-block {
+            margin-bottom: 3.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px dashed var(--border-subtle);
+        }
+
+        .scenario-block:last-of-type {
+            border-bottom: none;
+        }
+
+        .scenario-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .badge-tag {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 0.2rem 0.55rem;
+            display: inline-block;
+        }
+
+        .scenario-grid-pointers {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            margin: 1.25rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .scenario-grid-pointers {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pointer-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 1.1rem 1.25rem;
+        }
+
+        .pointer-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.35rem;
+        }
+
+        .pointer-desc {
+            font-size: 0.88rem;
+            color: var(--text-primary);
+            line-height: 1.55;
+        }
+
+        /* Table Styling - Warm Academic Zero Blue */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin: 2rem 0;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-primary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        thead {
+            background-color: var(--bg-surface);
+            border-bottom: 2px solid var(--border-subtle);
+        }
+
+        th {
+            padding: 1rem 1.1rem;
+            font-family: 'Newsreader', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        td {
+            padding: 1rem 1.1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            vertical-align: top;
+            line-height: 1.55;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg-surface);
+        }
+
+        /* Callout & Detail Boxes */
+        .callout {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-primary);
+            padding: 1.5rem 1.75rem;
+            margin: 1.75rem 0;
+        }
+
+        .callout-warning {
+            border-left-color: #B84A27;
+            background-color: #FDF9F7;
+        }
+
+        .callout-math {
+            border-left-color: #2D6A4F;
+            background-color: #F6F9F7;
+        }
+
+        .callout-action {
+            border-left-color: #121110;
+            background-color: #F1EFEA;
+        }
+
+        .callout-antipattern {
+            border-left-color: #B84A27;
+            background-color: #FCECE8;
+            padding: 1.5rem 1.75rem;
+            margin: 1.5rem 0;
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid #B84A27;
+        }
+
+        .callout-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Formula Callout Box */
+        .formula-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-primary);
+            padding: 1.5rem 1.75rem;
+            margin: 1.75rem 0;
+            max-width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        .formula-label {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 0.65rem;
+        }
+
+        /* Checklist Styling */
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+            margin: 1.75rem 0;
+        }
+
+        .checklist li {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .checklist li:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .checklist li.checked {
+            background-color: var(--bg-primary);
+        }
+
+        .checklist li.checked .check-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .check-box {
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid var(--text-muted);
+            border-radius: 2px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: transparent;
+        }
+
+        .checklist li.checked .check-box {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        /* Beautiful Mermaid Diagram Container */
+        .bm-diagram {
+            width: 100%;
+            overflow-x: auto;
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+            padding: 1.75rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .bm-diagram svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        footer {
+            padding: 3.5rem 0;
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 900px) {
+            .page-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            aside.sidebar-toc {
+                position: static;
+                margin-bottom: 2rem;
+                max-height: none;
+            }
+        }
+    </style>
+
+    <!-- Beautiful Mermaid Import Script -->
+    <script type="module">
+        import { renderMermaid, THEMES } from 'https://esm.sh/beautiful-mermaid';
+
+        async function renderAllBeautifulMermaid() {
+            const blocks = document.querySelectorAll('pre.mermaid');
+            for (const block of blocks) {
+                const rawCode = block.textContent.trim();
+                const theme = THEMES['github-light'];
+
+                try {
+                    const svg = await renderMermaid(rawCode, {
+                        ...theme,
+                        font: 'Inter, system-ui, -apple-system, sans-serif',
+                        line: '#5C5B57',
+                        nodeSpacing: 38,
+                        layerSpacing: 58,
+                        padding: 24,
+                        transparent: true
+                    });
+
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'bm-diagram';
+                    wrapper.innerHTML = svg;
+                    block.replaceWith(wrapper);
+                } catch (err) {
+                    console.error('beautiful-mermaid render failed:', err);
+                }
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', renderAllBeautifulMermaid);
+        } else {
+            renderAllBeautifulMermaid();
+        }
+    </script>
+</head>
+
+<body id="top">
+    <!-- Header Navigation -->
+    <header class="nav">
+        <div class="wrap">
+            <a class="brand" href="index.html"><span class="logo">E</span>Executive Playbook</a>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><button type="button" aria-haspopup="true">Chapters ▾</button>
+                    <div class="drop">
+                        <a href="game-diagnostics.html">00 · Game Diagnostics</a>
+                        <a href="mental-model-matrix.html">01 · Mental Model Matrix</a>
+                        <a href="deep-game-theory.html">02 · Deep Game Theory</a>
+                        <a href="rts-consulting.html">03 · RTS &amp; 4X Strategy</a>
+                        <a href="management-playbooks.html" class="active">04 · Management Playbooks A–T</a>
+                        <a href="executive-comms.html">05–06 · Executive Comms</a>
+                        <a href="execution-engine.html">07–08 · Execution Engine</a>
+                    </div>
+                </li>
+                <li><a href="#sec-4-cheatsheet">Cheat Sheet</a></li>
+                <li><a class="cta" href="index.html#act2">Explore Playbook</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="wrap">
+        <div class="page-grid">
+            <!-- Table of Contents Sidebar -->
+            <aside class="sidebar-toc">
+                <div class="sidebar-title">Section 04 · Management Playbooks</div>
+                <ul class="toc-menu">
+                    <li><a href="#sec-4-quad" class="toc-link">4.0 Talent Matrix Calibration</a></li>
+                    <li><a href="#sec-4-a" class="toc-link">A: Uncooperative Junior</a></li>
+                    <li><a href="#sec-4-b" class="toc-link">B: New Joiner Onboarding</a></li>
+                    <li><a href="#sec-4-c" class="toc-link">C: Countering Credit Theft</a></li>
+                    <li><a href="#sec-4-d" class="toc-link">D: Senior Blockers &amp; Silos</a></li>
+                    <li><a href="#sec-4-e" class="toc-link">E: Competing Priorities</a></li>
+                    <li><a href="#sec-4-f" class="toc-link">F: Insecure Managers</a></li>
+                    <li><a href="#sec-4-g" class="toc-link">G: Bimodal Team Performance</a></li>
+                    <li><a href="#sec-4-h" class="toc-link">H: Chronic Procrastination</a></li>
+                    <li><a href="#sec-4-i" class="toc-link">I: Promotion &amp; Raise Fights</a></li>
+                    <li><a href="#sec-4-j" class="toc-link">J: Peer to Boss Transition</a></li>
+                    <li><a href="#sec-4-k" class="toc-link">K: Poisoned Chalice Legacy</a></li>
+                    <li><a href="#sec-4-l" class="toc-link">L: Shadow Layoffs &amp; Re-orgs</a></li>
+                    <li><a href="#sec-4-m" class="toc-link">M: Weaponized Bureaucracy</a></li>
+                    <li><a href="#sec-4-n" class="toc-link">N: IC Superpower Trap</a></li>
+                    <li><a href="#sec-4-o" class="toc-link">O: Layoffs &amp; Survivor Guilt</a></li>
+                    <li><a href="#sec-4-p" class="toc-link">P: Executive Sponsor Change</a></li>
+                    <li><a href="#sec-4-q" class="toc-link">Q: Architecture Bike-Shedding</a></li>
+                    <li><a href="#sec-4-r" class="toc-link">R: Vendor Hold-Up &amp; Monopoly</a></li>
+                    <li><a href="#sec-4-s" class="toc-link">S: Executive Shiny Object Trap</a></li>
+                    <li><a href="#sec-4-t" class="toc-link">T: Remote / Hybrid Friction</a></li>
+                    <li><a href="#sec-4-antipatterns" class="toc-link">4.5 Failure Anti-Patterns</a></li>
+                    <li><a href="#sec-4-cheatsheet" class="toc-link">4.6 Diagnostic Cheat Sheet</a></li>
+                    <li><a href="#sec-4-checklist" class="toc-link">4.7 Audit Checklist</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="content-body">
+                <div class="hero-banner">
+                    <span class="hero-badge">Section 04 · Workplace Execution &amp; Career Fights</span>
+                    <h1>Comprehensive Workplace Management Playbooks</h1>
+                    <p class="lead">20 rigorous, field-tested management playbooks covering talent calibration, peer-to-boss resets, poisoned chalices, weaponized bureaucracy, technical bike-shedding, vendor hold-ups, and executive career fights. Formatted in clean, unencumbered academic layout.</p>
+
+                    <div class="hero-split">
+                        <div class="hero-copy">
+                            <p class="sub">Every scenario is mapped to a game-theoretic foundation (Mechanism Design, Single-Crossing Property, WSJF, Go Tenuki, Cost of Delay) and supported by explicit tactical pointers, mathematical formulas, and process diagrams.</p>
+                            <div class="hero-actions">
+                                <a href="#sec-4-quad" class="cta">View Talent Calibration Grid →</a>
+                                <a href="#sec-4-cheatsheet" class="btn" style="border:1px solid var(--border-subtle); background:var(--bg-surface);">Diagnostic Cheat Sheet</a>
+                            </div>
+                        </div>
+
+                        <!-- Animated SVG Doodle Column -->
+                        <div class="hero-doodle-canvas">
+                            <svg width="250" height="180" viewBox="0 0 250 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Management playbook decision node doodle">
+                                <line x1="20" y1="25" x2="230" y2="25" stroke="#DFDDD6" stroke-width="1" stroke-dasharray="2 2"></line>
+                                <line x1="20" y1="90" x2="230" y2="90" stroke="#DFDDD6" stroke-width="1" stroke-dasharray="2 2"></line>
+                                <line x1="20" y1="155" x2="230" y2="155" stroke="#DFDDD6" stroke-width="1" stroke-dasharray="2 2"></line>
+
+                                <circle cx="45" cy="90" r="9" fill="#1F1E1C"></circle>
+                                <text x="22" y="70" font-family="Fira Code, monospace" font-size="8.5" fill="#1F1E1C" font-weight="600">Leader (t₀)</text>
+
+                                <path d="M54 83 C 85 45, 105 38, 135 38" stroke="#1F1E1C" stroke-width="1.8" fill="none"></path>
+                                <path d="M54 90 L 135 90" stroke="#2D6A4F" stroke-width="1.8" class="svg-flow-line" fill="none"></path>
+                                <path d="M54 97 C 85 135, 105 142, 135 142" stroke="#B84A27" stroke-width="1.8" fill="none"></path>
+
+                                <circle cx="138" cy="38" r="6" fill="#FAF9F6" stroke="#1F1E1C" stroke-width="2"></circle>
+                                <circle cx="138" cy="90" r="6" fill="#FAF9F6" stroke="#2D6A4F" stroke-width="2" class="svg-node-pulse"></circle>
+                                <circle cx="138" cy="142" r="6" fill="#FAF9F6" stroke="#B84A27" stroke-width="2"></circle>
+
+                                <text x="110" y="24" font-family="Fira Code, monospace" font-size="8" fill="#5C5B57">Direct Reset</text>
+                                <text x="110" y="106" font-family="Fira Code, monospace" font-size="8" fill="#2D6A4F">Micro-DoD</text>
+                                <text x="110" y="158" font-family="Fira Code, monospace" font-size="8" fill="#B84A27">Escalate</text>
+
+                                <rect x="190" y="28" width="50" height="18" rx="2" fill="#F1EFEA" stroke="#DFDDD6"></rect>
+                                <text x="195" y="40" font-family="Fira Code, monospace" font-size="8" fill="#1F1E1C">Alignment</text>
+
+                                <rect x="190" y="81" width="50" height="18" rx="2" fill="#E8F3EE" stroke="#2D6A4F"></rect>
+                                <text x="195" y="93" font-family="Fira Code, monospace" font-size="8" fill="#2D6A4F">Autonomy</text>
+
+                                <rect x="190" y="133" width="50" height="18" rx="2" fill="#FCECE8" stroke="#B84A27"></rect>
+                                <text x="197" y="145" font-family="Fira Code, monospace" font-size="8" fill="#B84A27">HR PIP</text>
+                            </svg>
+                            <div class="doodle-caption">Fig 04.1 — Strategic manager decision topography</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4.0: Talent Grid -->
+                <section id="sec-4-quad">
+                    <h2>4.0 Team Performance vs. Operational Alignment Calibration Grid</h2>
+                    <p class="sub">Prior to executing any management playbook, map direct reports onto the 2x2 performance matrix below to identify the exact structural intervention required.</p>
+
+<!-- Zero-Dependency HTML/CSS 2x2 Quadrant Matrix: Team Performance vs. Operational Alignment -->
+<div style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:6px; padding:1.35rem; margin:1.25rem 0; font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">
+
+    <!-- Chart Header -->
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #DFDDD6; padding-bottom:0.65rem; margin-bottom:1.15rem;">
+        <div>
+            <div style="font-family:'Fira Code', monospace; font-size:0.7rem; color:#5C5B57; text-transform:uppercase; letter-spacing:0.05em;">2×2 Talent Calibration Matrix</div>
+            <div style="font-size:0.96rem; font-weight:600; color:#1F1E1C;">Team Performance vs. Operational Alignment</div>
+        </div>
+        <span style="font-family:'Fira Code', monospace; font-size:0.7rem; background:#F1EFEA; color:#5C5B57; padding:0.2rem 0.55rem; border:1px solid #DFDDD6; border-radius:3px;">4 Archetypes</span>
+    </div>
+
+    <!-- Main Plot Shell (Y-Axis Label + 2x2 Grid) -->
+    <div style="display:grid; grid-template-columns: 28px 1fr; gap:0.65rem; align-items:stretch;">
+
+        <!-- Vertical Y-Axis Column -->
+        <div style="display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:0.35rem 0;">
+            <span style="font-family:'Fira Code', monospace; font-size:0.68rem; color:#1F1E1C; font-weight:600; writing-mode:vertical-rl; transform:rotate(180deg); white-space:nowrap;">High Output Quality ↑</span>
+            <span style="font-family:'Fira Code', monospace; font-size:0.68rem; color:#5C5B57; writing-mode:vertical-rl; transform:rotate(180deg); white-space:nowrap;">Low Output Quality</span>
+        </div>
+
+        <!-- 2x2 Quadrant Canvas (Relative positioning for exact coordinate markers) -->
+        <div style="position:relative; display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: 175px 175px; border:1.5px solid #5C5B57; border-radius:4px; background:#FAF9F6; overflow:hidden;">
+
+            <!-- Quadrant 2 (Top-Left: Low Alignment, High Output Quality) -->
+            <div style="background:#FAF9F6; border-right:1.5px solid #5C5B57; border-bottom:1.5px solid #5C5B57; padding:0.65rem 0.8rem; display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                    <span style="font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; color:#B84A27; text-transform:uppercase; letter-spacing:0.04em;">Quadrant II · Boundary</span>
+                    <div style="font-size:0.82rem; font-weight:600; color:#1F1E1C;">Toxic High Performers</div>
+                    <div style="font-size:0.74rem; color:#5C5B57;">Isolate / Strict Interface Guardrails</div>
+                </div>
+            </div>
+
+            <!-- Quadrant 1 (Top-Right: High Alignment, High Output Quality) -->
+            <div style="background:#F1EFEA; border-bottom:1.5px solid #5C5B57; padding:0.65rem 0.8rem; display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                    <span style="font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; color:#2D6A4F; text-transform:uppercase; letter-spacing:0.04em;">Quadrant I · Scale</span>
+                    <div style="font-size:0.82rem; font-weight:600; color:#1F1E1C;">Force Multipliers</div>
+                    <div style="font-size:0.74rem; color:#5C5B57;">Promote, Delegate &amp; Expand Scope</div>
+                </div>
+            </div>
+
+            <!-- Quadrant 3 (Bottom-Left: Low Alignment, Low Output Quality) -->
+            <div style="background:#F1EFEA; border-right:1.5px solid #5C5B57; padding:0.65rem 0.8rem; display:flex; flex-direction:column; justify-content:flex-end;">
+                <div>
+                    <span style="font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; color:#B84A27; text-transform:uppercase; letter-spacing:0.04em;">Quadrant III · Exit</span>
+                    <div style="font-size:0.82rem; font-weight:600; color:#1F1E1C;">Active Liabilities</div>
+                    <div style="font-size:0.74rem; color:#5C5B57;">Exit / Formal PIP Pipeline</div>
+                </div>
+            </div>
+
+            <!-- Quadrant 4 (Bottom-Right: High Alignment, Low Output Quality) -->
+            <div style="background:#FAF9F6; padding:0.65rem 0.8rem; display:flex; flex-direction:column; justify-content:flex-end;">
+                <div>
+                    <span style="font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; color:#9A650D; text-transform:uppercase; letter-spacing:0.04em;">Quadrant IV · Invest</span>
+                    <div style="font-size:0.82rem; font-weight:600; color:#1F1E1C;">Under-indexed Assets</div>
+                    <div style="font-size:0.74rem; color:#5C5B57;">Coach, Pair &amp; Micro-DoD Cadence</div>
+                </div>
+            </div>
+
+            <!-- Plotted Data Node 1: "Star Analytics Lead" [0.82, 0.85] -> left: 82%, bottom: 85% -->
+            <div style="position:absolute; left:82%; bottom:85%; transform:translate(-50%, 50%); display:flex; flex-direction:column; align-items:center; z-index:10;">
+                <div style="width:11px; height:11px; border-radius:50%; background:#2D6A4F; border:2px solid #FAF9F6; box-shadow:0 0 0 1.5px #121110;"></div>
+                <div style="margin-top:4px; background:#121110; color:#FAF9F6; font-size:0.72rem; font-weight:600; padding:0.22rem 0.5rem; border-radius:3px; white-space:nowrap;">
+                    Star Analytics Lead <span style="font-family:'Fira Code', monospace; font-size:0.65rem; color:#DFDDD6;">(0.82, 0.85)</span>
+                </div>
+            </div>
+
+            <!-- Plotted Data Node 2: "Rogue Senior Specialist" [0.22, 0.80] -> left: 22%, bottom: 80% -->
+            <div style="position:absolute; left:22%; bottom:80%; transform:translate(-50%, 50%); display:flex; flex-direction:column; align-items:center; z-index:10;">
+                <div style="width:11px; height:11px; border-radius:50%; background:#B84A27; border:2px solid #FAF9F6; box-shadow:0 0 0 1.5px #1F1E1C;"></div>
+                <div style="margin-top:4px; background:#FCECE8; color:#1F1E1C; border:1px solid #B84A27; font-size:0.72rem; font-weight:600; padding:0.22rem 0.5rem; border-radius:3px; white-space:nowrap;">
+                    Rogue Senior Specialist <span style="font-family:'Fira Code', monospace; font-size:0.65rem; color:#B84A27;">(0.22, 0.80)</span>
+                </div>
+            </div>
+
+            <!-- Plotted Data Node 3: "Uncooperative Junior" [0.25, 0.28] -> left: 25%, bottom: 28% -->
+            <div style="position:absolute; left:25%; bottom:28%; transform:translate(-50%, 50%); display:flex; flex-direction:column; align-items:center; z-index:10;">
+                <div style="background:#FAF9F6; color:#1F1E1C; border:1px solid #5C5B57; font-size:0.72rem; font-weight:600; padding:0.22rem 0.5rem; border-radius:3px; white-space:nowrap; margin-bottom:4px;">
+                    Uncooperative Junior <span style="font-family:'Fira Code', monospace; font-size:0.65rem; color:#5C5B57;">(0.25, 0.28)</span>
+                </div>
+                <div style="width:11px; height:11px; border-radius:50%; background:#5C5B57; border:2px solid #FAF9F6; box-shadow:0 0 0 1.5px #1F1E1C;"></div>
+            </div>
+
+            <!-- Plotted Data Node 4: "Underperforming New Joiner" [0.78, 0.35] -> left: 78%, bottom: 35% -->
+            <div style="position:absolute; left:78%; bottom:35%; transform:translate(-50%, 50%); display:flex; flex-direction:column; align-items:center; z-index:10;">
+                <div style="background:#FDF4E3; color:#1F1E1C; border:1px solid #C98A1C; font-size:0.72rem; font-weight:600; padding:0.22rem 0.5rem; border-radius:3px; white-space:nowrap; margin-bottom:4px;">
+                    Underperforming New Joiner <span style="font-family:'Fira Code', monospace; font-size:0.65rem; color:#9A650D;">(0.78, 0.35)</span>
+                </div>
+                <div style="width:11px; height:11px; border-radius:50%; background:#C98A1C; border:2px solid #FAF9F6; box-shadow:0 0 0 1.5px #1F1E1C;"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Horizontal X-Axis Footer -->
+    <div style="display:grid; grid-template-columns: 28px 1fr; gap:0.65rem; margin-top:0.45rem;">
+        <div></div>
+        <div style="display:flex; justify-content:space-between; font-family:'Fira Code', monospace; font-size:0.7rem; color:#5C5B57;">
+            <span>← Low Operational Alignment</span>
+            <span style="font-weight:600; color:#1F1E1C;">High Operational Alignment →</span>
+        </div>
+    </div>
+
+</div>
+
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Quadrant Archetype</th>
+                                    <th>Key Behavioral Indicators</th>
+                                    <th>Strategic Risks</th>
+                                    <th>Prescribed Management Playbook</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Force Multipliers</strong><br>(High Output, High Alignment)</td>
+                                    <td>Autonomous execution, builds team tools, aligns with OKRs.</td>
+                                    <td>Burnout, poaching, being given orphaned legacy tasks.</td>
+                                    <td><strong>Scenario N:</strong> Delegate 70%, clear macro blockers, promote.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Toxic High Performers</strong><br>(High Output, Low Alignment)</td>
+                                    <td>Hoards knowledge, steals credit, resists process, creates silos.</td>
+                                    <td>Destroys team morale, causes attrition of Force Multipliers.</td>
+                                    <td><strong>Scenario C &amp; M:</strong> Public ledgers, strict DoD contracts, isolate.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Under-indexed Assets</strong><br>(Low Output, High Alignment)</td>
+                                    <td>Enthusiastic, eager to learn, lacks technical baseline or domain context.</td>
+                                    <td>Context-switching tax on seniors if unguided.</td>
+                                    <td><strong>Scenario B:</strong> 90-day onboarding sandbox &amp; Micro-DoD.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Active Liabilities</strong><br>(Low Output, Low Alignment)</td>
+                                    <td>Defiant, misses deadlines, passive-aggressive, blames others.</td>
+                                    <td>Systemic project delays, team friction, wasted management APM.</td>
+                                    <td><strong>Scenario A:</strong> Private de-escalation &rightarrow; Micro-DoD &rightarrow; HR PIP.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 4.1: Direct Team & Stakeholder Playbooks -->
+                <section id="sec-4-1">
+                    <h2>4.1 Direct Team &amp; Individual Performance Playbooks (Scenarios A–D)</h2>
+
+                    <!-- Scenario A -->
+                    <div class="scenario-block" id="sec-4-a">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario A</span>
+                            <span class="badge-tag">Mechanism Design</span>
+                        </div>
+                        <h3>Managing an Uncooperative Junior &amp; Attitude Adjustments</h3>
+                        <p><strong>Game Model:</strong> D&amp;D Quest Mechanics &amp; Incentive Compatibility. The junior rejects task execution due to role mismatch, low self-efficacy, or passive resistance.</p>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">1. Immediate De-Escalation</div>
+                                <div class="pointer-desc">Never debate insubordination in public team channels. Maintain a neutral frame: <em>"Noted. Let us align on mechanics in our 1-on-1."</em></div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">2. Root Cause Diagnostic</div>
+                                <div class="pointer-desc">Differentiate between a skill deficit (fear of failure masked as apathy) and true status insubordination.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">3. Apply Micro-DoD</div>
+                                <div class="pointer-desc">Shrink task scopes to discrete 48-hour deliverables with unambiguous validation schemas.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">4. PIP Pipeline Lock</div>
+                                <div class="pointer-desc">If 14 days of Micro-DoD yield zero compliance, initiate formal HR documentation with objective output logs.</div>
+                            </div>
+                        </div>
+
+<!-- Zero-Dependency HTML/CSS Decision Flowchart: Defiant Behavior Resolution -->
+<div style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:6px; padding:1.35rem; margin:1.25rem 0; font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif; overflow-x:auto;">
+    <div style="min-width:580px; display:flex; flex-direction:column; align-items:center;">
+
+        <!-- Step A: Defiant Behavior Observed -->
+        <div style="background:#FCECE8; border:1.5px solid #B84A27; border-radius:5px; padding:0.65rem 1.35rem; text-align:center; min-width:250px;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; color:#B84A27; text-transform:uppercase; letter-spacing:0.05em;">Trigger Event</div>
+            <div style="font-size:0.86rem; font-weight:600; color:#1F1E1C;">Defiant Behavior Observed</div>
+        </div>
+
+        <!-- Connector A ==> B -->
+        <div style="width:2px; height:14px; background:#5C5B57;"></div>
+        <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+        <!-- Step B: Public Action: Calm Frame (Decision Gate) -->
+        <div style="background:#121110; color:#FAF9F6; border:1.5px solid #121110; border-radius:5px; padding:0.65rem 1.35rem; text-align:center; min-width:250px;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.66rem; color:#DFDDD6; text-transform:uppercase; letter-spacing:0.05em;">Immediate Stabilization</div>
+            <div style="font-size:0.86rem; font-weight:600;">Public Action: Calm Frame</div>
+        </div>
+
+        <!-- Connector B ==> C -->
+        <div style="width:2px; height:14px; background:#5C5B57;"></div>
+        <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+        <!-- Step C: Private Diagnostic Session -->
+        <div style="background:#F1EFEA; border:1px solid #DFDDD6; border-radius:5px; padding:0.65rem 1.35rem; text-align:center; min-width:250px;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.66rem; color:#5C5B57; text-transform:uppercase; letter-spacing:0.05em;">1:1 Calibration</div>
+            <div style="font-size:0.86rem; font-weight:600; color:#1F1E1C;">Private Diagnostic Session</div>
+        </div>
+
+        <!-- Connector C ==> D -->
+        <div style="width:2px; height:14px; background:#5C5B57;"></div>
+        <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+        <!-- Step D: Identify Root Cause -->
+        <div style="background:#FAF9F6; border:1.5px solid #121110; border-radius:5px; padding:0.6rem 1.35rem; text-align:center; min-width:250px;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; color:#5C5B57; text-transform:uppercase; letter-spacing:0.05em;">Diagnostic Branch</div>
+            <div style="font-size:0.86rem; font-weight:600; color:#1F1E1C;">Identify Root Cause</div>
+        </div>
+
+        <!-- Top Split Rail from D to E & F -->
+        <div style="width:2px; height:16px; background:#5C5B57;"></div>
+        <div style="width:100%; max-width:560px; display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem; position:relative;">
+            <div style="position:absolute; top:0; left:25%; right:25%; height:2px; background:#5C5B57;"></div>
+
+            <!-- Left Branch: Fear / Skill Gap -> E -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="background:#FDF4E3; border:1px solid #C98A1C; color:#9A650D; font-family:'Fira Code', monospace; font-size:0.7rem; font-weight:600; padding:0.2rem 0.65rem; border-radius:3px;">
+                    Fear / Skill Gap
+                </div>
+                <div style="width:2px; height:10px; background:#5C5B57;"></div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+                <div style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #C98A1C; border-radius:4px; padding:0.7rem 0.85rem; text-align:center; flex:1; display:flex; flex-direction:column; justify-content:center;">
+                    <div style="font-size:0.85rem; font-weight:600; color:#1F1E1C;">Sandbox Pairing &amp; Micro-DoD</div>
+                    <div style="font-size:0.76rem; color:#5C5B57; margin-top:0.2rem;">De-risk scope &amp; rebuild confidence</div>
+                </div>
+                <div style="width:2px; height:16px; background:#5C5B57;"></div>
+            </div>
+
+            <!-- Right Branch: Insubordination -> F -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="background:#FCECE8; border:1px solid #B84A27; color:#B84A27; font-family:'Fira Code', monospace; font-size:0.7rem; font-weight:600; padding:0.2rem 0.65rem; border-radius:3px;">
+                    Insubordination
+                </div>
+                <div style="width:2px; height:10px; background:#5C5B57;"></div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+                <div style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #B84A27; border-radius:4px; padding:0.7rem 0.85rem; text-align:center; flex:1; display:flex; flex-direction:column; justify-content:center;">
+                    <div style="font-size:0.85rem; font-weight:600; color:#1F1E1C;">Formal Written Expectations</div>
+                    <div style="font-size:0.76rem; color:#5C5B57; margin-top:0.2rem;">Clear behavioral &amp; SLA boundaries</div>
+                </div>
+                <div style="width:2px; height:16px; background:#5C5B57;"></div>
+            </div>
+        </div>
+
+        <!-- Bottom Merge Rail from E & F into G -->
+        <div style="width:100%; max-width:560px; position:relative; height:16px;">
+            <div style="position:absolute; top:0; left:25%; right:25%; height:2px; background:#5C5B57;"></div>
+            <div style="position:absolute; top:0; left:50%; transform:translateX(-50%); width:2px; height:16px; background:#5C5B57;"></div>
+        </div>
+        <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+        <!-- Step G: 14-Day Checkpoint -->
+        <div style="background:#121110; color:#FAF9F6; border:1.5px solid #121110; border-radius:5px; padding:0.65rem 1.35rem; text-align:center; min-width:260px;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.66rem; color:#DFDDD6; text-transform:uppercase; letter-spacing:0.05em;">14-Day Checkpoint</div>
+            <div style="font-size:0.86rem; font-weight:600;">Evaluate Delivery &amp; Alignment</div>
+        </div>
+
+        <!-- Second Split Rail from G to H & I -->
+        <div style="width:2px; height:16px; background:#5C5B57;"></div>
+        <div style="width:100%; max-width:560px; display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem; position:relative;">
+            <div style="position:absolute; top:0; left:25%; right:25%; height:2px; background:#5C5B57;"></div>
+
+            <!-- Left Outcome: Corrected -> H -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="background:#E8F3EE; border:1px solid #2D6A4F; color:#2D6A4F; font-family:'Fira Code', monospace; font-size:0.7rem; font-weight:600; padding:0.2rem 0.65rem; border-radius:3px;">
+                    Corrected
+                </div>
+                <div style="width:2px; height:10px; background:#5C5B57;"></div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+                <div style="width:100%; background:#E8F3EE; border:1.5px solid #2D6A4F; border-radius:4px; padding:0.7rem 0.85rem; text-align:center;">
+                    <div style="font-size:0.85rem; font-weight:600; color:#1F1E1C;">Gradual Autonomy Expansion</div>
+                    <div style="font-size:0.76rem; color:#2D6A4F; margin-top:0.2rem;">Restore standard sprint ownership</div>
+                </div>
+            </div>
+
+            <!-- Right Outcome: Unchanged -> I -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="background:#FCECE8; border:1px solid #B84A27; color:#B84A27; font-family:'Fira Code', monospace; font-size:0.7rem; font-weight:600; padding:0.2rem 0.65rem; border-radius:3px;">
+                    Unchanged
+                </div>
+                <div style="width:2px; height:10px; background:#5C5B57;"></div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+                <div style="width:100%; background:#FCECE8; border:1.5px solid #B84A27; border-radius:4px; padding:0.7rem 0.85rem; text-align:center;">
+                    <div style="font-size:0.85rem; font-weight:600; color:#1F1E1C;">HR PIP Escalation</div>
+                    <div style="font-size:0.76rem; color:#B84A27; margin-top:0.2rem;">Initiate formal exit documentation</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+                        <div class="formula-box">
+                            <div class="formula-label">Micro Definition of Done (Micro-DoD) Formula</div>
+                            $$\text{Micro-DoD} = \{\text{Input Data}\} + \{\text{Transformation Logic}\} + \{\text{Output Schema}\} + \{\text{Validation Metric}\} + \{\text{48h Deadline}\}$$
+                        </div>
+                    </div>
+
+                    <!-- Scenario B -->
+                    <div class="scenario-block" id="sec-4-b">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario B</span>
+                            <span class="badge-tag">Sandbox Onboarding</span>
+                        </div>
+                        <h3>Performance Evaluation &amp; Onboarding of a New Joiner</h3>
+                        <p><strong>Game Model:</strong> Iterated Prisoner's Dilemma &amp; Progressive Sandbox Ramp. Early missteps compound rapidly. A structured ramp converts uncertainty into verified team velocity.</p>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">Days 1–30: Isolated Sandbox</div>
+                                <div class="pointer-desc">Assign low-risk bug fixes or internal tooling updates. Verify execution velocity before granting core system access.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">Days 31–60: Guided Module Ownership</div>
+                                <div class="pointer-desc">Assign ownership of a single core subsystem paired with a senior mentor. Conduct weekly 15-minute deliverable reviews.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">Days 61–90: Full Autonomous SLA</div>
+                                <div class="pointer-desc">Measure output against standard team KPIs. If performance is below 80% of baseline by Day 75, trigger immediate probation review.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">Mentorship Guardrails</div>
+                                <div class="pointer-desc">Limit senior mentor interruption to 30 minutes daily to prevent context-switching drag on team velocity.</div>
+                            </div>
+                        </div>
+
+<!-- Zero-Dependency HTML/CSS Gantt Chart: 90-Day New Joiner Ramp Lifecycle -->
+<div style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:6px; padding:1.35rem; margin:1.25rem 0; font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif; overflow-x:auto;">
+    <div style="min-width:680px;">
+
+        <!-- Header -->
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #DFDDD6; padding-bottom:0.65rem; margin-bottom:1rem;">
+            <div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.7rem; color:#5C5B57; text-transform:uppercase; letter-spacing:0.05em;">Onboarding Ramp Schedule</div>
+                <div style="font-size:0.96rem; font-weight:600; color:#1F1E1C;">90-Day New Joiner Ramp Lifecycle</div>
+            </div>
+            <span style="font-family:'Fira Code', monospace; font-size:0.7rem; background:#F1EFEA; color:#5C5B57; padding:0.2rem 0.55rem; border:1px solid #DFDDD6; border-radius:3px;">3 Phases · 6 Milestones</span>
+        </div>
+
+        <!-- Timeline Axis Header -->
+        <div style="display:grid; grid-template-columns: 215px 1fr; gap:1rem; margin-bottom:0.65rem; font-family:'Fira Code', monospace; font-size:0.71rem; color:#7D7B75;">
+            <div>MILESTONE / PHASE</div>
+            <div style="display:flex; justify-content:space-between;">
+                <span>Day 1</span>
+                <span>Day 30</span>
+                <span>Day 60</span>
+                <span>Day 90</span>
+            </div>
+        </div>
+
+        <!-- SECTION 1: Days 1-30 (Sandbox) -->
+        <div style="font-family:'Fira Code', monospace; font-size:0.71rem; font-weight:600; color:#1F1E1C; margin:0.65rem 0 0.45rem; text-transform:uppercase; letter-spacing:0.04em;">
+            Days 1–30 · Sandbox
+        </div>
+
+        <!-- p1: Environment & Shadowing (Days 1–10 -> left: 0%, width: 11.8%) -->
+        <div style="display:grid; grid-template-columns: 215px 1fr; gap:1rem; align-items:center; margin-bottom:0.45rem;">
+            <div style="font-size:0.83rem; color:#1F1E1C;">Environment &amp; Shadowing</div>
+            <div style="background:#F1EFEA; border-radius:4px; height:25px; position:relative; border:1px solid #DFDDD6;">
+                <div style="position:absolute; left:0%; width:11.8%; height:100%; background:#121110; color:#FAF9F6; border-radius:3px 0 0 3px; display:flex; align-items:center; justify-content:center; font-family:'Fira Code', monospace; font-size:0.68rem; font-weight:500;">
+                    10d
+                </div>
+            </div>
+        </div>
+
+        <!-- p2: Low-Risk Sandbox Task (Days 11–25 -> left: 11.8%, width: 17.6%) -->
+        <div style="display:grid; grid-template-columns: 215px 1fr; gap:1rem; align-items:center; margin-bottom:0.45rem;">
+            <div style="font-size:0.83rem; color:#1F1E1C;">Low-Risk Sandbox Task</div>
+            <div style="background:#F1EFEA; border-radius:4px; height:25px; position:relative; border:1px solid #DFDDD6;">
+                <div style="position:absolute; left:11.8%; width:17.6%; height:100%; background:#E8F3EE; color:#2D6A4F; border-left:2px solid #2D6A4F; border-right:2px solid #2D6A4F; display:flex; align-items:center; justify-content:center; font-family:'Fira Code', monospace; font-size:0.68rem; font-weight:600;">
+                    15d Build
+                </div>
+            </div>
+        </div>
+
+        <!-- p3: 30-Day Checkpoint (Days 26–30 -> left: 29.4%, width: 5.9%) -->
+        <div style="display:grid; grid-template-columns: 215px 1fr; gap:1rem; align-items:center; margin-bottom:0.85rem;">
+            <div style="font-size:0.83rem; color:#1F1E1C; font-weight:500;">30-Day Checkpoint</div>
+            <div style="background:#F1EFEA; border-radius:4px; height:25px; position:relative; border:1px solid #DFDDD6;">
+                <div style="position:absolute; left:29.4%; width:5.9%; height:100%; background:#FCECE8; color:#B84A27; border-left:2px solid #B84A27; border-right:2px solid #B84A27; display:flex; align-items:center; justify-content:center; font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600;">
+                    5d
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: Days 31-60 (Guided) -->
+        <div style="font-family:'Fira Code', monospace; font-size:0.71rem; font-weight:600; color:#1F1E1C; margin:0.75rem 0 0.45rem; text-transform:uppercase; letter-spacing:0.04em; border-top:1px solid #DFDDD6; padding-top:0.7rem;">
+            Days 31–60 · Guided Ownership
+        </div>
+
+        <!-- p4: Core Module Ownership (Days 31–50 -> left: 35.3%, width: 23.5%) -->
+        <div style="display:grid; grid-template-columns: 215px 1fr; gap:1rem; align-items:center; margin-bottom:0.45rem;">
+            <div style="font-size:0.83rem; color:#1F1E1C;">Core Module Ownership</div>
+            <div style="background:#F1EFEA; border-radius:4px; height:25px; position:relative; border:1px solid #DFDDD6;">
+                <div style="position:absolute; left:35.3%; width:23.5%; height:100%; background:#FDF4E3; color:#9A650D; border-left:2px solid #C98A1C; border-right:2px solid #C98A1C; display:flex; align-items:center; justify-content:center; font-family:'Fira Code', monospace; font-size:0.68rem; font-weight:600;">
+                    20d Guided Delivery
+                </div>
+            </div>
+        </div>
+
+        <!-- p5: 60-Day Review (Days 51–55 -> left: 58.8%, width: 5.9%) -->
+        <div style="display:grid; grid-template-columns: 215px 1fr; gap:1rem; align-items:center; margin-bottom:0.85rem;">
+            <div style="font-size:0.83rem; color:#1F1E1C; font-weight:500;">60-Day Review</div>
+            <div style="background:#F1EFEA; border-radius:4px; height:25px; position:relative; border:1px solid #DFDDD6;">
+                <div style="position:absolute; left:58.8%; width:5.9%; height:100%; background:#FCECE8; color:#B84A27; border-left:2px solid #B84A27; border-right:2px solid #B84A27; display:flex; align-items:center; justify-content:center; font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600;">
+                    5d
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: Days 61-90 (Autonomy) -->
+        <div style="font-family:'Fira Code', monospace; font-size:0.71rem; font-weight:600; color:#2D6A4F; margin:0.75rem 0 0.45rem; text-transform:uppercase; letter-spacing:0.04em; border-top:1px solid #DFDDD6; padding-top:0.7rem;">
+            Days 61–90 · Full Autonomy
+        </div>
+
+        <!-- p6: Autonomous Production SLA (Days 56–85 -> left: 64.7%, width: 35.3%) -->
+        <div style="display:grid; grid-template-columns: 215px 1fr; gap:1rem; align-items:center;">
+            <div style="font-size:0.83rem; color:#1F1E1C; font-weight:600;">Autonomous Production SLA</div>
+            <div style="background:#F1EFEA; border-radius:4px; height:26px; position:relative; border:1px solid #DFDDD6;">
+                <div style="position:absolute; left:64.7%; width:35.3%; height:100%; background:#E8F3EE; color:#2D6A4F; border-left:2px solid #2D6A4F; border-radius:0 3px 3px 0; display:flex; align-items:center; justify-content:center; font-family:'Fira Code', monospace; font-size:0.7rem; font-weight:600;">
+                    30d Independent Execution
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+                    </div>
+
+                    <!-- Scenario C -->
+                    <div class="scenario-block" id="sec-4-c">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario C</span>
+                            <span class="badge-tag">Proof-of-Work Ledgers</span>
+                        </div>
+                        <h3>Countering a Senior Taking Credit for Your Work</h3>
+                        <p><strong>Game Model:</strong> Public Ledger &amp; Proof-of-Work Timestamping. Asymmetric visibility allows insecure seniors to claim peer/junior innovations in executive forums.</p>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">1. Async Pre-Registration</div>
+                                <div class="pointer-desc">Publish timestamped RFCs, architectural briefs, or code commits to shared repositories prior to steering meetings.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">2. Additive Counter-Framing</div>
+                                <div class="pointer-desc">Avoid direct public confrontation. Frame contributions additively: <em>"Building on [Senior]'s guidance, I engineered the underlying 2-stage engine shown on slide 4."</em></div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">3. Direct Executive Annexes</div>
+                                <div class="pointer-desc">Distribute detailed technical appendixes and benchmark metrics directly to executive sponsors following presentation reviews.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">4. Steering Committee Locks</div>
+                                <div class="pointer-desc">Offer to present complex technical slides directly during executive Q&amp;A sessions to establish visible domain authority.</div>
+                            </div>
+                        </div>
+
+<!-- Zero-Dependency HTML/CSS Sequence Diagram: Attribution & Provenance Protocol -->
+<div style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:6px; padding:1.35rem; margin:1.25rem 0; font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif; overflow-x:auto;">
+    <div style="min-width:640px;">
+
+        <!-- Header -->
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #DFDDD6; padding-bottom:0.65rem; margin-bottom:1.15rem;">
+            <div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.7rem; color:#5C5B57; text-transform:uppercase; letter-spacing:0.05em;">Attribution &amp; Provenance Sequence</div>
+                <div style="font-size:0.96rem; font-weight:600; color:#1F1E1C;">Pre-Registering Ownership &amp; Steering Committee Framing</div>
+            </div>
+            <span style="font-family:'Fira Code', monospace; font-size:0.7rem; background:#F1EFEA; color:#5C5B57; padding:0.2rem 0.55rem; border:1px solid #DFDDD6; border-radius:3px;">3 Actors · 5 Moves</span>
+        </div>
+
+        <!-- Participant Headers (Top) -->
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:1rem; text-align:center;">
+            <div style="background:#121110; color:#FAF9F6; border:1.5px solid #121110; border-radius:4px; padding:0.55rem 0.75rem;">
+                <div style="font-family:'Fira Code', monospace; font-size:0.65rem; color:#DFDDD6; text-transform:uppercase;">You</div>
+                <div style="font-size:0.83rem; font-weight:600;">Mid-Career Lead</div>
+            </div>
+            <div style="background:#F1EFEA; color:#1F1E1C; border:1px solid #DFDDD6; border-radius:4px; padding:0.55rem 0.75rem;">
+                <div style="font-family:'Fira Code', monospace; font-size:0.65rem; color:#B84A27; text-transform:uppercase;">Sr</div>
+                <div style="font-size:0.83rem; font-weight:600;">Credit-Taking Senior</div>
+            </div>
+            <div style="background:#F1EFEA; color:#1F1E1C; border:1px solid #5C5B57; border-radius:4px; padding:0.55rem 0.75rem;">
+                <div style="font-family:'Fira Code', monospace; font-size:0.65rem; color:#5C5B57; text-transform:uppercase;">Exec</div>
+                <div style="font-size:0.83rem; font-weight:600;">Steering Committee</div>
+            </div>
+        </div>
+
+        <!-- Lifelines Wrapper (3 vertical dashed rails at 16.67%, 50%, 83.33%) -->
+        <div style="position:relative; padding:0.85rem 0;">
+            <!-- Background Vertical Lifelines -->
+            <div style="position:absolute; top:0; bottom:0; left:16.67%; border-left:1.5px dashed #C2BFB6; z-index:0;"></div>
+            <div style="position:absolute; top:0; bottom:0; left:50%; border-left:1.5px dashed #C2BFB6; z-index:0;"></div>
+            <div style="position:absolute; top:0; bottom:0; left:83.33%; border-left:1.5px dashed #C2BFB6; z-index:0;"></div>
+
+            <!-- PHASE 1 NOTE (Spans You to Sr: 10% to 56%) -->
+            <div style="position:relative; z-index:1; width:54%; margin-left:6%; background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #2D6A4F; border-radius:4px; padding:0.4rem 0.75rem; text-align:center; font-family:'Fira Code', monospace; font-size:0.71rem; font-weight:600; color:#1F1E1C; margin-bottom:0.85rem;">
+                Phase 1: Pre-Registration of Provenance
+            </div>
+
+            <!-- Step 1: You ->> Sr (16.67% -> 50%) -->
+            <div style="position:relative; z-index:1; margin-left:16.67%; width:33.33%; margin-bottom:0.95rem;">
+                <div style="font-size:0.79rem; color:#1F1E1C; padding:0 0.45rem 0.25rem; display:flex; align-items:flex-start; gap:0.4rem;">
+                    <span style="background:#121110; color:#FAF9F6; font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; padding:0.05rem 0.35rem; border-radius:2px; flex-shrink:0;">1</span>
+                    <span>Send Email Summary + Timestamped Repo Link</span>
+                </div>
+                <div style="display:flex; align-items:center;">
+                    <div style="height:2px; background:#1F1E1C; flex:1;"></div>
+                    <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:1; color:#1F1E1C;">▶</div>
+                </div>
+            </div>
+
+            <!-- Step 2: You ->> Exec (16.67% -> 83.33%) -->
+            <div style="position:relative; z-index:1; margin-left:16.67%; width:66.66%; margin-bottom:1.15rem;">
+                <div style="font-size:0.79rem; color:#1F1E1C; padding:0 0.45rem 0.25rem; display:flex; align-items:flex-start; gap:0.4rem;">
+                    <span style="background:#2D6A4F; color:#FAF9F6; font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; padding:0.05rem 0.35rem; border-radius:2px; flex-shrink:0;">2</span>
+                    <span>Pre-Meeting Packet Distribution (Cc: Senior)</span>
+                </div>
+                <div style="display:flex; align-items:center;">
+                    <div style="height:2px; background:#2D6A4F; flex:1;"></div>
+                    <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:1; color:#2D6A4F;">▶</div>
+                </div>
+            </div>
+
+            <!-- PHASE 2 NOTE (Spans You to Exec: 6% to 94%) -->
+            <div style="position:relative; z-index:1; width:88%; margin-left:6%; background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #121110; border-radius:4px; padding:0.4rem 0.75rem; text-align:center; font-family:'Fira Code', monospace; font-size:0.71rem; font-weight:600; color:#1F1E1C; margin-bottom:0.85rem;">
+                Phase 2: Steering Committee Presentation
+            </div>
+
+            <!-- Step 3: Exec ->> Sr (83.33% -> 50%, Right-to-Left) -->
+            <div style="position:relative; z-index:1; margin-left:50%; width:33.33%; margin-bottom:0.95rem;">
+                <div style="font-size:0.79rem; color:#1F1E1C; padding:0 0.45rem 0.25rem; display:flex; align-items:flex-start; gap:0.4rem;">
+                    <span style="background:#5C5B57; color:#FAF9F6; font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; padding:0.05rem 0.35rem; border-radius:2px; flex-shrink:0;">3</span>
+                    <span>“Who engineered this optimization model?”</span>
+                </div>
+                <div style="display:flex; align-items:center;">
+                    <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:1; color:#5C5B57;">◀</div>
+                    <div style="height:2px; background:#5C5B57; flex:1;"></div>
+                </div>
+            </div>
+
+            <!-- Step 4: Sr ->> Exec (50% -> 83.33%, Left-to-Right) -->
+            <div style="position:relative; z-index:1; margin-left:50%; width:33.33%; margin-bottom:0.95rem;">
+                <div style="font-size:0.79rem; color:#B84A27; font-weight:500; padding:0 0.45rem 0.25rem; display:flex; align-items:flex-start; gap:0.4rem;">
+                    <span style="background:#B84A27; color:#FAF9F6; font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; padding:0.05rem 0.35rem; border-radius:2px; flex-shrink:0;">4</span>
+                    <span>“My team and I put this together...”</span>
+                </div>
+                <div style="display:flex; align-items:center;">
+                    <div style="height:2px; background:#B84A27; flex:1;"></div>
+                    <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:1; color:#B84A27;">▶</div>
+                </div>
+            </div>
+
+            <!-- Step 5: You ->> Exec (16.67% -> 83.33%, Left-to-Right) -->
+            <div style="position:relative; z-index:1; margin-left:16.67%; width:66.66%; margin-bottom:0.25rem;">
+                <div style="background:#E8F3EE; border:1px solid #2D6A4F; border-radius:4px; padding:0.35rem 0.55rem; margin-bottom:0.25rem; font-size:0.79rem; color:#1F1E1C; font-weight:500; display:flex; align-items:flex-start; gap:0.45rem;">
+                    <span style="background:#2D6A4F; color:#FAF9F6; font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; padding:0.05rem 0.35rem; border-radius:2px; flex-shrink:0; margin-top:1px;">5</span>
+                    <span>“Building on strategic direction, I built the 2-stage engine on slide 4.”</span>
+                </div>
+                <div style="display:flex; align-items:center;">
+                    <div style="height:2px; background:#2D6A4F; flex:1;"></div>
+                    <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:1; color:#2D6A4F;">▶</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Participant Footers (Bottom) -->
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:1rem; text-align:center;">
+            <div style="background:#121110; color:#FAF9F6; border:1.5px solid #121110; border-radius:4px; padding:0.45rem 0.75rem; font-size:0.8rem; font-weight:600;">
+                Mid-Career Lead
+            </div>
+            <div style="background:#F1EFEA; color:#1F1E1C; border:1px solid #DFDDD6; border-radius:4px; padding:0.45rem 0.75rem; font-size:0.8rem; font-weight:600;">
+                Credit-Taking Senior
+            </div>
+            <div style="background:#F1EFEA; color:#1F1E1C; border:1px solid #5C5B57; border-radius:4px; padding:0.45rem 0.75rem; font-size:0.8rem; font-weight:600;">
+                Steering Committee
+            </div>
+        </div>
+
+    </div>
+</div>
+
+                    </div>
+
+                    <!-- Scenario D -->
+                    <div class="scenario-block" id="sec-4-d">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario D</span>
+                            <span class="badge-tag">Go Strategy &amp; Tenuki</span>
+                        </div>
+                        <h3>Navigating Senior Blockers &amp; Departmental Silos</h3>
+                        <p><strong>Game Model:</strong> Go (Weiqi) Area Control &amp; Tenuki (Play Away). Direct head-on attacks against hostile gatekeepers burn executive capital. Play around the obstacle to gain surrounding territory.</p>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">1. Avoid Fortified Strongholds</div>
+                                <div class="pointer-desc">Never waste political goodwill demanding a hostile VP surrender gatekeeping authority in public forums.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">2. Form Peer Coalitions</div>
+                                <div class="pointer-desc">Partner with adjacent business units impacted by the same bottleneck to build a secondary lightweight integration standard.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">3. Build Lightweight API Layer</div>
+                                <div class="pointer-desc">Reroute downstream operational dependencies around the blocked node using decoupled data schemas or external microservices.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">4. Isolate the Bottleneck</div>
+                                <div class="pointer-desc">Once 80% of workflow volume routes through the lightweight alternative, the blocker must integrate or face operational irrelevance.</div>
+                            </div>
+                        </div>
+
+<!-- Zero-Dependency HTML/CSS Decision Flowchart: Senior Blocker & Tenuki Strategy -->
+<div style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:6px; padding:1.35rem; margin:1.25rem 0; font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif; overflow-x:auto;">
+    <div style="min-width:600px; display:flex; flex-direction:column; align-items:center;">
+
+        <!-- Step A: Senior Blocker Guards Core Gate -->
+        <div style="background:#F1EFEA; border:1.5px solid #5C5B57; border-radius:5px; padding:0.65rem 1.35rem; text-align:center; min-width:270px;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; color:#5C5B57; text-transform:uppercase; letter-spacing:0.05em;">Constraint State</div>
+            <div style="font-size:0.86rem; font-weight:600; color:#1F1E1C;">Senior Blocker Guards Core Gate</div>
+        </div>
+
+        <!-- Connector A ==> B -->
+        <div style="width:2px; height:14px; background:#5C5B57;"></div>
+        <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+        <!-- Step B: Decision Gate -->
+        <div style="background:#121110; color:#FAF9F6; border:1.5px solid #121110; border-radius:5px; padding:0.65rem 1.35rem; text-align:center; min-width:270px;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.66rem; color:#DFDDD6; text-transform:uppercase; letter-spacing:0.05em;">Strategic Fork</div>
+            <div style="font-size:0.86rem; font-weight:600;">Direct Escalation vs. Tenuki</div>
+        </div>
+
+        <!-- Split Rail from B to Left (Direct Attack) and Right (Tenuki Strategy) -->
+        <div style="width:2px; height:16px; background:#5C5B57;"></div>
+        <div style="width:100%; max-width:620px; display:grid; grid-template-columns: 1fr 1.25fr; gap:1.35rem; position:relative; align-items:start;">
+            <!-- Top Horizontal Rail spanning center of Col 1 (~22.2%) to center of Col 2 (~72.2%) -->
+            <div style="position:absolute; top:0; left:22.2%; right:27.8%; height:2px; background:#5C5B57;"></div>
+
+            <!-- LEFT BRANCH: Direct Attack ==> C -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="background:#FCECE8; border:1px solid #B84A27; color:#B84A27; font-family:'Fira Code', monospace; font-size:0.7rem; font-weight:600; padding:0.2rem 0.65rem; border-radius:3px;">
+                    Direct Attack
+                </div>
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+                <!-- Node C -->
+                <div style="width:100%; background:#FCECE8; border:1.5px solid #B84A27; border-radius:5px; padding:0.75rem 0.9rem; text-align:center;">
+                    <div style="font-family:'Fira Code', monospace; font-size:0.65rem; font-weight:600; color:#B84A27; text-transform:uppercase; margin-bottom:0.2rem;">Dead End · Negative EV</div>
+                    <div style="font-size:0.85rem; font-weight:600; color:#1F1E1C;">Turf War</div>
+                    <div style="font-size:0.76rem; color:#5C5B57; margin-top:0.2rem;">Burns Executive Goodwill</div>
+                </div>
+            </div>
+
+            <!-- RIGHT BRANCH: Tenuki Strategy ==> D ==> E ==> F ==> G -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="background:#E8F3EE; border:1px solid #2D6A4F; color:#2D6A4F; font-family:'Fira Code', monospace; font-size:0.7rem; font-weight:600; padding:0.2rem 0.65rem; border-radius:3px;">
+                    Tenuki Strategy
+                </div>
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+                <!-- Node D -->
+                <div style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #2D6A4F; border-radius:4px; padding:0.65rem 0.85rem; text-align:center;">
+                    <div style="font-size:0.84rem; font-weight:600; color:#1F1E1C;">Form Adjacent Coalition with Peer Teams</div>
+                </div>
+
+                <!-- Connector D ==> E -->
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+                <!-- Node E -->
+                <div style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #2D6A4F; border-radius:4px; padding:0.65rem 0.85rem; text-align:center;">
+                    <div style="font-size:0.84rem; font-weight:600; color:#1F1E1C;">Build Secondary Lightweight Pipeline / Standard</div>
+                </div>
+
+                <!-- Connector E ==> F -->
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+                <!-- Node F -->
+                <div style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #2D6A4F; border-radius:4px; padding:0.65rem 0.85rem; text-align:center;">
+                    <div style="font-size:0.84rem; font-weight:600; color:#1F1E1C;">Reroute 80% Workflows Around Bottleneck</div>
+                </div>
+
+                <!-- Connector F ==> G -->
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+                <!-- Node G -->
+                <div style="width:100%; background:#E8F3EE; border:1.5px solid #2D6A4F; border-radius:5px; padding:0.7rem 0.85rem; text-align:center;">
+                    <div style="font-family:'Fira Code', monospace; font-size:0.65rem; font-weight:600; color:#2D6A4F; text-transform:uppercase; margin-bottom:0.2rem;">Equilibrium Shift</div>
+                    <div style="font-size:0.85rem; font-weight:600; color:#1F1E1C;">Blocker Isolated; Forced to Integrate</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+                    </div>
+                </section>
+
+                <!-- Section 4.2: Priority, Governance & Performance Playbooks -->
+                <section id="sec-4-2">
+                    <h2>4.2 Priority, Governance &amp; Performance Playbooks (Scenarios E–H)</h2>
+
+                    <!-- Scenario E -->
+                    <div class="scenario-block" id="sec-4-e">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario E</span>
+                            <span class="badge-tag">WSJF Priority Matrix</span>
+                        </div>
+                        <h3>Managing Competing Priorities &amp; Scope Inflation</h3>
+                        <p><strong>Game Model:</strong> Weighted Shortest Job First (WSJF) &amp; Queuing Theory. Executive scope inflation occurs when leadership treats team capacity as infinite. Force trade-offs using mathematical queue management.</p>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">1. Never Say 'No' Unconditionally</div>
+                                <div class="pointer-desc">Frame scope limits mathematically: <em>"We can absolutely add Feature X. Here is our active sprint backlog—which item do we pause to free capacity?"</em></div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">2. Publish Public WSJF Ranks</div>
+                                <div class="pointer-desc">Maintain a live, transparent backlog ranked strictly by WSJF score so priority debates occur over data rather than executive rank.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">3. Quantify Context-Switching Tax</div>
+                                <div class="pointer-desc">Demonstrate that working on 5 simultaneous P0s increases delivery latency across all items by 40% due to task-switching overhead.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">4. Capacity Buffer Locks</div>
+                                <div class="pointer-desc">Reserve 15% of sprint capacity for unplanned production maintenance to prevent routine bugs from blowing up strategic delivery.</div>
+                            </div>
+                        </div>
+<!-- Zero-Dependency HTML/CSS Gantt Chart: WSJF Multi-Stakeholder Backlog Capacity Allocation -->
+<div style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:6px; padding:1.35rem; margin:1.25rem 0; font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif; overflow-x:auto;">
+    <div style="min-width:680px;">
+
+        <!-- Header -->
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #DFDDD6; padding-bottom:0.65rem; margin-bottom:1rem;">
+            <div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.7rem; color:#5C5B57; text-transform:uppercase; letter-spacing:0.05em;">Capacity Allocation Schedule</div>
+                <div style="font-size:0.96rem; font-weight:600; color:#1F1E1C;">WSJF Multi-Stakeholder Backlog Capacity Allocation</div>
+            </div>
+            <span style="font-family:'Fira Code', monospace; font-size:0.7rem; background:#F1EFEA; color:#5C5B57; padding:0.2rem 0.55rem; border:1px solid #DFDDD6; border-radius:3px;">3 Stakeholders · Dec 2026</span>
+        </div>
+
+        <!-- Timeline Axis Header -->
+        <div style="display:grid; grid-template-columns: 235px 1fr; gap:1rem; margin-bottom:0.65rem; font-family:'Fira Code', monospace; font-size:0.71rem; color:#7D7B75;">
+            <div>STAKEHOLDER WORKSTREAM</div>
+            <div style="display:flex; justify-content:space-between;">
+                <span>Dec 01</span>
+                <span>Dec 10</span>
+                <span>Dec 20</span>
+                <span>Dec 28</span>
+            </div>
+        </div>
+
+        <!-- SECTION 1: Stakeholder A (Client Executive) -->
+        <div style="font-family:'Fira Code', monospace; font-size:0.71rem; font-weight:600; color:#2D6A4F; margin:0.65rem 0 0.45rem; text-transform:uppercase; letter-spacing:0.04em;">
+            Stakeholder A · Client Executive (Rank #1 WSJF)
+        </div>
+
+        <!-- s1: Core Revenue Pipeline Automation (Dec 01–Dec 16 -> left: 0%, width: 55.6%) -->
+        <div style="display:grid; grid-template-columns: 235px 1fr; gap:1rem; align-items:center; margin-bottom:0.85rem;">
+            <div style="font-size:0.83rem; color:#1F1E1C; font-weight:500;">Core Revenue Pipeline Automation</div>
+            <div style="background:#F1EFEA; border-radius:4px; height:26px; position:relative; border:1px solid #DFDDD6;">
+                <div style="position:absolute; left:0%; width:55.6%; height:100%; background:#E8F3EE; color:#2D6A4F; border-right:2px solid #2D6A4F; border-radius:3px 0 0 3px; display:flex; align-items:center; justify-content:center; font-family:'Fira Code', monospace; font-size:0.7rem; font-weight:600;">
+                    15d Active Execution
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: Stakeholder B (Internal Partner) -->
+        <div style="font-family:'Fira Code', monospace; font-size:0.71rem; font-weight:600; color:#B84A27; margin:0.75rem 0 0.45rem; text-transform:uppercase; letter-spacing:0.04em; border-top:1px solid #DFDDD6; padding-top:0.7rem;">
+            Stakeholder B · Internal Partner (Overlap Window)
+        </div>
+
+        <!-- s2: Practice Development Whitepaper (Dec 10–Dec 20 -> left: 33.3%, width: 37.0%) -->
+        <div style="display:grid; grid-template-columns: 235px 1fr; gap:1rem; align-items:center; margin-bottom:0.85rem;">
+            <div style="font-size:0.83rem; color:#1F1E1C;">Practice Development Whitepaper</div>
+            <div style="background:#F1EFEA; border-radius:4px; height:26px; position:relative; border:1px solid #DFDDD6;">
+                <div style="position:absolute; left:33.3%; width:37.0%; height:100%; background:#FCECE8; color:#B84A27; border-left:2px solid #B84A27; border-right:2px solid #B84A27; display:flex; align-items:center; justify-content:center; font-family:'Fira Code', monospace; font-size:0.7rem; font-weight:600;">
+                    10d Critical Buffer
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: Stakeholder C (Functional Lead) -->
+        <div style="font-family:'Fira Code', monospace; font-size:0.71rem; font-weight:600; color:#5C5B57; margin:0.75rem 0 0.45rem; text-transform:uppercase; letter-spacing:0.04em; border-top:1px solid #DFDDD6; padding-top:0.7rem;">
+            Stakeholder C · Functional Lead (Queued Maintenance)
+        </div>
+
+        <!-- s3: Internal Governance & Code Cleanup (Dec 20–Dec 28 -> left: 70.4%, width: 29.6%) -->
+        <div style="display:grid; grid-template-columns: 235px 1fr; gap:1rem; align-items:center;">
+            <div style="font-size:0.83rem; color:#1F1E1C;">Internal Governance &amp; Code Cleanup</div>
+            <div style="background:#F1EFEA; border-radius:4px; height:26px; position:relative; border:1px solid #DFDDD6;">
+                <div style="position:absolute; left:70.4%; width:29.6%; height:100%; background:#FDF4E3; color:#9A650D; border-left:2px solid #C98A1C; border-radius:0 3px 3px 0; display:flex; align-items:center; justify-content:center; font-family:'Fira Code', monospace; font-size:0.7rem; font-weight:600;">
+                    8d Cleanup Window
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+                        <div class="formula-box">
+                            <div class="formula-label">Weighted Shortest Job First (WSJF) Formula</div>
+                            $$\text{WSJF Score} = rac{\text{User Value} + \text{Time Criticality} + \text{Risk Reduction / Opportunity Enablement}}{\text{Job Duration / Complexity}}$$
+                        </div>
+                    </div>
+
+                    <!-- Scenario F -->
+                    <div class="scenario-block" id="sec-4-f">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario F</span>
+                            <span class="badge-tag">Push Telemetry Defense</span>
+                        </div>
+                        <h3>Neutralizing Insecure Managers &amp; Micromanagement</h3>
+                        <p><strong>Game Model:</strong> Asymmetric Information &amp; Push vs. Pull Telemetry. Micromanagement is driven by manager anxiety and perceived loss of control. Eliminate status pings by flooding them with structured telemetry.</p>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">1. Proactive 8 AM Briefings</div>
+                                <div class="pointer-desc">Send a bulleted summary every morning at 8 AM covering: <em>Completed Yesterday, Targeted Today, Active Blockers.</em></div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">2. Live Self-Service Dashboards</div>
+                                <div class="pointer-desc">Anchor all status discussions to auto-updating sprint boards (Jira/Linear/GitHub) to shift communication from verbal pings to dashboard self-service.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">3. Pre-Empt Risk Escalations</div>
+                                <div class="pointer-desc">Flag emerging delivery risks 48 hours before deadlines alongside two pre-formulated mitigation options.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">4. Restore Operational Autonomy</div>
+                                <div class="pointer-desc">Consistent push updates reduce manager anxiety by 90%, causing check-in frequency to drop naturally over 3 weeks.</div>
+                            </div>
+                        </div>
+
+<!-- Zero-Dependency HTML/CSS Decision Flowchart: Manager Insecurity Pull vs. Push Protocol -->
+<div style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:6px; padding:1.35rem; margin:1.25rem 0; font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif; overflow-x:auto;">
+    <div style="min-width:600px; display:flex; flex-direction:column; align-items:center;">
+
+        <!-- Step A: Insecure Manager Demands Daily Slack Check-ins -->
+        <div style="background:#F1EFEA; border:1.5px solid #5C5B57; border-radius:5px; padding:0.65rem 1.35rem; text-align:center; min-width:300px;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; color:#5C5B57; text-transform:uppercase; letter-spacing:0.05em;">Trigger State</div>
+            <div style="font-size:0.86rem; font-weight:600; color:#1F1E1C;">Insecure Manager Demands Daily Slack Check-ins</div>
+        </div>
+
+        <!-- Connector A ==> B -->
+        <div style="width:2px; height:14px; background:#5C5B57;"></div>
+        <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+        <!-- Step B: Decision Gate -->
+        <div style="background:#121110; color:#FAF9F6; border:1.5px solid #121110; border-radius:5px; padding:0.65rem 1.35rem; text-align:center; min-width:300px;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.66rem; color:#DFDDD6; text-transform:uppercase; letter-spacing:0.05em;">Communication Cadence</div>
+            <div style="font-size:0.86rem; font-weight:600;">Pull vs. Push Strategy</div>
+        </div>
+
+        <!-- Split Rail from B to Left (Pull) and Right (Push) -->
+        <div style="width:2px; height:16px; background:#5C5B57;"></div>
+        <div style="width:100%; max-width:620px; display:grid; grid-template-columns: 1fr 1.25fr; gap:1.35rem; position:relative; align-items:start;">
+            <!-- Top Horizontal Rail spanning center of Col 1 (~22.2%) to center of Col 2 (~72.2%) -->
+            <div style="position:absolute; top:0; left:22.2%; right:27.8%; height:2px; background:#5C5B57;"></div>
+
+            <!-- LEFT BRANCH: Pull (Reactive) ==> C -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="background:#FCECE8; border:1px solid #B84A27; color:#B84A27; font-family:'Fira Code', monospace; font-size:0.7rem; font-weight:600; padding:0.2rem 0.65rem; border-radius:3px;">
+                    Pull (Reactive)
+                </div>
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+                <!-- Node C -->
+                <div style="width:100%; background:#FCECE8; border:1.5px solid #B84A27; border-radius:5px; padding:0.75rem 0.9rem; text-align:center;">
+                    <div style="font-family:'Fira Code', monospace; font-size:0.65rem; font-weight:600; color:#B84A27; text-transform:uppercase; margin-bottom:0.2rem;">Anti-Pattern · Context Loss</div>
+                    <div style="font-size:0.85rem; font-weight:600; color:#1F1E1C;">Interrupted 5× Daily</div>
+                    <div style="font-size:0.76rem; color:#5C5B57; margin-top:0.2rem;">High Friction &amp; Fragmented Deep Work</div>
+                </div>
+            </div>
+
+            <!-- RIGHT BRANCH: Push (Proactive) ==> D ==> E ==> F -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="background:#E8F3EE; border:1px solid #2D6A4F; color:#2D6A4F; font-family:'Fira Code', monospace; font-size:0.7rem; font-weight:600; padding:0.2rem 0.65rem; border-radius:3px;">
+                    Push (Proactive)
+                </div>
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+                <!-- Node D -->
+                <div style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #2D6A4F; border-radius:4px; padding:0.65rem 0.85rem; text-align:center;">
+                    <div style="font-size:0.84rem; font-weight:600; color:#1F1E1C;">Automated 8 AM Daily Briefing + Live Dashboard</div>
+                </div>
+
+                <!-- Connector D ==> E -->
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+                <!-- Node E -->
+                <div style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #2D6A4F; border-radius:4px; padding:0.65rem 0.85rem; text-align:center;">
+                    <div style="font-size:0.84rem; font-weight:600; color:#1F1E1C;">3 Core Bullets</div>
+                    <div style="font-family:'Fira Code', monospace; font-size:0.71rem; color:#5C5B57; margin-top:0.2rem;">Done Yesterday | Focus Today | Blockers</div>
+                </div>
+
+                <!-- Connector E ==> F -->
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+                <!-- Node F -->
+                <div style="width:100%; background:#E8F3EE; border:1.5px solid #2D6A4F; border-radius:5px; padding:0.7rem 0.85rem; text-align:center;">
+                    <div style="font-family:'Fira Code', monospace; font-size:0.65rem; font-weight:600; color:#2D6A4F; text-transform:uppercase; margin-bottom:0.2rem;">Target Equilibrium</div>
+                    <div style="font-size:0.85rem; font-weight:600; color:#1F1E1C;">Manager Anxiety Neutralized</div>
+                    <div style="font-size:0.76rem; color:#2D6A4F; margin-top:0.2rem;">Restores Operational Autonomy</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+                    </div>
+
+                    <!-- Scenario G -->
+                    <div class="scenario-block" id="sec-4-g">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario G</span>
+                            <span class="badge-tag">Pareto Output Split</span>
+                        </div>
+                        <h3>Handling Bimodal / Two-Tier Team Performance</h3>
+                        <p><strong>Game Model:</strong> Pareto Distribution &amp; Asymmetric Governance. In technical teams, top performers deliver 5–10x output. Managing everyone with identical rules crushes top-tier velocity while failing underperformers.</p>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">1. Bifurcate Management Rules</div>
+                                <div class="pointer-desc">Grant Tier 1 stars high autonomy and zero administrative bloat. Provide Tier 2 developing members with Micro-DoDs and daily pairing.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">2. Shield Force Multipliers</div>
+                                <div class="pointer-desc">Protect your top 20% from routine status syncs so they can focus on core architecture and automation leverage.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">3. Structured Upskilling Ramps</div>
+                                <div class="pointer-desc">Pair Tier 2 members with Tier 1 mentors on specific 2-week technical tasks to systematically elevate baseline capabilities.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">4. Quarterly Re-Calibration</div>
+                                <div class="pointer-desc">Evaluate tier placement quarterly to transition growing team members into Tier 1 autonomous status.</div>
+                            </div>
+                        </div>
+<!-- Zero-Dependency HTML/CSS UML Class Diagram: Bimodal Team Architecture -->
+<div style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:6px; padding:1.35rem; margin:1.25rem 0; font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif; overflow-x:auto;">
+    <div style="min-width:600px; display:flex; flex-direction:column; align-items:center;">
+
+        <!-- Header -->
+        <div style="width:100%; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #DFDDD6; padding-bottom:0.65rem; margin-bottom:1.25rem;">
+            <div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.7rem; color:#5C5B57; text-transform:uppercase; letter-spacing:0.05em;">Bimodal Talent Architecture · UML Inheritance</div>
+                <div style="font-size:0.96rem; font-weight:600; color:#1F1E1C;">TeamMember Interface &amp; Operating Subclasses</div>
+            </div>
+            <span style="font-family:'Fira Code', monospace; font-size:0.7rem; background:#F1EFEA; color:#5C5B57; padding:0.2rem 0.55rem; border:1px solid #DFDDD6; border-radius:3px;">1 Base · 2 Subclasses</span>
+        </div>
+
+        <!-- Superclass: TeamMember -->
+        <div style="width:300px; background:#F1EFEA; border:1.5px solid #121110; border-radius:5px; overflow:hidden;">
+            <!-- Class Name Compartment -->
+            <div style="background:#121110; color:#FAF9F6; padding:0.55rem 0.85rem; text-align:center;">
+                <div style="font-family:'Fira Code', monospace; font-size:0.64rem; color:#DFDDD6; letter-spacing:0.05em;">«abstract base»</div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.86rem; font-weight:600;">TeamMember</div>
+            </div>
+            <!-- Attributes Compartment -->
+            <div style="padding:0.65rem 0.9rem; border-bottom:1px solid #DFDDD6; font-family:'Fira Code', monospace; font-size:0.76rem; color:#1F1E1C; line-height:1.65;">
+                <div><span style="color:#2D6A4F; font-weight:600;">+</span> String name</div>
+                <div><span style="color:#2D6A4F; font-weight:600;">+</span> int capabilityScore</div>
+                <div><span style="color:#2D6A4F; font-weight:600;">+</span> int reliabilityScore</div>
+            </div>
+            <!-- Methods Compartment -->
+            <div style="padding:0.6rem 0.9rem; background:#FAF9F6; font-family:'Fira Code', monospace; font-size:0.76rem; color:#1F1E1C;">
+                <div><span style="color:#2D6A4F; font-weight:600;">+</span> executeAssignment()</div>
+            </div>
+        </div>
+
+        <!-- UML Generalization / Inheritance Connector (<|--) -->
+        <div style="display:flex; flex-direction:column; align-items:center;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.95rem; line-height:0.85; color:#121110; margin-top:-1px;">△</div>
+            <div style="width:1.5px; height:16px; background:#5C5B57;"></div>
+        </div>
+
+        <!-- Horizontal Split Rail to Subclasses -->
+        <div style="width:100%; max-width:640px; display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem; position:relative; align-items:stretch;">
+            <div style="position:absolute; top:0; left:25%; right:25%; height:1.5px; background:#5C5B57;"></div>
+
+            <!-- Subclass 1: HighPerformer -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+                <div style="width:1.5px; height:16px; background:#5C5B57;"></div>
+                <div style="width:100%; background:#F1EFEA; border:1.5px solid #2D6A4F; border-radius:5px; overflow:hidden; flex:1; display:flex; flex-direction:column;">
+                    <!-- Class Name -->
+                    <div style="background:#E8F3EE; border-bottom:1.5px solid #2D6A4F; padding:0.55rem 0.85rem; text-align:center;">
+                        <div style="font-family:'Fira Code', monospace; font-size:0.64rem; color:#2D6A4F; text-transform:uppercase; letter-spacing:0.04em;">extends TeamMember</div>
+                        <div style="font-family:'Fira Code', monospace; font-size:0.85rem; font-weight:600; color:#1F1E1C;">HighPerformer</div>
+                    </div>
+                    <!-- Attributes -->
+                    <div style="padding:0.65rem 0.9rem; border-bottom:1px solid #DFDDD6; font-family:'Fira Code', monospace; font-size:0.75rem; color:#1F1E1C; line-height:1.65; flex:1;">
+                        <div><span style="color:#2D6A4F; font-weight:600;">+</span> ForceMultiplierScope</div>
+                        <div><span style="color:#2D6A4F; font-weight:600;">+</span> SystemArchitecturalAutonomy</div>
+                        <div><span style="color:#2D6A4F; font-weight:600;">+</span> MentorshipDuties</div>
+                    </div>
+                    <!-- Methods -->
+                    <div style="padding:0.6rem 0.9rem; background:#FAF9F6; font-family:'Fira Code', monospace; font-size:0.75rem; color:#2D6A4F; font-weight:500;">
+                        <div>+ executeStrategicLeverage()</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subclass 2: LowPerformer -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+                <div style="width:1.5px; height:16px; background:#5C5B57;"></div>
+                <div style="width:100%; background:#F1EFEA; border:1.5px solid #B84A27; border-radius:5px; overflow:hidden; flex:1; display:flex; flex-direction:column;">
+                    <!-- Class Name -->
+                    <div style="background:#FCECE8; border-bottom:1.5px solid #B84A27; padding:0.55rem 0.85rem; text-align:center;">
+                        <div style="font-family:'Fira Code', monospace; font-size:0.64rem; color:#B84A27; text-transform:uppercase; letter-spacing:0.04em;">extends TeamMember</div>
+                        <div style="font-family:'Fira Code', monospace; font-size:0.85rem; font-weight:600; color:#1F1E1C;">LowPerformer</div>
+                    </div>
+                    <!-- Attributes -->
+                    <div style="padding:0.65rem 0.9rem; border-bottom:1px solid #DFDDD6; font-family:'Fira Code', monospace; font-size:0.75rem; color:#1F1E1C; line-height:1.65; flex:1;">
+                        <div><span style="color:#B84A27; font-weight:600;">+</span> ConstrainedOperationalScope</div>
+                        <div><span style="color:#B84A27; font-weight:600;">+</span> PairingRequirements</div>
+                        <div><span style="color:#B84A27; font-weight:600;">+</span> DailyCheckpoints</div>
+                    </div>
+                    <!-- Methods -->
+                    <div style="padding:0.6rem 0.9rem; background:#FAF9F6; font-family:'Fira Code', monospace; font-size:0.75rem; color:#B84A27; font-weight:500;">
+                        <div>+ executeRemediatedTask()</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+                    </div>
+
+                    <!-- Scenario H -->
+                    <div class="scenario-block" id="sec-4-h">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario H</span>
+                            <span class="badge-tag">Activation Energy</span>
+                        </div>
+                        <h3>Overcoming Chronic Procrastination &amp; Decision Paralysis</h3>
+                        <p><strong>Game Model:</strong> Micro-Quests &amp; Loss Aversion. Complex, ambiguous deliverables trigger cognitive overwhelm. Shrink activation energy until task resistance drops to zero.</p>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">1. Atomic Task Decomposition</div>
+                                <div class="pointer-desc">Convert vague goals like <em>"Write Cloud Strategy Document"</em> into <em>"Draft 3 bullet points defining target database latency."</em></div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">2. The 15-Minute Rule</div>
+                                <div class="pointer-desc">Require team members to commit to working on the task for exactly 15 minutes. Once momentum is triggered, friction drops 80%.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">3. Timeboxed Sandbox Sprints</div>
+                                <div class="pointer-desc">Break large research initiatives into 2-hour exploration spikes with mandatory text summaries at completion.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">4. Eliminate Scope Fear</div>
+                                <div class="pointer-desc">Explicitly grant permission to produce ugly first drafts to remove perfectionism paralysis.</div>
+                            </div>
+                        </div>
+<!-- Zero-Dependency HTML/CSS State Machine Diagram: Overcoming Cognitive Inertia -->
+<div style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:6px; padding:1.35rem; margin:1.25rem 0; font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">
+
+    <!-- Header -->
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #DFDDD6; padding-bottom:0.65rem; margin-bottom:1.25rem;">
+        <div>
+            <div style="font-family:'Fira Code', monospace; font-size:0.7rem; color:#5C5B57; text-transform:uppercase; letter-spacing:0.05em;">Behavioral State Machine · Activation Energy</div>
+            <div style="font-size:0.96rem; font-weight:600; color:#1F1E1C;">Cognitive Inertia to High-Velocity Output Loop</div>
+        </div>
+        <span style="font-family:'Fira Code', monospace; font-size:0.7rem; background:#F1EFEA; color:#5C5B57; padding:0.2rem 0.55rem; border:1px solid #DFDDD6; border-radius:3px;">6 States</span>
+    </div>
+
+    <!-- Vertical State Machine Flow -->
+    <div style="max-width:540px; margin:0 auto; display:flex; flex-direction:column; align-items:center;">
+
+        <!-- Initial Pseudostate [*] -->
+        <div style="width:16px; height:16px; border-radius:50%; background:#121110;" title="Initial State [*]"></div>
+
+        <!-- Transition 1 -->
+        <div style="width:1.5px; height:10px; background:#5C5B57;"></div>
+        <div style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:3px; padding:0.2rem 0.65rem; font-family:'Fira Code', monospace; font-size:0.71rem; color:#5C5B57; text-align:center;">
+            Monday Morning Overload / Complex Task Ambiguity
+        </div>
+        <div style="width:1.5px; height:10px; background:#5C5B57;"></div>
+        <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+        <!-- State 1: High_Cognitive_Inertia -->
+        <div style="width:100%; background:#FCECE8; border:1.5px solid #B84A27; border-radius:8px; padding:0.65rem 1rem; text-align:center;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.65rem; font-weight:600; color:#B84A27; text-transform:uppercase; letter-spacing:0.04em;">State 01 · Friction Peak</div>
+            <div style="font-size:0.86rem; font-weight:600; color:#1F1E1C;">High Cognitive Inertia</div>
+        </div>
+
+        <!-- Transition 2 -->
+        <div style="width:1.5px; height:10px; background:#5C5B57;"></div>
+        <div style="background:#FDF4E3; border:1px solid #C98A1C; border-radius:3px; padding:0.2rem 0.65rem; font-family:'Fira Code', monospace; font-size:0.71rem; font-weight:600; color:#9A650D; text-align:center;">
+            Apply 5-Minute Micro Rule
+        </div>
+        <div style="width:1.5px; height:10px; background:#5C5B57;"></div>
+        <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+        <!-- State 2: Micro_Quest_Activation -->
+        <div style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #C98A1C; border-radius:8px; padding:0.65rem 1rem; text-align:center;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.65rem; color:#5C5B57; text-transform:uppercase; letter-spacing:0.04em;">State 02 · Threshold Breach</div>
+            <div style="font-size:0.86rem; font-weight:600; color:#1F1E1C;">Micro-Quest Activation</div>
+        </div>
+
+        <!-- Transition 3 -->
+        <div style="width:1.5px; height:10px; background:#5C5B57;"></div>
+        <div style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:3px; padding:0.2rem 0.65rem; font-family:'Fira Code', monospace; font-size:0.71rem; color:#5C5B57; text-align:center;">
+            Complete Low-Friction Step (e.g., Open Doc, Outline Headers)
+        </div>
+        <div style="width:1.5px; height:10px; background:#5C5B57;"></div>
+        <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+        <!-- State 3: Dopamine_Trigger -->
+        <div style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #2D6A4F; border-radius:8px; padding:0.65rem 1rem; text-align:center;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.65rem; color:#2D6A4F; text-transform:uppercase; letter-spacing:0.04em;">State 03 · Neurochemical Shift</div>
+            <div style="font-size:0.86rem; font-weight:600; color:#1F1E1C;">Dopamine Trigger</div>
+        </div>
+
+        <!-- Transition 4 -->
+        <div style="width:1.5px; height:10px; background:#5C5B57;"></div>
+        <div style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:3px; padding:0.2rem 0.65rem; font-family:'Fira Code', monospace; font-size:0.71rem; color:#5C5B57; text-align:center;">
+            Momentum Eliminates Activation Energy Barrier
+        </div>
+        <div style="width:1.5px; height:10px; background:#5C5B57;"></div>
+        <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+        <!-- State 4: Flow_State_Entry -->
+        <div style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #2D6A4F; border-radius:8px; padding:0.65rem 1rem; text-align:center;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.65rem; color:#2D6A4F; text-transform:uppercase; letter-spacing:0.04em;">State 04 · Cognitive Lock-In</div>
+            <div style="font-size:0.86rem; font-weight:600; color:#1F1E1C;">Flow State Entry</div>
+        </div>
+
+        <!-- Transition 5 -->
+        <div style="width:1.5px; height:10px; background:#5C5B57;"></div>
+        <div style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:3px; padding:0.2rem 0.65rem; font-family:'Fira Code', monospace; font-size:0.71rem; color:#5C5B57; text-align:center;">
+            Execute Core Complex Deliverable
+        </div>
+        <div style="width:1.5px; height:10px; background:#5C5B57;"></div>
+        <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+        <!-- State 5: Deep_Work_Sustained -->
+        <div style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #121110; border-radius:8px; padding:0.65rem 1rem; text-align:center;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.65rem; color:#5C5B57; text-transform:uppercase; letter-spacing:0.04em;">State 05 · Compounding Focus</div>
+            <div style="font-size:0.86rem; font-weight:600; color:#1F1E1C;">Deep Work Sustained</div>
+        </div>
+
+        <!-- Direct Connector to State 6 -->
+        <div style="width:1.5px; height:12px; background:#5C5B57;"></div>
+        <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+        <!-- State 6: High_Velocity_Output -->
+        <div style="width:100%; background:#E8F3EE; border:1.5px solid #2D6A4F; border-radius:8px; padding:0.7rem 1rem; text-align:center;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.65rem; font-weight:600; color:#2D6A4F; text-transform:uppercase; letter-spacing:0.04em;">State 06 · Terminal Deliverable</div>
+            <div style="font-size:0.88rem; font-weight:600; color:#1F1E1C;">High-Velocity Output</div>
+        </div>
+
+        <!-- Final Pseudostate [*] (Bullseye) -->
+        <div style="width:1.5px; height:12px; background:#5C5B57;"></div>
+        <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:3px;">▼</div>
+        <div style="width:20px; height:20px; border-radius:50%; border:2px solid #121110; display:flex; align-items:center; justify-content:center;" title="Terminal State [*]">
+            <div style="width:10px; height:10px; border-radius:50%; background:#121110;"></div>
+        </div>
+
+    </div>
+</div>
+
+                    </div>
+                </section>
+
+                <!-- Section 4.3: Career Advancement & Survival Playbooks -->
+                <section id="sec-4-3">
+                    <h2>4.3 Career Advancement, Promotion &amp; Survival Playbooks (Scenarios I–L)</h2>
+
+                    <!-- Scenario I -->
+                    <div class="scenario-block" id="sec-4-i">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario I</span>
+                            <span class="badge-tag">Costly Signaling</span>
+                        </div>
+                        <h3>Fighting for a Promotion or Salary Raise</h3>
+                        <p><strong>Game Model:</strong> Costly Signaling &amp; BATNA Negotiation. Asking for compensation based on "need" or "tenure" is cheap talk. Promotions are won by presenting a 6-month dossier of verified impact and market references.</p>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">1. Build 6-Month Impact Dossier</div>
+                                <div class="pointer-desc">Document revenue generated, costs reduced, and systems engineered over the past 6–12 months in explicit dollar terms.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">2. Dedicated Pitch Meetings</div>
+                                <div class="pointer-desc">Never bring up compensation at the end of a routine 1-on-1. Schedule a dedicated 30-minute compensation review.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">3. Lock Conditional Metrics</div>
+                                <div class="pointer-desc">If told "not this quarter due to budget," request explicit written criteria: <em>"If I hit Metrics X, Y, Z in 90 days, do we lock promotion for Q3?"</em></div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">4. Establish Market BATNA</div>
+                                <div class="pointer-desc">Maintain active market awareness and recruiter outreach to ensure your negotiation position is grounded in real alternative value.</div>
+                            </div>
+                        </div>
+
+<!-- Zero-Dependency HTML/CSS Decision Flowchart: Strategic Compensation & BATNA Protocol -->
+<div style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:6px; padding:1.35rem; margin:1.25rem 0; font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif; overflow-x:auto;">
+    <div style="min-width:600px; display:flex; flex-direction:column; align-items:center;">
+
+        <!-- Phase 1 (Node A) -->
+        <div style="background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #121110; border-radius:5px; padding:0.65rem 1.35rem; text-align:center; min-width:340px;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; color:#5C5B57; text-transform:uppercase; letter-spacing:0.05em;">Phase 01 · Evidence</div>
+            <div style="font-size:0.86rem; font-weight:600; color:#1F1E1C;">Build 6-Month Costly Signal Dossier</div>
+        </div>
+
+        <!-- Connector A ==> B -->
+        <div style="width:2px; height:14px; background:#5C5B57;"></div>
+        <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+        <!-- Phase 2 (Node B) -->
+        <div style="background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #121110; border-radius:5px; padding:0.65rem 1.35rem; text-align:center; min-width:340px;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; color:#5C5B57; text-transform:uppercase; letter-spacing:0.05em;">Phase 02 · Leverage</div>
+            <div style="font-size:0.86rem; font-weight:600; color:#1F1E1C;">Establish Market BATNA &amp; Salary Range</div>
+        </div>
+
+        <!-- Connector B ==> C -->
+        <div style="width:2px; height:14px; background:#5C5B57;"></div>
+        <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+        <!-- Phase 3 (Node C) -->
+        <div style="background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #121110; border-radius:5px; padding:0.65rem 1.35rem; text-align:center; min-width:340px;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; color:#5C5B57; text-transform:uppercase; letter-spacing:0.05em;">Phase 03 · Execution</div>
+            <div style="font-size:0.86rem; font-weight:600; color:#1F1E1C;">Schedule Dedicated Strategic Compensation Review</div>
+        </div>
+
+        <!-- Connector C ==> D -->
+        <div style="width:2px; height:14px; background:#5C5B57;"></div>
+        <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+        <!-- Decision Gate (Node D) -->
+        <div style="background:#121110; color:#FAF9F6; border:1.5px solid #121110; border-radius:5px; padding:0.65rem 1.35rem; text-align:center; min-width:340px;">
+            <div style="font-family:'Fira Code', monospace; font-size:0.66rem; color:#DFDDD6; text-transform:uppercase; letter-spacing:0.05em;">Decision Gate</div>
+            <div style="font-size:0.86rem; font-weight:600;">Manager Response</div>
+        </div>
+
+        <!-- Split Rail from D to Left (Approved) and Right (Budget Delay) -->
+        <div style="width:2px; height:16px; background:#5C5B57;"></div>
+        <div style="width:100%; max-width:640px; display:grid; grid-template-columns: 1fr 1.25fr; gap:1.35rem; position:relative; align-items:start;">
+            <div style="position:absolute; top:0; left:22.2%; right:27.8%; height:2px; background:#5C5B57;"></div>
+
+            <!-- LEFT BRANCH: Approved ==> E -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="background:#E8F3EE; border:1px solid #2D6A4F; color:#2D6A4F; font-family:'Fira Code', monospace; font-size:0.7rem; font-weight:600; padding:0.2rem 0.65rem; border-radius:3px;">
+                    Approved
+                </div>
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+                <!-- Node E -->
+                <div style="width:100%; background:#E8F3EE; border:1.5px solid #2D6A4F; border-radius:5px; padding:0.75rem 0.9rem; text-align:center;">
+                    <div style="font-family:'Fira Code', monospace; font-size:0.65rem; font-weight:600; color:#2D6A4F; text-transform:uppercase; margin-bottom:0.2rem;">Direct Close</div>
+                    <div style="font-size:0.85rem; font-weight:600; color:#1F1E1C;">Lock Written Terms &amp; HR Record</div>
+                </div>
+            </div>
+
+            <!-- RIGHT BRANCH: Budget Delay ==> F ==> G ==> H -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="background:#FDF4E3; border:1px solid #C98A1C; color:#9A650D; font-family:'Fira Code', monospace; font-size:0.7rem; font-weight:600; padding:0.2rem 0.65rem; border-radius:3px;">
+                    Budget Delay
+                </div>
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+                <!-- Node F -->
+                <div style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #C98A1C; border-radius:4px; padding:0.65rem 0.85rem; text-align:center;">
+                    <div style="font-size:0.84rem; font-weight:600; color:#1F1E1C;">Deploy Conditional Milestone Contract</div>
+                </div>
+
+                <!-- Connector F ==> G -->
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+                <!-- Node G -->
+                <div style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #C98A1C; border-radius:4px; padding:0.65rem 0.85rem; text-align:center;">
+                    <div style="font-size:0.84rem; font-weight:600; color:#1F1E1C;">Define 90-Day Metric Lock</div>
+                    <div style="font-family:'Fira Code', monospace; font-size:0.71rem; color:#5C5B57; margin-top:0.2rem;">If Met → Auto-Promote</div>
+                </div>
+
+                <!-- Connector G ==> H -->
+                <div style="width:2px; height:12px; background:#5C5B57;"></div>
+                <div style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">▼</div>
+
+                <!-- Node H -->
+                <div style="width:100%; background:#FCECE8; border:1.5px solid #B84A27; border-radius:5px; padding:0.7rem 0.85rem; text-align:center;">
+                    <div style="font-family:'Fira Code', monospace; font-size:0.65rem; font-weight:600; color:#B84A27; text-transform:uppercase; margin-bottom:0.2rem;">Walk-Away Trigger</div>
+                    <div style="font-size:0.85rem; font-weight:600; color:#1F1E1C;">Execute Market BATNA</div>
+                    <div style="font-size:0.76rem; color:#5C5B57; margin-top:0.2rem;">If Metrics Met but Delayed</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+                    </div>
+
+                    <!-- Scenario J -->
+                    <div class="scenario-block" id="sec-4-j">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario J</span>
+                            <span class="badge-tag">Convention System Reset</span>
+                        </div>
+                        <h3>Transitioning from "Peer" to "Boss" (The Friend-to-Manager Trap)</h3>
+                        <p><strong>Game Model:</strong> Bridge Convention System Reset &amp; Center Control. When promoted internally, former peers test boundaries—expecting favors or resenting authority. Reset bidding conventions within 48 hours.</p>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">1. Explicit State-Change 1-on-1s</div>
+                                <div class="pointer-desc">Hold private 1-on-1 meetings with every former peer within 48 hours to define the new working boundary and performance expectations.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">2. Sever Downward Venting</div>
+                                <div class="pointer-desc">Stop complaining about executive leadership to direct reports immediately. Venting downward destroys structural manager authority.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">3. Systemic Metric Anchor</div>
+                                <div class="pointer-desc">Route workload negotiations through objective metrics (WSJF / Micro-DoD) so accountability feels mathematical rather than personal.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">4. Exit Peer Group Chats</div>
+                                <div class="pointer-desc">Silently exit informal peer social chats to eliminate perceived favoritism and conflicts of interest during compensation reviews.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scenario K -->
+                    <div class="scenario-block" id="sec-4-k">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario K</span>
+                            <span class="badge-tag">Day-5 Baseline Snapshot</span>
+                        </div>
+                        <h3>Inheriting a "Poisoned Chalice" or Failing Project</h3>
+                        <p><strong>Game Model:</strong> Poker Pot Odds &amp; Day-5 Audit. Managers handed failing legacy initiatives are routinely blamed for historical mistakes. Documenting the true state on Day 5 protects your career.</p>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">1. Publish Day-5 State of Union</div>
+                                <div class="pointer-desc">Audit hidden tech debt, missing dependencies, and realistic burn rates immediately. Publish a neutral BLUF report establishing the starting line.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">2. Force Binary Trade-off Choice</div>
+                                <div class="pointer-desc">Require executive sponsors to choose between <strong>expanding budget/timeline</strong> or <strong>ruthlessly pruning scope</strong>. Never accept full scope under legacy constraints.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">3. Extract Meta-Assets</div>
+                                <div class="pointer-desc">Even if the legacy initiative is eventually cancelled, ensure your team builds reusable automation, clean datasets, or runbooks so the project yields permanent capital.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">4. Protect Team Morale</div>
+                                <div class="pointer-desc">Shield team members from historical executive blame by anchoring all performance evaluations to the post-audit roadmap.</div>
+                            </div>
+                        </div>
+
+                        <div class="formula-box">
+                            <div class="formula-label">Inherited Liability Formula</div>
+                            $$\text{Inherited Liability} = \text{Unreported Tech Debt} + \text{Unrealistic Deadlines} - \text{Documented Day-5 Baseline}$$
+                        </div>
+                    </div>
+
+                    <!-- Scenario L -->
+                    <div class="scenario-block" id="sec-4-l">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario L</span>
+                            <span class="badge-tag">Hidden Role Anomaly</span>
+                        </div>
+                        <h3>Surviving "Shadow Layoffs," Quiet Firing &amp; Re-orgs</h3>
+                        <p><strong>Game Model:</strong> Hidden Role Telemetry &amp; Operational Liquidity. Re-orgs and quiet layoffs are preceded by subtle telemetry: budget freezes, cancelled vendor contracts, and meeting exclusions.</p>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">1. Track Behavioral Telemetry</div>
+                                <div class="pointer-desc">Ignore corporate town hall reassurances. Track where headcount is actively being approved vs. frozen across departments.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">2. Retain 20% Capacity Reserve</div>
+                                <div class="pointer-desc">Never run your team at 100% utilization during uncertainty. Keep liquidity reserve to pivot to emergent executive priorities.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">3. Anchor to P&amp;L Core</div>
+                                <div class="pointer-desc">Re-align team OKRs directly to revenue generation, mandatory regulatory compliance, or direct operational cost reduction.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">4. Update Market Readiness</div>
+                                <div class="pointer-desc">Keep personal portfolios, resumes, and executive networks updated quietly as an operational hedge against structural cuts.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4.4: Bureaucracy, High-Conflict & Technical Playbooks -->
+                <section id="sec-4-4">
+                    <h2>4.4 Bureaucracy, Technical Conflict &amp; High-Stakes Playbooks (Scenarios M–T)</h2>
+
+                    <!-- Scenario M -->
+                    <div class="scenario-block" id="sec-4-m">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario M</span>
+                            <span class="badge-tag">Chess Zugzwang &amp; CoD</span>
+                        </div>
+                        <h3>Neutralizing "Death by 1,000 Cuts" (Weaponized Bureaucracy)</h3>
+                        <p><strong>Game Model:</strong> Chess Zugzwang &amp; Cost of Delay ($CoD$). Gatekeeping departments deploy endless asynchronous review cycles to delay projects without opposing them directly.</p>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">1. Ban Rolling Piecemeal Feedback</div>
+                                <div class="pointer-desc">Issue a single consolidated review packet with a 72-hour deadline and an <strong>opt-out approval clause</strong> (<em>"Silence by Friday 5 PM logs as approval"</em>).</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">2. Monetize Delay Friction</div>
+                                <div class="pointer-desc">Calculate weekly Cost of Delay ($CoD$) and surface it directly in Steering Committee dashboards to force executive alignment.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">3. Force Single Sign-Off Meeting</div>
+                                <div class="pointer-desc">Replace 4 weeks of asynchronous email threads with a single 45-minute alignment session where all gatekeepers must sign off or state objections on record.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">4. Document Audit Trail</div>
+                                <div class="pointer-desc">Maintain timestamped records of all submitted sign-off requests to protect the delivery team during post-launch reviews.</div>
+                            </div>
+                        </div>
+
+                        <div class="formula-box">
+                            <div class="formula-label">Cost of Delay (CoD) Monetization Formula</div>
+                            $$\text{Weekly Cost of Delay} = \text{Lost Weekly Revenue} + \text{Team Burn Rate} + \text{Market Opportunity Penalty}$$
+                        </div>
+                    </div>
+
+                    <!-- Scenario N -->
+                    <div class="scenario-block" id="sec-4-n">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario N</span>
+                            <span class="badge-tag">Support vs. Carry</span>
+                        </div>
+                        <h3>Letting Go of Your "Superpower" (The IC-to-Manager Identity Trap)</h3>
+                        <p><strong>Game Model:</strong> StarCraft Macro vs. Micro &amp; Support vs. Carry. Promoted individual contributors who jump into codebase/decks personally starve direct reports of growth and leave macro strategy unguarded.</p>
+
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Dimension</th>
+                                        <th>Individual Contributor Mindset (Trap)</th>
+                                        <th>Systems Architect Mindset (Target)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Response to Broken Work</strong></td>
+                                        <td>Fixes the code/slides personally to ensure perfection.</td>
+                                        <td>Builds a checklist, template, or test so the error never recurs.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Delegation Threshold</strong></td>
+                                        <td>Waits until a junior can execute at 100% quality.</td>
+                                        <td>Delegates as soon as a junior can execute at <strong>70% quality</strong>.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Primary Output Metric</strong></td>
+                                        <td>Personal deliverables shipped per week.</td>
+                                        <td>Team output leverage $\times$ organizational alignment.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">1. The 70% Delegation Rule</div>
+                                <div class="pointer-desc">Hand over tasks when a direct report can execute at 70% capability. The 30% gap is the necessary tuition cost of building team scale.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">2. Convert Fixes into Systems</div>
+                                <div class="pointer-desc">Replace personal interventions with reusable runbooks, automated linters, and Micro-DoDs so mistakes become impossible to repeat.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scenario O -->
+                    <div class="scenario-block" id="sec-4-o">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario O</span>
+                            <span class="badge-tag">Post-Tilt Recovery</span>
+                        </div>
+                        <h3>Leading Through Layoffs &amp; Survivor Guilt</h3>
+                        <p><strong>Game Model:</strong> Aggro Management &amp; Post-Tilt Recovery. Following workforce reductions, remaining high performers face burnout from absorbing orphaned workloads and fear of secondary cuts.</p>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">1. Publish Scope Stop-Doing List</div>
+                                <div class="pointer-desc">Never ask a reduced team to deliver 100% of pre-layoff roadmaps. Present leadership with a clear scope reduction memo.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">2. Radical Business Telemetry</div>
+                                <div class="pointer-desc">Share transparent metrics on runway, client retention, and stability to eliminate paralyzing employee uncertainty.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">3. Re-Anchor Key High Performers</div>
+                                <div class="pointer-desc">Hold 1-on-1 career retention talks with top 20% stars within 72 hours of layoffs to assure role security and outline growth trajectory.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">4. Protect Team Capacity</div>
+                                <div class="pointer-desc">Enforce strict boundary limits on incoming ad-hoc requests from adjacent teams who lost headcount.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scenario P -->
+                    <div class="scenario-block" id="sec-4-p">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario P</span>
+                            <span class="badge-tag">Coalition Rebuilding</span>
+                        </div>
+                        <h3>Navigating an Executive Sponsor Change</h3>
+                        <p><strong>Game Model:</strong> Go Tenuki &amp; Coalition Rebuilding. Single-threaded political dependency is high risk. When your VP sponsor exits, your initiatives lose protection overnight.</p>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">1. Diversify Sponsor Capital</div>
+                                <div class="pointer-desc">Maintain active working relationships with at least 3 peer VPs across adjacent business units before sponsor changes occur.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">2. The 14-Day Re-Pitch</div>
+                                <div class="pointer-desc">Schedule a 20-minute BLUF briefing with incoming executives within 14 days. Re-frame your roadmap around <em>their</em> strategic priorities.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">3. Re-anchor to Hard Metrics</div>
+                                <div class="pointer-desc">Present active project performance in objective revenue/cost metrics rather than personal loyalty to the former boss.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">4. Demonstrate Rapid Wins</div>
+                                <div class="pointer-desc">Deliver a quick 30-day tactical win aligned with the new executive's public commitments to establish early credibility.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scenario Q -->
+                    <div class="scenario-block" id="sec-4-q">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario Q</span>
+                            <span class="badge-tag">Single-Crossing Timebox</span>
+                        </div>
+                        <h3>Resolving Architecture Deadlocks &amp; Technical Bike-Shedding</h3>
+                        <p><strong>Game Model:</strong> Single-Crossing Property &amp; Timeboxed RFC Protocols. Senior engineers often deadlock over minor architectural preferences (frameworks, ORMs, schema formats), stalling delivery indefinitely.</p>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">1. Establish 72-Hour RFC Window</div>
+                                <div class="pointer-desc">Limit technical debate on proposals to 72 hours. All objections must be submitted in writing with benchmark evidence.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">2. Disagree and Commit Rule</div>
+                                <div class="pointer-desc">If consensus is not reached by hour 72, the Lead Architect or Engineering Manager makes the final tie-breaking call.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">3. Separate Reversible vs Irreversible</div>
+                                <div class="pointer-desc">Classify decisions as Type 1 (two-way door, easily reversible) or Type 2 (one-way door). Treat 90% of technical arguments as Type 1.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">4. Benchmark Spikes</div>
+                                <div class="pointer-desc">Replace opinion-based debates with a 1-day empirical benchmarking spike comparing latency and throughput under load.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scenario R -->
+                    <div class="scenario-block" id="sec-4-r">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario R</span>
+                            <span class="badge-tag">Dual-Sourcing BATNA</span>
+                        </div>
+                        <h3>Neutralizing Vendor Hold-Up &amp; Supplier Monopoly Power</h3>
+                        <p><strong>Game Model:</strong> Hold-Up Problem &amp; Dual-Sourcing Options. Legacy software or cloud vendors exploit high switching costs to demand aggressive price increases during renewals.</p>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">1. Pre-Build Abstraction Layers</div>
+                                <div class="pointer-desc">Wrap third-party vendor APIs inside internal interface adapters to maintain architectural portability and lower switching friction.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">2. Maintain Active Dual-Sourcing</div>
+                                <div class="pointer-desc">Route 10–20% of traffic to a secondary vendor or open-source fallback to validate switching readiness and signal credible BATNA.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">3. Early Renewal Windows</div>
+                                <div class="pointer-desc">Initiate renewal discussions 6 months prior to contract expiration to preserve time leverage during price negotiations.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">4. Unbundle Feature Pricing</div>
+                                <div class="pointer-desc">Refuse bundled enterprise tiers by demanding itemized component pricing tied to verified usage volumes.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scenario S -->
+                    <div class="scenario-block" id="sec-4-s">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario S</span>
+                            <span class="badge-tag">Anchor &amp; Tradeoff</span>
+                        </div>
+                        <h3>Managing Upward with "Shiny Object Syndrome" Executives</h3>
+                        <p><strong>Game Model:</strong> Signaling Noise &amp; Portfolio Realignment. Executives pivoting to new trends (GenAI, Web3, new tools) every month disrupt team focus and execution momentum.</p>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">1. The 1-Week Research Spike</div>
+                                <div class="pointer-desc">Never reject an executive idea immediately. Respond with: <em>"Great concept. We will run a 3-day technical evaluation spike."</em></div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">2. Present Proof-of-Concept Cost</div>
+                                <div class="pointer-desc">Deliver a concise 1-page memo outlining technical requirements, resource trade-offs, and impact on current revenue roadmaps.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">3. Channel into R&amp;D Sandbox</div>
+                                <div class="pointer-desc">Isolate speculative trend investigations into a dedicated 10% innovation buffer without disrupting core delivery pipelines.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">4. Re-anchor to Core Metrics</div>
+                                <div class="pointer-desc">Tie all new exploratory initiatives to verified core business metrics (CAC reduction, churn prevention, throughput).</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scenario T -->
+                    <div class="scenario-block" id="sec-4-t">
+                        <div class="scenario-meta">
+                            <span class="badge-tag">Scenario T</span>
+                            <span class="badge-tag">Async Telemetry</span>
+                        </div>
+                        <h3>Managing Remote / Hybrid Team Friction &amp; Invisible Work</h3>
+                        <p><strong>Game Model:</strong> Information Asymmetry &amp; Value Ledgers. In distributed environments, high performers doing critical maintenance work often go unnoticed compared to vocal communicators.</p>
+
+                        <div class="scenario-grid-pointers">
+                            <div class="pointer-card">
+                                <div class="pointer-title">1. Public Value Ledgers</div>
+                                <div class="pointer-desc">Maintain a shared release changelog highlighting infrastructure optimizations, bug fixes, and refactoring alongside feature releases.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">2. Async Decision Docs</div>
+                                <div class="pointer-desc">Replace synchronous status calls with written RFC documents and asynchronous video walkthroughs to accommodate distributed zones.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">3. Measure Output Over Presence</div>
+                                <div class="pointer-desc">Evaluate engineering impact strictly on completed Micro-DoDs, code review velocity, and deployment quality rather than Slack activity.</div>
+                            </div>
+                            <div class="pointer-card">
+                                <div class="pointer-title">4. Weekly Operational Demos</div>
+                                <div class="pointer-desc">Host a 30-minute weekly team demo session where direct reports showcase shipped tools directly to cross-functional partners.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4.5: Failure Anti-Patterns -->
+                <section id="sec-4-antipatterns">
+                    <h2>4.5 Management Failure Modes &amp; Anti-Patterns</h2>
+                    <p class="sub">Avoid these four systemic traps that routinely derail mid-career and senior leaders during execution.</p>
+
+                    <div class="callout-antipattern">
+                        <div class="callout-title">Anti-Pattern 1: Over-indexing on GTO Against Predictable Opponents</div>
+                        <p>Playing a strictly balanced GTO baseline when an opponent has an un-adjusted, predictable weakness leaves massive value on the table. If a vendor always capitulates under firm deadline pressure, playing balanced GTO negotiation rather than aggressive exploitative pressure is a strategic mistake.</p>
+                    </div>
+
+                    <div class="callout-antipattern">
+                        <div class="callout-title">Anti-Pattern 2: Analysis Paralysis (High APM, Low EPM Micromanagement)</div>
+                        <p>Mistaking frantic activity (APM) for effective progress (EPM). Sending 50 Slack messages a day checking status on a direct report without providing structural clarity generates friction without advancing deliverables.</p>
+                    </div>
+
+                    <div class="callout-antipattern">
+                        <div class="callout-title">Anti-Pattern 3: The Heroic Rescue Trap</div>
+                        <p>Stepping in personally at midnight to rewrite broken deliverables masks underlying systemic failures. By rescuing bad processes, you prevent leadership from seeing the true operational bottleneck, perpetuating the failure loop.</p>
+                    </div>
+
+                    <div class="callout-antipattern">
+                        <div class="callout-title">Anti-Pattern 4: False Harmony &amp; Conflict Avoidance</div>
+                        <p>Suppressing necessary tactical friction to maintain artificial politeness. Suppressing debate over bad technical decisions leads to catastrophic failure down the road. High-performing teams practice high candor with mutual respect.</p>
+                    </div>
+                </section>
+
+                <!-- Section 4.6: Diagnostic Cheat Sheet -->
+                <section id="sec-4-cheatsheet">
+                    <h2>4.6 Workplace Scenario Diagnostic Cheat Sheet</h2>
+                    <p class="sub">Scan organizational symptoms across Scenarios A through T to identify immediate game-theoretic interventions.</p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Scenario &amp; Context</th>
+                                    <th>Observed Workplace Symptom</th>
+                                    <th>Game Model Diagnosis</th>
+                                    <th>Prescribed Executive Intervention</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Scenario A</strong><br>Uncooperative Junior</td>
+                                    <td>Refuses tasks, passive defiance, delayed output.</td>
+                                    <td>Mechanism Design Alignment Mismatch</td>
+                                    <td>Private de-escalation; enforce 48-hour Micro-DoD specifications.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scenario B</strong><br>New Joiner Ramp</td>
+                                    <td>Uncertain output, high context-switching tax.</td>
+                                    <td>Iterated Prisoner's Dilemma Ramp</td>
+                                    <td>Deploy 90-day isolated sandbox with explicit 30/60/90 milestones.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scenario C</strong><br>Credit Theft</td>
+                                    <td>Senior claims junior/peer innovations in steering.</td>
+                                    <td>Information Asymmetry / Cheap Talk</td>
+                                    <td>Pre-register provenance on public repos; additive counter-framing.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scenario D</strong><br>Senior Blockers</td>
+                                    <td>Hostile VP blocks API access or resources.</td>
+                                    <td>Go Area Control / Fortified Stronghold</td>
+                                    <td>Execute Tenuki; build peer coalitions around the blocked node.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scenario E</strong><br>Competing Priorities</td>
+                                    <td>Execs demand 5 new P0 features simultaneously.</td>
+                                    <td>Unbounded Queuing Theory Trap</td>
+                                    <td>Publish WSJF ranked backlog; force explicit trade-off choices.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scenario F</strong><br>Insecure Managers</td>
+                                    <td>Manager asks for 5x daily Slack status checks.</td>
+                                    <td>Asymmetric Information Anxiety</td>
+                                    <td>Flood with daily 8 AM push telemetry &amp; live dashboards.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scenario G</strong><br>Bimodal Teams</td>
+                                    <td>Top 20% carry team while bottom 80% lag.</td>
+                                    <td>Pareto Output Distribution</td>
+                                    <td>Bifurcate governance; shield stars, apply Micro-DoD to rest.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scenario H</strong><br>Procrastination</td>
+                                    <td>Team paralyzed by massive ambiguous goals.</td>
+                                    <td>High Activation Energy Friction</td>
+                                    <td>Decompose goals into 15-minute atomic micro-quests.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scenario I</strong><br>Promotion / Raise</td>
+                                    <td>Stalled compensation growth, vague promises.</td>
+                                    <td>Cheap Talk vs. Costly Signaling</td>
+                                    <td>Build 6-month impact dossier; lock conditional metric contracts.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scenario J</strong><br>Peer to Boss</td>
+                                    <td>Former peers test boundaries, expect favors.</td>
+                                    <td>Convention System Mismatch</td>
+                                    <td>Hold 48-hour state-change 1-on-1s; route work via WSJF metrics.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scenario K</strong><br>Poisoned Chalice</td>
+                                    <td>Handed failing legacy project, high blame risk.</td>
+                                    <td>Unpriced Historical Liability</td>
+                                    <td>Publish Day-5 baseline snapshot; force binary scope/resource choices.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scenario L</strong><br>Shadow Layoffs</td>
+                                    <td>Budgets frozen, vendor contracts cancelled.</td>
+                                    <td>Hidden Role Anomaly Telemetry</td>
+                                    <td>Hold 20% operational liquidity; align deliverables to P&amp;L core.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scenario M</strong><br>Bureaucracy</td>
+                                    <td>Piecemeal gatekeeper objections delay launch.</td>
+                                    <td>Chess Zugzwang &amp; CoD Delay</td>
+                                    <td>Issue consolidated packet with opt-out approval &amp; CoD monetization.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scenario N</strong><br>IC Superpower Trap</td>
+                                    <td>Leader rewriting direct reports' work personally.</td>
+                                    <td>Inverted APM / Carry Trap</td>
+                                    <td>Enforce 70% delegation rule; convert fixes into reusable tech trees.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scenario O</strong><br>Layoffs &amp; Guilt</td>
+                                    <td>Surviving team burned out, fearing cuts.</td>
+                                    <td>Post-Tilt Capacity Shock</td>
+                                    <td>Publish explicit Stop-Doing list; share transparent runway data.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scenario P</strong><br>Sponsor Change</td>
+                                    <td>Executive champion leaves or is re-orged out.</td>
+                                    <td>Single-Threaded Dependency Risk</td>
+                                    <td>Maintain 3-VP coalition diversity; execute 14-day re-pitch.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scenario Q</strong><br>Bike-Shedding</td>
+                                    <td>Engineers deadlocked over minor tech details.</td>
+                                    <td>Single-Crossing Property</td>
+                                    <td>Enforce 72h RFC window; invoke Disagree and Commit rule.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scenario R</strong><br>Vendor Hold-Up</td>
+                                    <td>Supplier demands aggressive renewal hike.</td>
+                                    <td>Hold-Up Monopoly Power</td>
+                                    <td>Pre-build internal API adapters; maintain active dual-sourcing BATNA.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scenario S</strong><br>Shiny Object Exec</td>
+                                    <td>Exec demands monthly trend shifts.</td>
+                                    <td>Signaling Noise Overflow</td>
+                                    <td>Run 3-day technical spike; present 1-page POC cost trade-off memo.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scenario T</strong><br>Remote Friction</td>
+                                    <td>Invisible work ignored in hybrid environment.</td>
+                                    <td>Information Asymmetry</td>
+                                    <td>Maintain public release ledgers; measure output via Micro-DoDs.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 4.7: Audit Checklist -->
+                <section id="sec-4-checklist">
+                    <h2>4.7 Pre-Decision Management Audit Checklist</h2>
+                    <p class="sub">Run this diagnostic checklist before initiating any team restructuring, promotion pitch, or high-stakes stakeholder intervention:</p>
+
+                    <ul class="checklist" id="playbookChecklist">
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>Calibrate Counterparty Position:</strong> Mapped counterparty onto 2x2 Performance vs. Alignment grid?</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>Verify Micro-DoD Schema:</strong> Deliverable includes input data, logic, schema, validation metrics, and 48-hour deadline?</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>Pre-Register Provenance:</strong> Innovations pre-registered on timestamped repositories prior to steering meetings?</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>Monetize Cost of Delay ($CoD$):</strong> Translated bureaucratic friction into explicit weekly dollar burn rates?</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>Enforce 70% Delegation Rule:</strong> Delegating tasks to direct reports at 70% capability to build team scalability?</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>Execute 48-Hour Reset:</strong> Reset bidding conventions and working boundaries immediately following promotions or re-orgs?</span>
+                        </li>
+                    </ul>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="wrap">
+            <p>Strategic Leadership &amp; Executive Playbook © 2026. Self-Contained Multi-Page Web Application.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        function toggleCheck(el) {
+            el.classList.toggle('checked');
+        }
+    </script>
+</body>
+
+</html>

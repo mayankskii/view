@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>07–08 · Master System Execution Engine, Framework Selection &amp; Research Playbook</title>
+
+    <script>
+        document.documentElement.className = 'js';
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- KaTeX for Fast & Reliable Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
+    <style>
+        :root {
+            --bg-primary: #FAF9F6;
+            --bg-surface: #F1EFEA;
+            --border-subtle: #DFDDD6;
+            --text-muted: #5C5B57;
+            --text-primary: #1F1E1C;
+            --accent-primary: #121110;
+        }
+
+        /* Base Reset & Academic Layout */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Typography Hierarchy */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Newsreader', 'Georgia', serif;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+        }
+
+        h1 {
+            font-size: clamp(2.25rem, 5vw, 3.25rem);
+            margin-bottom: 1.25rem;
+        }
+
+        h2 {
+            font-size: clamp(1.6rem, 3vw, 2.25rem);
+            margin-top: 3.5rem;
+            margin-bottom: 1.25rem;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 2rem;
+            scroll-margin-top: 5rem;
+        }
+
+        h2:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        h3 {
+            font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+            margin-top: 2.25rem;
+            margin-bottom: 0.85rem;
+            scroll-margin-top: 5rem;
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            color: var(--text-primary);
+        }
+
+        p.sub,
+        p.lead {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 52rem;
+            line-height: 1.7;
+        }
+
+        p.act {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        ul,
+        ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.88em;
+            background: var(--bg-surface);
+            padding: 0.15rem 0.4rem;
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* Text Links & Interactive States */
+        a {
+            color: var(--text-primary);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border-subtle);
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        a:hover {
+            border-bottom-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Container & Layout */
+        .wrap {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .page-grid {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 3.5rem;
+            padding: 4rem 0 6rem;
+        }
+
+        /* Header Navigation */
+        header.nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1.1rem 0;
+        }
+
+        header.nav .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        a.brand {
+            font-family: 'Newsreader', 'Georgia', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: none;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.1rem;
+            height: 2.1rem;
+            background-color: var(--accent-primary);
+            color: var(--bg-primary);
+            font-family: 'Newsreader', serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border-radius: 2px;
+        }
+
+        ul.menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+        ul.menu li {
+            position: relative;
+            margin-bottom: 0;
+        }
+
+        ul.menu a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            border-bottom: none;
+        }
+
+        ul.menu a:hover,
+        ul.menu a.active {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        ul.menu button {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0;
+        }
+
+        ul.menu button:hover {
+            color: var(--accent-primary);
+        }
+
+        .drop {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 0.75rem 0;
+            min-width: 260px;
+            box-shadow: none;
+            z-index: 10;
+        }
+
+        li:hover .drop,
+        li:focus-within .drop {
+            display: block;
+        }
+
+        .drop a {
+            display: block;
+            padding: 0.5rem 1.25rem;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            border-bottom: none;
+        }
+
+        .drop a:hover {
+            background-color: var(--bg-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Buttons & CTA */
+        .btn,
+        a.cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.7rem 1.4rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 2px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        a.cta {
+            background-color: var(--accent-primary);
+            color: var(--bg-primary);
+            border: 1px solid var(--accent-primary);
+        }
+
+        a.cta:hover {
+            background-color: var(--bg-surface);
+            color: var(--accent-primary);
+            border: 1px solid var(--accent-primary);
+        }
+
+        /* Sidebar Navigation / TOC */
+        aside.sidebar-toc {
+            position: sticky;
+            top: 5.5rem;
+            height: fit-content;
+            max-height: calc(100vh - 7rem);
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .sidebar-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .toc-menu {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc-menu li {
+            margin-bottom: 0.6rem;
+        }
+
+        .toc-link {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-bottom: none;
+            display: block;
+            line-height: 1.35;
+        }
+
+        .toc-link:hover,
+        .toc-link.active {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        /* Main Content Body */
+        .content-body {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .hero-banner {
+            margin-bottom: 3rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.3rem 0.75rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Hero Split Layout */
+        .hero-split {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        @media (max-width: 820px) {
+            .hero-split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Doodle Container Card */
+        .hero-doodle-canvas {
+            background: #F1EFEA;
+            border: 1px solid #DFDDD6;
+            border-radius: 6px;
+            padding: 1.25rem 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 270px;
+        }
+
+        .doodle-caption {
+            margin-top: 0.65rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.72rem;
+            color: #5C5B57;
+            letter-spacing: 0.02em;
+            text-align: center;
+        }
+
+        /* Animated SVG doodle classes */
+        .svg-flow-line {
+            stroke-dasharray: 6 4;
+            animation: dashFlow 2.2s linear infinite;
+        }
+
+        .svg-node-pulse {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: nodePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dashFlow {
+            to {
+                stroke-dashoffset: -20;
+            }
+        }
+
+        @keyframes nodePulse {
+            0%, 100% {
+                transform: scale(1);
+                stroke-width: 2;
+            }
+            50% {
+                transform: scale(1.28);
+                stroke-width: 2.6;
+            }
+        }
+
+        /* Content Blocks (Clean Academic Flow) */
+        .content-block {
+            margin-bottom: 3.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px dashed var(--border-subtle);
+        }
+
+        .content-block:last-of-type {
+            border-bottom: none;
+        }
+
+        .block-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .badge-tag {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 0.2rem 0.55rem;
+            display: inline-block;
+        }
+
+        /* Instructive Framework Cards Layout */
+        .framework-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--accent-primary);
+            padding: 1.4rem 1.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .framework-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.65rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .framework-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .framework-subtitle {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .instructive-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-top: 0.85rem;
+            padding-top: 0.85rem;
+            border-top: 1px dashed var(--border-subtle);
+        }
+
+        @media (max-width: 768px) {
+            .instructive-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .instructive-box {
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        .instructive-box strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 0.25rem;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Pointer Grid Layout */
+        .pointer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            margin: 1.25rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .pointer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pointer-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 1.18rem 1.35rem;
+        }
+
+        .pointer-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.4rem;
+        }
+
+        .pointer-desc {
+            font-size: 0.88rem;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Domain Specific 3-Col Card Layout */
+        .domain-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin: 1.5rem 0;
+        }
+
+        @media (max-width: 900px) {
+            .domain-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .domain-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-top: 3px solid var(--accent-primary);
+            padding: 1.25rem;
+        }
+
+        .domain-card-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        /* Card Grids for Case Studies */
+        .script-card-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .script-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--accent-primary);
+            padding: 1.5rem;
+        }
+
+        .script-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .script-card-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .script-box {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            padding: 1rem 1.25rem;
+            margin: 0.65rem 0;
+            font-size: 0.93rem;
+            line-height: 1.6;
+        }
+
+        .script-box-naive {
+            border-left: 3px solid #B84A27;
+            background-color: #FDF9F7;
+        }
+
+        .script-box-master {
+            border-left: 3px solid #2D6A4F;
+            background-color: #F6F9F7;
+        }
+
+        .script-label {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.35rem;
+            display: block;
+        }
+
+        .script-label-naive {
+            color: #B84A27;
+        }
+
+        .script-label-master {
+            color: #2D6A4F;
+        }
+
+        .script-analysis {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 0.75rem;
+            line-height: 1.55;
+            padding-top: 0.65rem;
+            border-top: 1px dashed var(--border-subtle);
+        }
+
+        /* Table Styling */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin: 1.75rem 0;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-primary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.88rem;
+        }
+
+        thead {
+            background-color: var(--bg-surface);
+            border-bottom: 2px solid var(--border-subtle);
+        }
+
+        th {
+            padding: 0.9rem 1rem;
+            font-family: 'Newsreader', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            vertical-align: top;
+            line-height: 1.55;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg-surface);
+        }
+
+        /* Callout & Formula Boxes */
+        .callout {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-primary);
+            padding: 1.5rem 1.75rem;
+            margin: 1.75rem 0;
+        }
+
+        .callout-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0;
+        }
+
+        .formula-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-primary);
+            padding: 1.5rem 1.75rem;
+            margin: 1.75rem 0;
+        }
+
+        .formula-label {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 0.65rem;
+        }
+
+        /* Checklist Styling */
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+            margin: 1.5rem 0;
+        }
+
+        .checklist li {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 0.9rem 1.15rem;
+            margin-bottom: 0.65rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .checklist li:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .checklist li.checked {
+            background-color: var(--bg-primary);
+        }
+
+        .checklist li.checked .check-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .check-box {
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid var(--text-muted);
+            border-radius: 2px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: transparent;
+        }
+
+        .checklist li.checked .check-box {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        /* Beautiful Mermaid Diagram Container */
+        .bm-diagram {
+            width: 100%;
+            overflow-x: auto;
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+            padding: 1.75rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .bm-diagram svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        footer {
+            padding: 3.5rem 0;
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 900px) {
+            .page-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            aside.sidebar-toc {
+                position: static;
+                margin-bottom: 2rem;
+                max-height: none;
+            }
+        }
+    </style>
+
+    <!-- Beautiful Mermaid Import Script -->
+    <script type="module">
+        import { renderMermaid, THEMES } from 'https://esm.sh/beautiful-mermaid';
+
+        async function renderAllBeautifulMermaid() {
+            const blocks = document.querySelectorAll('pre.mermaid');
+            for (const block of blocks) {
+                const rawCode = block.textContent.trim();
+                const theme = THEMES['github-light'];
+
+                try {
+                    const svg = await renderMermaid(rawCode, {
+                        ...theme,
+                        font: 'Inter, system-ui, -apple-system, sans-serif',
+                        line: '#5C5B57',
+                        nodeSpacing: 38,
+                        layerSpacing: 58,
+                        padding: 24,
+                        transparent: true
+                    });
+
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'bm-diagram';
+                    wrapper.innerHTML = svg;
+                    block.replaceWith(wrapper);
+                } catch (err) {
+                    console.error('beautiful-mermaid render failed:', err);
+                }
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', renderAllBeautifulMermaid);
+        } else {
+            renderAllBeautifulMermaid();
+        }
+    </script>
+</head>
+
+<body id="top">
+    <!-- Header Navigation -->
+    <header class="nav">
+        <div class="wrap">
+            <a class="brand" href="index.html"><span class="logo">E</span>Executive Playbook</a>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><button type="button" aria-haspopup="true">Chapters ▾</button>
+                    <div class="drop">
+                        <a href="game-diagnostics.html">00 · Game Diagnostics</a>
+                        <a href="mental-model-matrix.html">01 · Mental Model Matrix</a>
+                        <a href="deep-game-theory.html">02 · Deep Game Theory</a>
+                        <a href="rts-consulting.html">03 · RTS &amp; 4X Strategy</a>
+                        <a href="management-playbooks.html">04 · Management Playbooks A–T</a>
+                        <a href="executive-comms.html">05–06 · Executive Comms</a>
+                        <a href="execution-engine.html" class="active">07–08 · Execution Engine</a>
+                    </div>
+                </li>
+                <li><a href="#sec-8-0">Real Case Studies</a></li>
+                <li><a href="#sec-8-2">Master Cheat Sheet</a></li>
+                <li><a class="cta" href="index.html#act2">Explore Playbook</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="wrap">
+        <div class="page-grid">
+            <!-- Table of Contents Sidebar -->
+            <aside class="sidebar-toc">
+                <div class="sidebar-title">Section 07–08 · Execution Engine</div>
+                <ul class="toc-menu">
+                    <li><a href="#sec-7-0" class="toc-link">7.0 Master Execution Engine</a></li>
+                    <li><a href="#sec-7-1" class="toc-link">7.1 Strategy &amp; Planning</a></li>
+                    <li><a href="#sec-7-2" class="toc-link">7.2 Process &amp; Problem-Solving</a></li>
+                    <li><a href="#sec-7-3" class="toc-link">7.3 Roles, Prioritization &amp; Metrics</a></li>
+                    <li><a href="#sec-7-4" class="toc-link">7.4 Specialized Domain Groupings</a></li>
+                    <li><a href="#sec-7-5" class="toc-link">7.5 Executive Research &amp; Learning</a></li>
+                    <li><a href="#sec-8-0" class="toc-link">8.0 Real-World Case Studies</a></li>
+                    <li><a href="#sec-8-1" class="toc-link">8.1 End-to-End Enterprise Simulation</a></li>
+                    <li><a href="#sec-8-2" class="toc-link">8.2 Selection Cheat Sheet &amp; Audit</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="content-body">
+                <div class="hero-banner">
+                    <span class="hero-badge">Section 07 &amp; 08 · System Execution Engine &amp; Operations</span>
+                    <h1>Master System Execution Engine, Framework Selection &amp; Research Playbook</h1>
+                    <p class="lead">A complete executive operating guide integrating 20 core management and business analysis frameworks across Strategy &amp; Planning, Process Engineering, Prioritization, Role Allocation, Financial Valuation, and Executive Research Methodology. Includes 4 real-world case studies, domain groupings, and a definitive selection cheat sheet.</p>
+
+                    <div class="hero-split">
+                        <div class="hero-copy">
+                            <p class="sub">Eliminate translation losses between board-level strategy and floor-level execution. Formatted in a clean academic light-mode layout with mathematical formulas, structural tables, step-by-step case studies, and continuous learning systems.</p>
+                            <div class="hero-actions">
+                                <a href="#sec-7-0" class="cta">Explore Engine Architecture →</a>
+                                <a href="#sec-8-0" class="btn" style="border:1px solid var(--border-subtle); background:var(--bg-surface);">View Real Case Studies</a>
+                                <a href="#sec-8-2" class="btn" style="border:1px solid var(--border-subtle); background:var(--bg-surface);">Selection Cheat Sheet</a>
+                            </div>
+                        </div>
+
+                        <!-- Animated SVG Doodle Column -->
+                        <div class="hero-doodle-canvas">
+                            <svg width="250" height="180" viewBox="0 0 250 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="System Execution Engine Topology">
+                                <!-- Background grid lines -->
+                                <line x1="20" y1="30" x2="230" y2="30" stroke="#DFDDD6" stroke-width="1" stroke-dasharray="2 2"></line>
+                                <line x1="20" y1="90" x2="230" y2="90" stroke="#DFDDD6" stroke-width="1" stroke-dasharray="2 2"></line>
+                                <line x1="20" y1="150" x2="230" y2="150" stroke="#DFDDD6" stroke-width="1" stroke-dasharray="2 2"></line>
+
+                                <!-- Central Engine Core Node -->
+                                <circle cx="125" cy="90" r="18" fill="#F1EFEA" stroke="#1F1E1C" stroke-width="2"></circle>
+                                <text x="114" y="94" font-family="Fira Code, monospace" font-size="9" fill="#1F1E1C" font-weight="700">ENGINE</text>
+
+                                <!-- Outer Strategic Nodes -->
+                                <circle cx="45" cy="45" r="10" fill="#FAF9F6" stroke="#2D6A4F" stroke-width="2"></circle>
+                                <text x="32" y="28" font-family="Fira Code, monospace" font-size="7.5" fill="#2D6A4F" font-weight="600">Strategy</text>
+
+                                <circle cx="205" cy="45" r="10" fill="#FAF9F6" stroke="#1F1E1C" stroke-width="2"></circle>
+                                <text x="195" y="28" font-family="Fira Code, monospace" font-size="7.5" fill="#1F1E1C" font-weight="600">Scope</text>
+
+                                <circle cx="205" cy="135" r="10" fill="#FAF9F6" stroke="#B84A27" stroke-width="2"></circle>
+                                <text x="192" y="153" font-family="Fira Code, monospace" font-size="7.5" fill="#B84A27" font-weight="600">Quality</text>
+
+                                <circle cx="45" cy="135" r="10" fill="#FAF9F6" stroke="#1F1E1C" stroke-width="2"></circle>
+                                <text x="35" y="153" font-family="Fira Code, monospace" font-size="7.5" fill="#5C5B57" font-weight="600">Audit</text>
+
+                                <!-- Connecting Flow Pathways -->
+                                <path d="M54 52 L108 78" stroke="#2D6A4F" stroke-width="1.8" class="svg-flow-line"></path>
+                                <path d="M142 78 L196 52" stroke="#1F1E1C" stroke-width="1.8"></path>
+                                <path d="M196 128 L142 102" stroke="#B84A27" stroke-width="1.8" class="svg-flow-line"></path>
+                                <path d="M108 102 L54 128" stroke="#5C5B57" stroke-width="1.8"></path>
+
+                                <circle cx="125" cy="90" r="5" fill="#FAF9F6" stroke="#2D6A4F" stroke-width="2" class="svg-node-pulse"></circle>
+                            </svg>
+                            <div class="doodle-caption">Fig 07.1 — Closed-Loop Master Execution Engine Topology</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 7.0: System Execution Engine Architecture -->
+                <section id="sec-7-0" class="content-block">
+                    <h2>7.0 Unified Closed-Loop Execution Engine Architecture</h2>
+                    <p class="sub">Strategic failure rarely originates from poor intentions; it stems from friction in execution handoffs. The Master System Execution Engine structures business analysis and management frameworks into a closed feedback loop spanning strategic audits, project scoping, quality control, financial metrics, and operational RCA.</p>
+
+<!-- Zero-Dependency HTML/CSS Closed-Loop Diagram: 4-Phase Enterprise Management System -->
+<div style="background:#FAF9F6;border:1px solid #DFDDD6;border-radius:6px;padding:1.25rem;margin:1.25rem 0;font-family:'Inter',sans-serif;">
+
+  <!-- Header -->
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #DFDDD6;padding-bottom:0.6rem;margin-bottom:1.1rem;">
+    <span style="font-family:'Fira Code',monospace;font-size:0.73rem;font-weight:600;color:#5C5B57;text-transform:uppercase;letter-spacing:0.04em;">
+      End-to-End Governance Loop · 4 Phases
+    </span>
+    <span style="font-family:'Fira Code',monospace;font-size:0.69rem;background:#F1EFEA;color:#5C5B57;padding:0.15rem 0.5rem;border:1px solid #DFDDD6;border-radius:3px;">
+      P1 → P2 → P3 → P4 ↺ P1
+    </span>
+  </div>
+
+  <!-- Phase 1 -->
+  <div style="background:#FAF9F6;border:1.5px solid #121110;border-radius:5px;padding:0.85rem;">
+    <div style="font-family:'Fira Code',monospace;font-size:0.71rem;font-weight:600;color:#121110;text-transform:uppercase;margin-bottom:0.65rem;">
+      1. Strategic Planning &amp; Alignment
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;font-size:0.79rem;color:#1F1E1C;">
+      <span style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.6rem;font-weight:500;">PESTLE Macro Audit</span>
+      <span style="font-family:'Fira Code',monospace;color:#5C5B57;">→</span>
+      <span style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.6rem;font-weight:500;">SWOT / SOAR Matrix</span>
+      <span style="font-family:'Fira Code',monospace;color:#5C5B57;">→</span>
+      <span style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.6rem;font-weight:500;">MOST Vision Cascade</span>
+      <span style="font-family:'Fira Code',monospace;color:#5C5B57;">→</span>
+      <span style="background:#E8F3EE;border:1px solid #2D6A4F;border-radius:4px;padding:0.4rem 0.6rem;font-weight:600;">OKR &amp; SMART Goal Locks</span>
+    </div>
+  </div>
+
+  <!-- Connector P1 ==> P2 -->
+  <div style="display:flex;flex-direction:column;align-items:center;margin:0.35rem 0;">
+    <div style="width:1.5px;height:8px;background:#5C5B57;"></div>
+    <span style="background:#121110;color:#FAF9F6;font-family:'Fira Code',monospace;font-size:0.68rem;font-weight:600;padding:0.18rem 0.6rem;border-radius:3px;">Quantified Strategy ▼</span>
+    <div style="width:1.5px;height:8px;background:#5C5B57;"></div>
+  </div>
+
+  <!-- Phase 2 -->
+  <div style="background:#FAF9F6;border:1.5px solid #5C5B57;border-radius:5px;padding:0.85rem;">
+    <div style="font-family:'Fira Code',monospace;font-size:0.71rem;font-weight:600;color:#1F1E1C;text-transform:uppercase;margin-bottom:0.65rem;">
+      2. Project Scoping &amp; Prioritization
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;font-size:0.79rem;color:#1F1E1C;">
+      <span style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.6rem;font-weight:500;">MoSCoW Scope Hierarchy</span>
+      <span style="font-family:'Fira Code',monospace;color:#5C5B57;">→</span>
+      <span style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.6rem;font-weight:500;">WBS Deliverable Decomposition</span>
+      <span style="font-family:'Fira Code',monospace;color:#5C5B57;">→</span>
+      <span style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.6rem;font-weight:500;">CPM Critical Path Schedule</span>
+      <span style="font-family:'Fira Code',monospace;color:#5C5B57;">→</span>
+      <span style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.6rem;font-weight:500;">PERT Stochastic Time Estimates</span>
+      <span style="font-family:'Fira Code',monospace;color:#5C5B57;">→</span>
+      <span style="background:#FDF4E3;border:1px solid #C98A1C;border-radius:4px;padding:0.4rem 0.6rem;font-weight:600;">RACI Single-Accountability Matrix</span>
+    </div>
+  </div>
+
+  <!-- Connector P2 ==> P3 -->
+  <div style="display:flex;flex-direction:column;align-items:center;margin:0.35rem 0;">
+    <div style="width:1.5px;height:8px;background:#5C5B57;"></div>
+    <span style="background:#121110;color:#FAF9F6;font-family:'Fira Code',monospace;font-size:0.68rem;font-weight:600;padding:0.18rem 0.6rem;border-radius:3px;">Operational Baseline ▼</span>
+    <div style="width:1.5px;height:8px;background:#5C5B57;"></div>
+  </div>
+
+  <!-- Phase 3 -->
+  <div style="background:#FAF9F6;border:1.5px solid #2D6A4F;border-radius:5px;padding:0.85rem;">
+    <div style="font-family:'Fira Code',monospace;font-size:0.71rem;font-weight:600;color:#2D6A4F;text-transform:uppercase;margin-bottom:0.65rem;">
+      3. Floor Execution &amp; Quality Control
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;font-size:0.79rem;color:#1F1E1C;">
+      <span style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.6rem;font-weight:500;">MBWA Operational Sensing</span>
+      <span style="font-family:'Fira Code',monospace;color:#5C5B57;">→</span>
+      <span style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.6rem;font-weight:500;">SIPOC Workflow Boundary Map</span>
+      <span style="font-family:'Fira Code',monospace;color:#5C5B57;">→</span>
+      <span style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.6rem;font-weight:500;">VSM Value Stream Waste Audit</span>
+      <span style="font-family:'Fira Code',monospace;color:#5C5B57;">→</span>
+      <span style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.6rem;font-weight:500;">FMEA Predictive Risk Analysis</span>
+      <span style="font-family:'Fira Code',monospace;color:#5C5B57;">→</span>
+      <span style="background:#E8F3EE;border:1px solid #2D6A4F;border-radius:4px;padding:0.4rem 0.6rem;font-weight:600;">PDCA &amp; DMAIC Continuous Improvement</span>
+    </div>
+  </div>
+
+  <!-- Connector P3 ==> P4 -->
+  <div style="display:flex;flex-direction:column;align-items:center;margin:0.35rem 0;">
+    <div style="width:1.5px;height:8px;background:#5C5B57;"></div>
+    <span style="background:#121110;color:#FAF9F6;font-family:'Fira Code',monospace;font-size:0.68rem;font-weight:600;padding:0.18rem 0.6rem;border-radius:3px;">Performance Output ▼</span>
+    <div style="width:1.5px;height:8px;background:#5C5B57;"></div>
+  </div>
+
+  <!-- Phase 4 -->
+  <div style="background:#FAF9F6;border:1.5px solid #B84A27;border-radius:5px;padding:0.85rem;">
+    <div style="font-family:'Fira Code',monospace;font-size:0.71rem;font-weight:600;color:#B84A27;text-transform:uppercase;margin-bottom:0.65rem;">
+      4. Financial Evaluation &amp; Incident Feedback
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;font-size:0.79rem;color:#1F1E1C;">
+      <span style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.6rem;font-weight:500;">KPI Real-Time Tracking</span>
+      <span style="font-family:'Fira Code',monospace;color:#5C5B57;">→</span>
+      <span style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.6rem;font-weight:500;">ROI &amp; TCO Financial Audit</span>
+      <span style="font-family:'Fira Code',monospace;color:#5C5B57;">→</span>
+      <span style="background:#FCECE8;border:1px solid #B84A27;border-radius:4px;padding:0.4rem 0.6rem;font-weight:500;">RCA 5-Whys / Fishbone Root Cause Audit</span>
+      <span style="font-family:'Fira Code',monospace;color:#5C5B57;">→</span>
+      <span style="background:#E8F3EE;border:1px solid #2D6A4F;border-radius:4px;padding:0.4rem 0.6rem;font-weight:600;">Standardization &amp; System Learning</span>
+    </div>
+  </div>
+
+  <!-- Closed Feedback Loop Banner (P4 ==> P1) -->
+  <div style="margin-top:0.85rem;background:#F1EFEA;border:1px dashed #5C5B57;border-radius:4px;padding:0.55rem 0.85rem;text-align:center;font-family:'Fira Code',monospace;font-size:0.71rem;color:#1F1E1C;">
+    <strong style="color:#2D6A4F;">↺ SYSTEM LEARNING FEEDBACK LOOP:</strong> Standardization &amp; Incident Audits feed directly back into <strong>Phase 1 (Strategic Planning &amp; Alignment)</strong>
+  </div>
+
+</div>
+
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Engine Phase</th>
+                                    <th>Framework Suite</th>
+                                    <th>Core Executive Mechanics</th>
+                                    <th>Key Deliverable / Artifact</th>
+                                    <th>Quantified Equation / Governing Metric</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>1. Strategy &amp; Goals</strong></td>
+                                    <td>SWOT, PESTLE, MOST, OKR, SMART, SOAR, MBO</td>
+                                    <td>Maps macro forces, audits capabilities, cascades vision to quantitative targets.</td>
+                                    <td>Strategic Scorecard &amp; Quarterly OKR Spec</td>
+                                    <td>$$\text{OKR Stretch Score } S = \frac{\text{Achieved}}{\text{Target}} \quad (S^* = 0.70)$$</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>2. Scope &amp; Schedule</strong></td>
+                                    <td>MoSCoW, WBS, CPM, PERT, RACI</td>
+                                    <td>Ranks features, breaks down scope, schedules critical paths, assigns single accountability.</td>
+                                    <td>WBS Tree, PERT Network, RACI Matrix</td>
+                                    <td>$$\text{PERT } T_e = \frac{O + 4M + P}{6}, \quad \text{Float } = LS - ES$$</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>3. Process &amp; Quality</strong></td>
+                                    <td>RCA, DMAIC, PDCA, SIPOC, FMEA, VSM, TQM, MBWA</td>
+                                    <td>Identifies bottlenecks, calculates process efficiency, ranks failure risks before occurrence.</td>
+                                    <td>SIPOC Map, VSM Value Map, FMEA Risk Log</td>
+                                    <td>$$\text{Process Efficiency } PCE = \frac{\text{Value-Add Time}}{\text{Total Lead Time}} \times 100\%$$</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>4. Metrics &amp; Finance</strong></td>
+                                    <td>KPI, ROI, TCO</td>
+                                    <td>Tracks real-time performance, validates financial returns, accounts for lifetime asset costs.</td>
+                                    <td>Executive Dashboard &amp; TCO Lifetime Model</td>
+                                    <td>$$\text{TCO} = C_{\text{CapEx}} + \sum (C_{\text{OpEx}} + C_{\text{Maint}} + C_{\text{Downtime}} - S_{\text{Residual}})$$</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 7.1: Strategy & Planning Frameworks -->
+                <section id="sec-7-1" class="content-block">
+                    <h2>7.1 Strategy &amp; Planning Frameworks</h2>
+                    <p class="sub">Strategic management aligns high-level market scanning with individual performance contracts, ensuring that market realities translate into actionable corporate goals.</p>
+
+                    <!-- Framework 1: SWOT -->
+                    <div class="framework-card">
+                        <div class="framework-header">
+                            <span class="framework-title">SWOT Analysis — Strengths, Weaknesses, Opportunities, Threats</span>
+                            <span class="framework-subtitle">Strategic Capability &amp; Environment Audit</span>
+                        </div>
+                        <p>Maps internal organizational capabilities against external market dynamics to formulate strategic positioning.</p>
+                        <div class="instructive-section">
+                            <div class="instructive-box">
+                                <strong>When to Use:</strong>
+                                Use during annual strategy refreshes, pre-merger audits, or market entry evaluations. Essential when deciding where to allocate capital reserves across competing business units.
+                            </div>
+                            <div class="instructive-box">
+                                <strong>When NOT to Use:</strong>
+                                Do NOT use for granular product roadmap decisions or operational troubleshooting; it lacks time-series specificity and quantitative prioritizing power.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Framework 2: PESTLE -->
+                    <div class="framework-card">
+                        <div class="framework-header">
+                            <span class="framework-title">PESTLE Analysis — Political, Economic, Social, Technological, Legal, Environmental</span>
+                            <span class="framework-subtitle">Macro-Environmental Risk Scanning</span>
+                        </div>
+                        <p>Evaluates external macro-environmental forces before making multi-million dollar capital investments or international expansions.</p>
+                        <div class="instructive-section">
+                            <div class="instructive-box">
+                                <strong>When to Use:</strong>
+                                Mandatory for international market expansion, long-term infrastructure investment, or entering highly regulated industries (finance, healthcare, insurance).
+                            </div>
+                            <div class="instructive-box">
+                                <strong>When NOT to Use:</strong>
+                                Do NOT use for internal team alignment or daily operational management—it focuses strictly on external macro drivers.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Framework 3: MOST / VMOST -->
+                    <div class="framework-card">
+                        <div class="framework-header">
+                            <span class="framework-title">MOST / VMOST — Vision, Mission, Objectives, Strategy, Tactics</span>
+                            <span class="framework-subtitle">Top-Down Alignment Cascade</span>
+                        </div>
+                        <p>Cascades high-level board vision down to daily floor tactics, ensuring every engineering hour connects directly to corporate intent.</p>
+                        <div class="instructive-section">
+                            <div class="instructive-box">
+                                <strong>When to Use:</strong>
+                                Use during organizational restructuring or strategy communication rollouts to explain <em>why</em> specific daily tasks matter to the grand mission.
+                            </div>
+                            <div class="instructive-box">
+                                <strong>When NOT to Use:</strong>
+                                Do NOT use as a standalone task tracker—it provides strategic alignment, not sprint management.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Framework 4: OKR & SMART -->
+                    <div class="framework-card">
+                        <div class="framework-header">
+                            <span class="framework-title">OKR &amp; SMART — Objectives/Key Results &amp; Goal Specs</span>
+                            <span class="framework-subtitle">Quantitative Execution Locks</span>
+                        </div>
+                        <p><strong>OKR</strong> pairs qualitative stretch aims with numeric targets ($70\%$ sweet spot). <strong>SMART</strong> ensures individual goals are Specific, Measurable, Achievable, Relevant, and Time-bound.</p>
+
+                        <div class="formula-box" style="margin: 1rem 0 0.5rem;">
+                            <div class="formula-label">OKR Weighted Progress Score Equation</div>
+                            $$\text{OKR Score} = \sum_{i=1}^{n} w_i \cdot \left( \frac{\text{Current}_i - \text{Baseline}_i}{\text{Target}_i - \text{Baseline}_i} 
+ight) \quad (\text{Target Range: } 0.60\text{--}0.70)$$
+                        </div>
+
+                        <div class="instructive-section">
+                            <div class="instructive-box">
+                                <strong>When to Use:</strong>
+                                Standardize quarterly team planning with OKRs; refine sprint user stories and individual deliverables using SMART.
+                            </div>
+                            <div class="instructive-box">
+                                <strong>When NOT to Use:</strong>
+                                Avoid tying OKRs directly to compensation—it creates fear-driven target Sandbagging instead of aggressive stretch goals.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7.2: Process & Problem-Solving Frameworks -->
+                <section id="sec-7-2" class="content-block">
+                    <h2>7.2 Process Improvement, Quality Engineering &amp; Problem-Solving</h2>
+                    <p class="sub">High-reliability enterprise operations minimize process variance, map value streams to eliminate non-value-add waste, and calculate predictive risk priority numbers before failures occur.</p>
+
+                    <!-- Framework 1: RCA -->
+                    <div class="framework-card">
+                        <div class="framework-header">
+                            <span class="framework-title">RCA — Root Cause Analysis (5-Whys &amp; Ishikawa)</span>
+                            <span class="framework-subtitle">Systemic Incident Post-Mortem</span>
+                        </div>
+                        <p>Drills past superficial symptoms to isolate underlying systemic process failures across People, Process, Technology, and Environment.</p>
+                        <div class="instructive-section">
+                            <div class="instructive-box">
+                                <strong>When to Use:</strong>
+                                Mandatory following production outages, security breaches, severe cost overruns, or recurring quality failures.
+                            </div>
+                            <div class="instructive-box">
+                                <strong>When NOT to Use:</strong>
+                                Do NOT use to assign personal blame. RCA is a blameless process engineering audit.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Framework 2: DMAIC & PDCA -->
+                    <div class="framework-card">
+                        <div class="framework-header">
+                            <span class="framework-title">DMAIC &amp; PDCA — Six Sigma &amp; Continuous Testing Loops</span>
+                            <span class="framework-subtitle">Process Variance &amp; Quality Optimization</span>
+                        </div>
+                        <p><strong>DMAIC (Define, Measure, Analyze, Improve, Control)</strong> reduces process defects below 3.4 DPMO. <strong>PDCA (Plan, Do, Check, Act)</strong> runs rapid trial iterations.</p>
+                        <div class="instructive-section">
+                            <div class="instructive-box">
+                                <strong>When to Use:</strong>
+                                Use DMAIC for complex, existing operational workflows with high defect rates; use PDCA for rapid, small-scale experiment loops.
+                            </div>
+                            <div class="instructive-box">
+                                <strong>When NOT to Use:</strong>
+                                Do NOT use DMAIC for brand-new greenfield product development—use Agile or Design for Six Sigma (DFSS) instead.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Framework 3: SIPOC, FMEA & VSM -->
+                    <div class="framework-card">
+                        <div class="framework-header">
+                            <span class="framework-title">SIPOC, FMEA &amp; VSM — Boundary, Risk &amp; Waste Engineering</span>
+                            <span class="framework-subtitle">Lean Operational Diagnostics</span>
+                        </div>
+                        <p><strong>SIPOC</strong> maps high-level boundaries; <strong>FMEA</strong> calculates predictive Risk Priority Numbers ($\text{RPN} = S \times O \times D$); <strong>VSM</strong> measures Process Cycle Efficiency ($\text{PCE}$).</p>
+
+                        <div class="formula-box" style="margin: 1rem 0 0.5rem;">
+                            <div class="formula-label">FMEA Risk Priority &amp; Process Cycle Efficiency Formulas</div>
+                            $$\text{RPN} = \text{Severity} \times \text{Occurrence} \times \text{Detection} \quad (\text{Mitigate if RPN} > 200)$$
+                            $$\text{Process Cycle Efficiency (PCE)} = \frac{\text{Value-Add Time (VAT)}}{\text{Total Process Lead Time (PLT)}} \times 100\%$$
+                        </div>
+
+                        <div class="instructive-section">
+                            <div class="instructive-box">
+                                <strong>When to Use:</strong>
+                                Run SIPOC before process redesigns; run FMEA before high-risk go-lives; run VSM to collapse cycle times and eliminate waiting queues.
+                            </div>
+                            <div class="instructive-box">
+                                <strong>When NOT to Use:</strong>
+                                Avoid detailed VSM mapping without clear executive mandate to change cross-departmental handoffs.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7.3: Prioritization, Roles & Metrics Frameworks -->
+                <section id="sec-7-3" class="content-block">
+                    <h2>7.3 Prioritization, Decision Roles &amp; Financial Metrics</h2>
+                    <p class="sub">Clear decision rights, rigorous feature scope hierarchies, and multi-year financial modeling prevent scope creep and justify executive capital allocation.</p>
+
+                    <div class="pointer-grid">
+                        <div class="pointer-card">
+                            <div class="pointer-title">MoSCoW Prioritization</div>
+                            <div class="pointer-desc">Classifies scope into <strong>Must have</strong> (launch blocker), <strong>Should have</strong> (high value workaround), <strong>Could have</strong> (nice-to-have), and <strong>Won't have</strong> (explicitly out of release scope). Use during sprint backlog grooming.</div>
+                        </div>
+                        <div class="pointer-card">
+                            <div class="pointer-title">RACI Matrix</div>
+                            <div class="pointer-desc">Assigns <strong>Responsible</strong> (doer), <strong>Accountable</strong> (sole decision owner), <strong>Consulted</strong> (SME advisor), and <strong>Informed</strong> (notified). Enforces single-point ownership ($1 \times \text{'A'}$ per deliverable).</div>
+                        </div>
+                        <div class="pointer-card">
+                            <div class="pointer-title">CPM &amp; PERT Schedule Engineering</div>
+                            <div class="pointer-desc"><strong>CPM</strong> isolates zero-float critical path tasks ($LS - ES = 0$). <strong>PERT</strong> calculates expected duration $T_e = \frac{O + 4M + P}{6}$ and variance $\sigma^2 = (\frac{P-O}{6})^2$ under timeline uncertainty.</div>
+                        </div>
+                        <div class="pointer-card">
+                            <div class="pointer-title">ROI &amp; TCO Financial Modeling</div>
+                            <div class="pointer-desc"><strong>ROI</strong> measures net gain against capital spent. <strong>TCO</strong> models full 3–5 year lifecycle spending including CapEx, OpEx, maintenance, training, and operational downtime costs.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7.4: Specialized Field Groupings -->
+                <section id="sec-7-4" class="content-block">
+                    <h2>7.4 Specialized Domain Groupings: Finance, Agile/IT &amp; Lean Operations</h2>
+                    <p class="sub">Executive leadership requires choosing the right framework toolkit tailored to the specific domain of the operational problem.</p>
+
+                    <div class="domain-grid">
+                        <!-- Domain 1: Finance & Strategy -->
+                        <div class="domain-card">
+                            <div class="domain-card-title">1. Strategy &amp; Finance</div>
+                            <ul style="padding-left: 1rem; margin-bottom: 0; font-size: 0.88rem;">
+                                <li><strong>ROI:</strong> Evaluating capital expenditure payback speed.</li>
+                                <li><strong>TCO:</strong> Accounting for 3–5 year operational cloud/infra spend.</li>
+                                <li><strong>KPI:</strong> Tracking ARR, CAC payback, and operating margin.</li>
+                                <li><strong>SWOT:</strong> Auditing corporate market positioning.</li>
+                                <li><strong>PESTLE:</strong> Evaluating regulatory and macroeconomic exposure.</li>
+                                <li><strong>MOST:</strong> Cascading board vision down to annual CapEx budgets.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Domain 2: Agile, IT & Software Engineering -->
+                        <div class="domain-card">
+                            <div class="domain-card-title">2. Agile, IT &amp; Engineering</div>
+                            <ul style="padding-left: 1rem; margin-bottom: 0; font-size: 0.88rem;">
+                                <li><strong>OKR:</strong> Driving quarterly product innovation metrics.</li>
+                                <li><strong>SMART:</strong> Writing explicit user stories and acceptance criteria.</li>
+                                <li><strong>MoSCoW:</strong> Prioritizing sprint backlogs and MVP launch scopes.</li>
+                                <li><strong>RACI:</strong> Standardizing cross-functional release decisions.</li>
+                                <li><strong>RCA (5-Whys):</strong> Conducting blameless incident post-mortems.</li>
+                                <li><strong>CPM / PERT:</strong> Scheduling complex multi-team system deployments.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Domain 3: Lean & Operations Engineering -->
+                        <div class="domain-card">
+                            <div class="domain-card-title">3. Lean &amp; Operations</div>
+                            <ul style="padding-left: 1rem; margin-bottom: 0; font-size: 0.88rem;">
+                                <li><strong>DMAIC:</strong> Eliminating process variation and reducing defect rates.</li>
+                                <li><strong>PDCA:</strong> Running rapid floor-level trial loops.</li>
+                                <li><strong>SIPOC:</strong> Mapping cross-departmental data input boundaries.</li>
+                                <li><strong>FMEA:</strong> Ranking operational risks via RPN before go-live.</li>
+                                <li><strong>VSM:</strong> Tracing cycle time vs. lead time to cut process waste.</li>
+                                <li><strong>MBWA / Gemba:</strong> Floor check-ins to sense operational reality directly.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7.5: Executive Research Methodology & Continuous Learning -->
+                <section id="sec-7-5" class="content-block">
+                    <h2>7.5 Executive Research Methodology &amp; Continuous Learning Systems</h2>
+                    <p class="sub">High-stakes strategic leadership relies on systematic primary and secondary research methods to uncover ground truth, test hypotheses, and build anti-fragile organizational knowledge bases.</p>
+
+                    <div class="pointer-grid">
+                        <div class="pointer-card">
+                            <div class="pointer-title">1. Research Formulation &amp; Data Triangulation</div>
+                            <div class="pointer-desc">Never rely on a single data source. Triangulate findings across 3 independent pillars: <strong>Primary Floor Data</strong> (Gemba walks, telemetry), <strong>Secondary Industry Research</strong> (benchmarks, filings), and <strong>Quantitative Sensitivity Modeling</strong>.</div>
+                        </div>
+                        <div class="pointer-card">
+                            <div class="pointer-title">2. Double-Loop Organizational Learning</div>
+                            <div class="pointer-desc">Single-loop learning fixes errors within existing rules (e.g., patching a bug). <strong>Double-loop learning</strong> questions the underlying governing policies and assumptions (e.g., asking why our release gate allowed the bug to exist).</div>
+                        </div>
+                    </div>
+
+                    <div class="callout">
+                        <div class="callout-title">Executive Continuous Learning Operating System (4-Step Knowledge Loop)</div>
+                        <ol style="padding-left: 1.25rem; margin-bottom: 0;">
+                            <li><strong>Hypothesis Logging:</strong> Pre-register expected ROI, latency, and cycle times in a decision memo before project execution.</li>
+                            <li><strong>Gemba Observation:</strong> Conduct direct floor walks during execution to observe operational friction points directly.</li>
+                            <li><strong>Blameless Post-Mortems:</strong> Run 5-Whys RCAs on every negative variance >10% to update organizational runbooks.</li>
+                            <li><strong>Codified Knowledge Assets:</strong> Convert learnings into standardized templates, automated CI/CD checks, and updated SOPs.</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <!-- Section 8.0: Real-Scenario Applied Deep-Dives (Multiple Case Studies) -->
+                <section id="sec-8-0" class="content-block">
+                    <h2>8.0 Real-World Case Studies &amp; Applied Scenario Walkthroughs</h2>
+                    <p class="sub">Four real-world case studies demonstrating how executive frameworks solve complex strategic, operational, engineering, and financial challenges.</p>
+
+                    <!-- Case Study 1: FMEA Payment Gateway -->
+                    <div class="script-card" style="margin-bottom: 2rem;">
+                        <div class="script-card-header">
+                            <span class="script-card-title">Case Study 1: Applying FMEA to an Enterprise Payment Gateway Migration</span>
+                            <span class="badge-tag">Predictive Risk Engineering</span>
+                        </div>
+                        <p style="margin-bottom: 1rem;"><strong>Context:</strong> A fintech processing $\$40\text{M}$ daily is migrating to an AI payment microservice. Unplanned downtime costs $\$200,000/\text{hour}$.</p>
+
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Process Step</th>
+                                        <th>Failure Mode</th>
+                                        <th>Severity (S)</th>
+                                        <th>Cause</th>
+                                        <th>Occurrence (O)</th>
+                                        <th>Detection (D)</th>
+                                        <th>Pre-RPN</th>
+                                        <th>Corrective Mitigation</th>
+                                        <th>Post-RPN</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1. Auth Ingestion</td>
+                                        <td>OAuth token validation timeout during traffic surge.</td>
+                                        <td><strong>9</strong></td>
+                                        <td>Socket exhaustion under 10k TPS.</td>
+                                        <td><strong>7</strong></td>
+                                        <td><strong>6</strong></td>
+                                        <td><strong style="color:#B84A27;">378</strong></td>
+                                        <td>Deploy Redis token caching &amp; auto-scaling auth pods.</td>
+                                        <td><strong style="color:#2D6A4F;">54</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2. AI Fraud Model</td>
+                                        <td>Model latency spikes >1,500ms on complex payloads.</td>
+                                        <td><strong>8</strong></td>
+                                        <td>Un-indexed database feature store joins.</td>
+                                        <td><strong>6</strong></td>
+                                        <td><strong>7</strong></td>
+                                        <td><strong style="color:#B84A27;">336</strong></td>
+                                        <td>Quantize model on Triton Inference Server with 200ms fallback.</td>
+                                        <td><strong style="color:#2D6A4F;">48</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td>3. Settlement Dispatch</td>
+                                        <td>Duplicate transaction submission on network retry.</td>
+                                        <td><strong>10</strong></td>
+                                        <td>Missing idempotent key locks.</td>
+                                        <td><strong>4</strong></td>
+                                        <td><strong>8</strong></td>
+                                        <td><strong style="color:#B84A27;">320</strong></td>
+                                        <td>Enforce mandatory UUID idempotent key locks at DB level.</td>
+                                        <td><strong style="color:#2D6A4F;">20</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="script-analysis">
+                            <strong>Outcome:</strong> Pre-launch FMEA reduced cumulative system risk score by $86\%$, resulting in a zero-downtime production cutover.
+                        </div>
+                    </div>
+
+                    <!-- Case Study 2: VSM Underwriting -->
+                    <div class="script-card" style="margin-bottom: 2rem;">
+                        <div class="script-card-header">
+                            <span class="script-card-title">Case Study 2: Applying VSM (Value Stream Mapping) to Underwriting Operations</span>
+                            <span class="badge-tag">Lean Lead Time Compression</span>
+                        </div>
+                        <p style="margin-bottom: 1rem;"><strong>Context:</strong> Commercial policy issuance takes <strong>14 business days</strong> ($336\text{ hours}$ total lead time). Competitors quote in 24 hours.</p>
+
+                        <div class="script-box script-box-naive">
+                            <span class="script-label script-label-naive">Baseline VSM State (2.36% Efficiency)</span>
+                            Touch Time = $8\text{ hours}$ (Data Intake: 2h, Risk Modeling: 4h, Underwriter Review: 1h, Binder: 1h).<br>
+                            Idle Wait Time = $330\text{ hours}$ (Queues, manual handoffs, vendor delays).<br>
+                            $$\text{Process Cycle Efficiency (PCE)} = \frac{8\text{h}}{338\text{h}} \times 100\% = \mathbf{2.36\%}$$
+                        </div>
+
+                        <div class="script-box script-box-master">
+                            <span class="script-label script-label-master">Future VSM State (33.3% Efficiency)</span>
+                            Automated broker API ingestion + instant risk scoring model + Straight-Through Processing (STP) for 70% of standard applications.<br>
+                            $$\text{Optimized Lead Time} = 8\text{h (VAT)} + 16\text{h (Wait)} = 24\text{ hours} \implies \mathbf{\text{PCE } = 33.3\%}$$
+                        </div>
+
+                        <div class="script-analysis">
+                            <strong>Outcome:</strong> Policy delivery time compressed from 14 days to 24 hours ($14\text{x}$ speedup), boosting quote-to-bind conversion by $38\%$.
+                        </div>
+                    </div>
+
+                    <!-- Case Study 3: RCA & DMAIC Cloud Outage -->
+                    <div class="script-card" style="margin-bottom: 2rem;">
+                        <div class="script-card-header">
+                            <span class="script-card-title">Case Study 3: Applying RCA (5-Whys) &amp; DMAIC to Production Outages</span>
+                            <span class="badge-tag">Six Sigma Reliability Engineering</span>
+                        </div>
+                        <p style="margin-bottom: 1rem;"><strong>Context:</strong> Production claims cluster crashed for 45 minutes during Monday morning surge, dropping 12,000 user sessions.</p>
+
+                        <div class="script-box script-box-master">
+                            <span class="script-label script-label-master">5-Whys Systemic Root Cause Audit</span>
+                            <ol style="padding-left: 1.25rem; margin-bottom: 0;">
+                                <li><strong>Why 1?</strong> Database connection pool exhausted all sockets.</li>
+                                <li><strong>Why 2?</strong> New microservice generated un-indexed database joins under surge traffic.</li>
+                                <li><strong>Why 3?</strong> Un-indexed query was not detected during staging environment testing.</li>
+                                <li><strong>Why 4?</strong> Staging tests ran against 1,000-row synthetic databases instead of 10M-row production scale.</li>
+                                <li><strong>Why 5 (Root Cause)?</strong> CI/CD deployment pipelines lacked automated load testing gates against production-scale data volumes.</li>
+                            </ol>
+                        </div>
+                        <div class="script-analysis">
+                            <strong>Systemic Fix:</strong> Added automated load-testing CI/CD gates that reject builds if query latency exceeds 100ms at 1M-row scale, achieving 99.99% uptime over subsequent quarters.
+                        </div>
+                    </div>
+
+                    <!-- Case Study 4: OKR, RACI, CPM/PERT Global AI Migration -->
+                    <div class="script-card">
+                        <div class="script-card-header">
+                            <span class="script-card-title">Case Study 4: Applying OKR, RACI &amp; PERT to a $15M Global AI Transformation</span>
+                            <span class="badge-tag">Multi-Framework Enterprise Orchestration</span>
+                        </div>
+                        <p style="margin-bottom: 1rem;"><strong>Context:</strong> A 12-month enterprise AI migration was 5 months delayed, $\$3.5\text{M}$ over budget, and suffering from cross-team conflict.</p>
+
+                        <div class="script-box script-box-master">
+                            <span class="script-label script-label-master">Synchronized Multi-Framework Execution</span>
+                            <ul>
+                                <li><strong>OKR Realignment:</strong> Re-anchored project to 1 quarterly OKR: <em>"Reduce API defect rate from 28% to <0.1% while deploying by Nov 15 within $3M budget."</em></li>
+                                <li><strong>CPM/PERT Critical Path:</strong> PERT calculation for DB migration ($O=12\text{d}, M=16\text{d}, P=26\text{d} \implies T_e = 17\text{ days}, \sigma^2 = 5.44$). Resource-constrained critical path tasks exclusively.</li>
+                                <li><strong>Single-Owner RACI:</strong> Assigned Engineering Director as sole 'Accountable' owner across all cloud infrastructure work packages.</li>
+                            </ul>
+                        </div>
+                        <div class="script-analysis">
+                            <strong>Outcome:</strong> System launched 4 days ahead of revised PERT target, absorbed zero additional budget, and generated $\$3.1\text{M}$ in annual operating savings.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 8.1: End-to-End Master Simulation -->
+                <section id="sec-8-1" class="content-block">
+                    <h2>8.1 End-to-End Master Simulation Architecture</h2>
+                    <p class="sub">Summary diagram demonstrating how all 20 frameworks interact synchronously across the project lifecycle.</p>
+
+<!-- Zero-Dependency HTML/CSS Closed-Loop Pipeline: Strategy -> Scope -> Quality -> Metrics -->
+<div style="background:#FAF9F6;border:1px solid #DFDDD6;border-radius:6px;padding:1.25rem;margin:1.25rem 0;font-family:'Inter',sans-serif;overflow-x:auto;">
+  <div style="min-width:680px;">
+
+    <!-- 4-Step Horizontal Chain -->
+    <div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:0.55rem;align-items:stretch;">
+
+      <!-- Step 1: Strategy -->
+      <div style="background:#FAF9F6;border:1.5px solid #121110;border-radius:5px;padding:0.75rem 0.65rem;display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-family:'Fira Code',monospace;font-size:0.68rem;font-weight:600;color:#121110;text-transform:uppercase;text-align:center;border-bottom:1px solid #DFDDD6;padding-bottom:0.4rem;margin-bottom:0.55rem;">
+          1. Strategy
+        </div>
+        <div style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.5rem;text-align:center;font-size:0.8rem;font-weight:600;color:#1F1E1C;">SWOT</div>
+        <div style="text-align:center;font-family:'Fira Code',monospace;font-size:0.75rem;color:#5C5B57;line-height:1.1;padding:0.2rem 0;">↓</div>
+        <div style="background:#E8F3EE;border:1px solid #2D6A4F;border-radius:4px;padding:0.4rem 0.5rem;text-align:center;font-size:0.8rem;font-weight:600;color:#1F1E1C;">OKR</div>
+      </div>
+
+      <!-- Connector 1 ==> 2 -->
+      <div style="display:flex;align-items:center;justify-content:center;font-family:'Fira Code',monospace;font-size:1.05rem;font-weight:600;color:#121110;">⟹</div>
+
+      <!-- Step 2: Scope -->
+      <div style="background:#FAF9F6;border:1px solid #5C5B57;border-radius:5px;padding:0.75rem 0.65rem;display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-family:'Fira Code',monospace;font-size:0.68rem;font-weight:600;color:#1F1E1C;text-transform:uppercase;text-align:center;border-bottom:1px solid #DFDDD6;padding-bottom:0.4rem;margin-bottom:0.55rem;">
+          2. Scope
+        </div>
+        <div style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.5rem;text-align:center;font-size:0.8rem;font-weight:600;color:#1F1E1C;">MoSCoW</div>
+        <div style="text-align:center;font-family:'Fira Code',monospace;font-size:0.75rem;color:#5C5B57;line-height:1.1;padding:0.15rem 0;">↓</div>
+        <div style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.5rem;text-align:center;font-size:0.8rem;font-weight:600;color:#1F1E1C;">WBS</div>
+        <div style="text-align:center;font-family:'Fira Code',monospace;font-size:0.75rem;color:#5C5B57;line-height:1.1;padding:0.15rem 0;">↓</div>
+        <div style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.5rem;text-align:center;font-size:0.8rem;font-weight:600;color:#1F1E1C;">PERT</div>
+      </div>
+
+      <!-- Connector 2 ==> 3 -->
+      <div style="display:flex;align-items:center;justify-content:center;font-family:'Fira Code',monospace;font-size:1.05rem;font-weight:600;color:#121110;">⟹</div>
+
+      <!-- Step 3: Quality -->
+      <div style="background:#FAF9F6;border:1px solid #5C5B57;border-radius:5px;padding:0.75rem 0.65rem;display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-family:'Fira Code',monospace;font-size:0.68rem;font-weight:600;color:#1F1E1C;text-transform:uppercase;text-align:center;border-bottom:1px solid #DFDDD6;padding-bottom:0.4rem;margin-bottom:0.55rem;">
+          3. Quality
+        </div>
+        <div style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.5rem;text-align:center;font-size:0.8rem;font-weight:600;color:#1F1E1C;">SIPOC</div>
+        <div style="text-align:center;font-family:'Fira Code',monospace;font-size:0.75rem;color:#5C5B57;line-height:1.1;padding:0.15rem 0;">↓</div>
+        <div style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.5rem;text-align:center;font-size:0.8rem;font-weight:600;color:#1F1E1C;">FMEA</div>
+        <div style="text-align:center;font-family:'Fira Code',monospace;font-size:0.75rem;color:#5C5B57;line-height:1.1;padding:0.15rem 0;">↓</div>
+        <div style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.5rem;text-align:center;font-size:0.8rem;font-weight:600;color:#1F1E1C;">DMAIC</div>
+      </div>
+
+      <!-- Connector 3 ==> 4 -->
+      <div style="display:flex;align-items:center;justify-content:center;font-family:'Fira Code',monospace;font-size:1.05rem;font-weight:600;color:#121110;">⟹</div>
+
+      <!-- Step 4: Metrics -->
+      <div style="background:#FAF9F6;border:1px solid #5C5B57;border-radius:5px;padding:0.75rem 0.65rem;display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-family:'Fira Code',monospace;font-size:0.68rem;font-weight:600;color:#1F1E1C;text-transform:uppercase;text-align:center;border-bottom:1px solid #DFDDD6;padding-bottom:0.4rem;margin-bottom:0.55rem;">
+          4. Metrics
+        </div>
+        <div style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.5rem;text-align:center;font-size:0.8rem;font-weight:600;color:#1F1E1C;">KPI</div>
+        <div style="text-align:center;font-family:'Fira Code',monospace;font-size:0.75rem;color:#5C5B57;line-height:1.1;padding:0.15rem 0;">↓</div>
+        <div style="background:#F1EFEA;border:1px solid #DFDDD6;border-radius:4px;padding:0.4rem 0.5rem;text-align:center;font-size:0.8rem;font-weight:600;color:#1F1E1C;">TCO</div>
+        <div style="text-align:center;font-family:'Fira Code',monospace;font-size:0.75rem;color:#5C5B57;line-height:1.1;padding:0.15rem 0;">↓</div>
+        <div style="background:#FCECE8;border:1px solid #B84A27;border-radius:4px;padding:0.4rem 0.5rem;text-align:center;font-size:0.8rem;font-weight:600;color:#1F1E1C;">RCA</div>
+      </div>
+
+    </div>
+
+    <!-- Closed Loop Return Bar (Step 4 ==> Step 1) -->
+    <div style="margin-top:0.75rem;background:#F1EFEA;border:1px dashed #5C5B57;border-radius:4px;padding:0.45rem 0.75rem;text-align:center;font-family:'Fira Code',monospace;font-size:0.7rem;color:#1F1E1C;">
+      <strong style="color:#2D6A4F;">↺ CLOSED-LOOP FEEDBACK:</strong> Metrics &amp; RCA findings feed directly back into <strong>1. Strategy (SWOT → OKR)</strong>
+    </div>
+
+  </div>
+</div>
+
+                </section>
+
+                <!-- Section 8.2: Master Selection Cheat Sheet & Pre-Flight Audit -->
+                <section id="sec-8-2" class="content-block">
+                    <h2>8.2 Master Framework Selection Cheat Sheet &amp; Audit Checklist</h2>
+                    <p class="sub">The definitive executive lookup guide: match organizational symptoms directly to the prescribed framework, usage rules, and verbatim executive phrases.</p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Observed Problem / Symptom</th>
+                                    <th>Prescribed Framework</th>
+                                    <th>When to Use</th>
+                                    <th>When NOT to Use</th>
+                                    <th>Verbatim Executive Go-To Phrase</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Uncertain market positioning or resource allocation.</td>
+                                    <td><strong>SWOT / SOAR</strong></td>
+                                    <td>Annual strategy planning &amp; capability audits.</td>
+                                    <td>Granular daily sprint task management.</td>
+                                    <td><em>"Let us leverage our core data science strengths to capture the SME commercial market opportunity."</em></td>
+                                </tr>
+                                <tr>
+                                    <td>High regulatory, legal, or political exposure.</td>
+                                    <td><strong>PESTLE</strong></td>
+                                    <td>International expansion or new market entry.</td>
+                                    <td>Internal team operational reviews.</td>
+                                    <td><em>"Before authorizing capital spend, let us complete a PESTLE scan on local compliance mandates."</em></td>
+                                </tr>
+                                <tr>
+                                    <td>Disconnect between leadership vision and floor work.</td>
+                                    <td><strong>MOST / VMOST</strong></td>
+                                    <td>Strategy alignment rollouts &amp; re-orgs.</td>
+                                    <td>Detailed technical sprint tracking.</td>
+                                    <td><em>"Our Vision is autonomous underwriting; our Strategy is API modularity; our Tactic is refactoring schema."</em></td>
+                                </tr>
+                                <tr>
+                                    <td>Vague team goals, missing quantitative targets.</td>
+                                    <td><strong>OKR / SMART</strong></td>
+                                    <td>Quarterly team alignment &amp; goal setting.</td>
+                                    <td>Tying directly to individual bonuses (sandbagging risk).</td>
+                                    <td><em>"Let us re-frame this target into 1 qualitative Objective and 3 quantitative Key Results."</em></td>
+                                </tr>
+                                <tr>
+                                    <td>Scope creep, bloated feature backlogs.</td>
+                                    <td><strong>MoSCoW</strong></td>
+                                    <td>Sprint backlog grooming &amp; MVP scoping.</td>
+                                    <td>Broad long-term corporate visioning.</td>
+                                    <td><em>"Is this feature an absolute Must-Have for launch, or can it be deferred to Should-Have?"</em></td>
+                                </tr>
+                                <tr>
+                                    <td>Diffusion of responsibility, missed handoffs.</td>
+                                    <td><strong>RACI Matrix</strong></td>
+                                    <td>Cross-functional project kickoff.</td>
+                                    <td>Assigning multiple 'Accountable' owners per task.</td>
+                                    <td><em>"Who is the single Accountable owner for this deliverable? We can only have one 'A' on this slide."</em></td>
+                                </tr>
+                                <tr>
+                                    <td>Project delays, unknown critical bottlenecks.</td>
+                                    <td><strong>CPM / PERT</strong></td>
+                                    <td>Complex project scheduling &amp; estimating.</td>
+                                    <td>Simple 1-sprint linear task lists.</td>
+                                    <td><em>"Which specific tasks lie on our zero-float Critical Path? Focus resources exclusively there."</em></td>
+                                </tr>
+                                <tr>
+                                    <td>High process defect rates and quality variance.</td>
+                                    <td><strong>DMAIC / PDCA</strong></td>
+                                    <td>Existing process optimization &amp; trial loops.</td>
+                                    <td>Brand-new greenfield product design.</td>
+                                    <td><em>"Let us execute a DMAIC cycle to reduce renewal cycle time variance down to Six Sigma standards."</em></td>
+                                </tr>
+                                <tr>
+                                    <td>Unclear workflow inputs/outputs between teams.</td>
+                                    <td><strong>SIPOC</strong></td>
+                                    <td>Pre-optimization process boundary setting.</td>
+                                    <td>Granular floor-level task step execution.</td>
+                                    <td><em>"Let us map the SIPOC boundary to clarify exact input data requirements from upstream suppliers."</em></td>
+                                </tr>
+                                <tr>
+                                    <td>Unknown technical risks prior to go-live.</td>
+                                    <td><strong>FMEA</strong></td>
+                                    <td>High-stakes production cutovers &amp; releases.</td>
+                                    <td>Low-impact cosmetic feature updates.</td>
+                                    <td><em>"Let us score potential failure modes using FMEA and mitigate any item with an RPN over 200."</em></td>
+                                </tr>
+                                <tr>
+                                    <td>Excessive wait times and operational queues.</td>
+                                    <td><strong>VSM</strong></td>
+                                    <td>Lean lead time compression &amp; waste removal.</td>
+                                    <td>Isolated tasks without cross-team handoffs.</td>
+                                    <td><em>"Our VSM shows a 2.3% Process Cycle Efficiency; let us eliminate idle queue wait times."</em></td>
+                                </tr>
+                                <tr>
+                                    <td>Recurring production outages and bugs.</td>
+                                    <td><strong>RCA (5-Whys)</strong></td>
+                                    <td>Incident post-mortems &amp; outage analysis.</td>
+                                    <td>Assigning personal blame to engineers.</td>
+                                    <td><em>"Stop patching symptoms and execute a 5-Whys audit to fix the underlying CI/CD pipeline."</em></td>
+                                </tr>
+                                <tr>
+                                    <td>Unclear total lifetime costs of software assets.</td>
+                                    <td><strong>TCO / ROI</strong></td>
+                                    <td>Multi-year software &amp; cloud infrastructure spend.</td>
+                                    <td>Short-term minor operational expense approvals.</td>
+                                    <td><em>"What is the full 3-year TCO including migration, maintenance, and downtime risk?"</em></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Pre-Flight System Execution Master Checklist</h3>
+                    <p class="sub">Run this interactive audit checklist prior to authorizing major executive initiatives:</p>
+
+                    <ul class="checklist" id="masterExecutionChecklist">
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>Strategic Fit Scanned:</strong> PESTLE environmental forces and SWOT capability matrices fully documented?</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>OKR Stretch Locked:</strong> 1 qualitative Objective paired with 3 quantitative Key Results set at 70% stretch?</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>MoSCoW Scope Enforced:</strong> Backlog strictly categorized into Must, Should, Could, and Won't have?</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>CPM / PERT Schedule Bounded:</strong> Zero-float critical path identified and stochastic variance ($\sigma^2$) calculated?</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>RACI Accountability Locked:</strong> Exactly ONE Accountable owner ($1 \times \text{'A'}$) assigned per deliverable?</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>FMEA Risks Mitigated:</strong> Failure modes audited and pre-go-live actions taken for any RPN > 200?</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>VSM &amp; PCE Calculated:</strong> Process Cycle Efficiency mapped and idle wait times eliminated?</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>Continuous Learning Active:</strong> Research hypotheses pre-registered and 5-Whys post-mortems automated in runbooks?</span>
+                        </li>
+                    </ul>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="wrap">
+            <p>Strategic Leadership &amp; Executive Playbook © 2026. Self-Contained Multi-Page Web Application.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        function toggleCheck(el) {
+            el.classList.toggle('checked');
+        }
+    </script>
+</body>
+
+</html>

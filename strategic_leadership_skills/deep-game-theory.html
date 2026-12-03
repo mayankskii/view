@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>02 · Deep Game Theory & Bayesian Decisions | Strategic Leadership &amp; Executive Playbook</title>
+
+    <script>
+        document.documentElement.className = 'js';
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- KaTeX for Fast & Reliable Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
+    <style>
+        :root {
+            --bg-primary: #FAF9F6;
+            --bg-surface: #F1EFEA;
+            --border-subtle: #DFDDD6;
+            --text-muted: #5C5B57;
+            --text-primary: #1F1E1C;
+            --accent-primary: #121110;
+        }
+
+        /* Base Reset & Academic Layout */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Typography Hierarchy */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Newsreader', 'Georgia', serif;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+        }
+
+        h1 {
+            font-size: clamp(2.25rem, 5vw, 3.25rem);
+            margin-bottom: 1.25rem;
+        }
+
+        h2 {
+            font-size: clamp(1.6rem, 3vw, 2.25rem);
+            margin-top: 3.5rem;
+            margin-bottom: 1.25rem;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 2rem;
+            scroll-margin-top: 5rem;
+        }
+
+        h2:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        h3 {
+            font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+            margin-top: 2rem;
+            margin-bottom: 0.85rem;
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            color: var(--text-primary);
+        }
+
+        p.sub,
+        p.lead {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 52rem;
+            line-height: 1.7;
+        }
+
+        p.act {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        ul,
+        ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.88em;
+            background: var(--bg-surface);
+            padding: 0.15rem 0.4rem;
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* Text Links & Interactive States */
+        a {
+            color: var(--text-primary);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border-subtle);
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        a:hover {
+            border-bottom-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Container & Layout */
+        .wrap {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .page-grid {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 3.5rem;
+            padding: 4rem 0 6rem;
+        }
+
+        /* Header Navigation */
+        header.nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1.1rem 0;
+        }
+
+        header.nav .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        a.brand {
+            font-family: 'Newsreader', 'Georgia', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: none;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.1rem;
+            height: 2.1rem;
+            background-color: var(--accent-primary);
+            color: var(--bg-primary);
+            font-family: 'Newsreader', serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border-radius: 2px;
+        }
+
+        ul.menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+        ul.menu li {
+            position: relative;
+            margin-bottom: 0;
+        }
+
+        ul.menu a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            border-bottom: none;
+        }
+
+        ul.menu a:hover,
+        ul.menu a.active {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        ul.menu button {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0;
+        }
+
+        ul.menu button:hover {
+            color: var(--accent-primary);
+        }
+
+        .drop {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 0.75rem 0;
+            min-width: 260px;
+            box-shadow: none;
+            z-index: 10;
+        }
+
+        li:hover .drop,
+        li:focus-within .drop {
+            display: block;
+        }
+
+        .drop a {
+            display: block;
+            padding: 0.5rem 1.25rem;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            border-bottom: none;
+        }
+
+        .drop a:hover {
+            background-color: var(--bg-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Buttons & CTA */
+        .btn,
+        a.cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.7rem 1.4rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 2px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        a.cta {
+            background-color: var(--accent-primary);
+            color: var(--bg-primary);
+            border: 1px solid var(--accent-primary);
+        }
+
+        a.cta:hover {
+            background-color: var(--bg-surface);
+            color: var(--accent-primary);
+            border: 1px solid var(--accent-primary);
+        }
+
+        /* Sidebar Navigation / TOC */
+        aside.sidebar-toc {
+            position: sticky;
+            top: 5.5rem;
+            height: fit-content;
+        }
+
+        .sidebar-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .toc-menu {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc-menu li {
+            margin-bottom: 0.75rem;
+        }
+
+        .toc-link {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            border-bottom: none;
+            display: block;
+            line-height: 1.4;
+        }
+
+        .toc-link:hover,
+        .toc-link.active {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        /* Main Article Content */
+        .hero-banner {
+            margin-bottom: 3rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.3rem 0.75rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Hero Split Layout */
+        .hero-split {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        @media (max-width: 820px) {
+            .hero-split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Doodle Container Card */
+        .hero-doodle-canvas {
+            background: #F1EFEA;
+            border: 1px solid #DFDDD6;
+            border-radius: 6px;
+            padding: 1.25rem 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 270px;
+        }
+
+        .doodle-caption {
+            margin-top: 0.65rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.72rem;
+            color: #5C5B57;
+            letter-spacing: 0.02em;
+            text-align: center;
+        }
+
+        /* Doodle Animations */
+        .svg-flow-line {
+            stroke-dasharray: 6 4;
+            animation: dashFlow 2.2s linear infinite;
+        }
+
+        .svg-node-pulse {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: nodePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dashFlow {
+            to {
+                stroke-dashoffset: -20;
+            }
+        }
+
+        @keyframes nodePulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                stroke-width: 2;
+            }
+
+            50% {
+                transform: scale(1.28);
+                stroke-width: 2.6;
+            }
+        }
+
+        /* Table Styling - Warm Academic Zero Blue */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin: 2rem 0;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-primary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        thead {
+            background-color: var(--bg-surface);
+            border-bottom: 2px solid var(--border-subtle);
+        }
+
+        th {
+            padding: 1rem 1.1rem;
+            font-family: 'Newsreader', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        td {
+            padding: 1rem 1.1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            vertical-align: top;
+            line-height: 1.55;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg-surface);
+        }
+
+        /* Callout & Detail Boxes */
+        .callout {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-primary);
+            padding: 1.75rem;
+            margin: 2rem 0;
+        }
+
+        .callout-warning {
+            border-left-color: #B84A27;
+            background-color: #FDF9F7;
+        }
+
+        .callout-math {
+            border-left-color: #2D6A4F;
+            background-color: #F6F9F7;
+        }
+
+        .callout-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.65rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Case & Archetype Cards Layout */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .case-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+            margin: 2rem 0;
+        }
+
+        .card,
+        .case-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 1.75rem;
+            position: relative;
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .card:hover,
+        .case-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        .badge-tag {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            padding: 0.2rem 0.55rem;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+
+        .card h3,
+        .case-card h3 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p,
+        .case-card .case-body {
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: var(--text-primary);
+        }
+
+        .card-meta,
+        .case-strategy {
+            margin-top: 1.25rem;
+            padding-top: 0.85rem;
+            border-top: 1px dashed var(--border-subtle);
+            font-size: 0.88rem;
+            color: var(--text-primary);
+        }
+
+        /* Formula Callout Box */
+        .formula-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-primary);
+            padding: 1.75rem;
+            margin: 2rem 0;
+        }
+
+        .formula-label {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Simulator Box */
+        .simulator-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .sim-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .slider-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.35rem;
+        }
+
+        .slider-header label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .slider-val {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        .slider-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: var(--bg-primary);
+            border-radius: 3px;
+            border: 1px solid var(--border-subtle);
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            cursor: pointer;
+        }
+
+        .sim-output {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            padding: 1.5rem;
+        }
+
+        .sim-result-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+            color: var(--text-primary);
+        }
+
+        .sim-stats-grid {
+            display: flex;
+            gap: 1rem;
+            background: var(--bg-surface);
+            padding: 0.75rem;
+            border: 1px solid var(--border-subtle);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        .sim-prescription {
+            margin-top: 1rem;
+            padding-top: 0.85rem;
+            border-top: 1px dashed var(--border-subtle);
+            font-size: 0.88rem;
+        }
+
+        /* Checklist Styling */
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+            margin: 1.75rem 0;
+        }
+
+        .checklist li {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .checklist li:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .checklist li.checked {
+            background-color: var(--bg-primary);
+        }
+
+        .checklist li.checked .check-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .check-box {
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid var(--text-muted);
+            border-radius: 2px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: transparent;
+        }
+
+        .checklist li.checked .check-box {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        /* Beautiful Mermaid Diagram Container */
+        .bm-diagram {
+            width: 100%;
+            overflow-x: auto;
+            display: flex;
+            justify-content: center;
+            margin: 2.5rem 0;
+            padding: 1rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .bm-diagram svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        footer {
+            padding: 3.5rem 0;
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 900px) {
+            .page-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            aside.sidebar-toc {
+                position: static;
+                margin-bottom: 2rem;
+            }
+
+            .card-grid,
+            .sim-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <!-- Beautiful Mermaid Import Script -->
+    <script type="module">
+        import { renderMermaid, THEMES } from 'https://esm.sh/beautiful-mermaid';
+
+        async function renderAllBeautifulMermaid() {
+            const blocks = document.querySelectorAll('pre.mermaid');
+            for (const block of blocks) {
+                const rawCode = block.textContent.trim();
+                const theme = THEMES['github-light'];
+
+                try {
+                    const svg = await renderMermaid(rawCode, {
+                        ...theme,
+                        font: 'Inter, system-ui, -apple-system, sans-serif',
+                        line: '#5C5B57',
+                        nodeSpacing: 38,
+                        layerSpacing: 58,
+                        padding: 12,
+                        transparent: true
+                    });
+
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'bm-diagram';
+                    wrapper.innerHTML = svg;
+                    block.replaceWith(wrapper);
+                } catch (err) {
+                    console.error('beautiful-mermaid render failed:', err);
+                }
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', renderAllBeautifulMermaid);
+        } else {
+            renderAllBeautifulMermaid();
+        }
+    </script>
+</head>
+
+<body id="top">
+    <!-- Header Navigation -->
+    <header class="nav">
+        <div class="wrap">
+            <a class="brand" href="index.html"><span class="logo">E</span>Executive Playbook</a>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><button type="button" aria-haspopup="true">Chapters ▾</button>
+                    <div class="drop">
+                        <a href="game-diagnostics.html">00 · Game Diagnostics</a>
+                        <a href="mental-model-matrix.html">01 · Mental Model Matrix</a>
+                        <a href="deep-game-theory.html" class="active">02 · Deep Game Theory</a>
+                        <a href="rts-consulting.html">03 · RTS &amp; 4X Strategy</a>
+                        <a href="management-playbooks.html">04 · Management Playbooks A–P</a>
+                        <a href="executive-comms.html">05–06 · Executive Comms</a>
+                        <a href="execution-engine.html">07–08 · Execution Engine</a>
+                    </div>
+                </li>
+                <li><a href="#sec-2-4">Tilt Cooldown</a></li>
+                <li><a class="cta" href="index.html#act2">Explore Playbook</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="wrap">
+        <div class="page-grid">
+            <!-- Table of Contents Sidebar -->
+            <aside class="sidebar-toc">
+                <div class="sidebar-title">Section 02 · Deep Game Theory</div>
+                <ul class="toc-menu">
+                    <li><a href="#sec-2-1" class="toc-link">2.1 Bayesian Updating Math</a></li>
+                    <li><a href="#sec-2-1-calc" class="toc-link">2.1.1 Interactive Bayes Calculator</a></li>
+                    <li><a href="#sec-2-2" class="toc-link">2.2 Signaling &amp; Screening</a></li>
+                    <li><a href="#sec-2-3" class="toc-link">2.3 GTO vs. Exploitative Play</a></li>
+                    <li><a href="#sec-2-4" class="toc-link">2.4 Leveling Wars &amp; Tilt Protocol</a></li>
+                    <li><a href="#sec-2-5" class="toc-link">2.5 Executive Field Case Manual</a></li>
+                    <li><a href="#sec-2-6" class="toc-link">2.6 Pre-Decision Audit Checklist</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="content-body">
+                <div class="hero-banner">
+                    <span class="hero-badge">Section 02 · Imperfect Information &amp; Strategic Math</span>
+                    <h1>Deep Game Theory &amp; Bayesian Decision Math</h1>
+                    <p class="lead">Real-world consulting and corporate leadership occur under high uncertainty,
+                        incomplete information, and obscured motives. High-performing executives do not rely on static
+                        logic; they update priors dynamically, deploy costly signals, establish GTO baselines, and
+                        master emotional tilt.</p>
+
+                    <div class="hero-split">
+                        <div class="hero-copy">
+                            <p class="sub">This module translates game-theoretic mathematics into practical corporate
+                                weapons—providing exact Bayesian formulas, screening contract designs, unexploitable
+                                governance baselines, and a 24-hour tilt cooldown protocol.</p>
+                            <div class="hero-actions">
+                                <a href="#sec-2-1-calc" class="cta">Launch Bayes Calculator →</a>
+                                <a href="#sec-2-3" class="btn"
+                                    style="border:1px solid var(--border-subtle); background:var(--bg-surface);">Explore
+                                    GTO Baselines</a>
+                            </div>
+                        </div>
+
+                        <!-- Animated SVG Doodle Column -->
+                        <div class="hero-doodle-canvas">
+                            <svg width="250" height="180" viewBox="0 0 250 180" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" role="img"
+                                aria-label="Bayesian belief update network doodle">
+                                <!-- Background grid -->
+                                <line x1="20" y1="25" x2="230" y2="25" stroke="#DFDDD6" stroke-width="1"
+                                    stroke-dasharray="2 2"></line>
+                                <line x1="20" y1="90" x2="230" y2="90" stroke="#DFDDD6" stroke-width="1"
+                                    stroke-dasharray="2 2"></line>
+                                <line x1="20" y1="155" x2="230" y2="155" stroke="#DFDDD6" stroke-width="1"
+                                    stroke-dasharray="2 2"></line>
+
+                                <!-- Prior Node -->
+                                <circle cx="42" cy="90" r="8" fill="#1F1E1C"></circle>
+                                <text x="20" y="72" font-family="Fira Code, monospace" font-size="9" fill="#1F1E1C"
+                                    font-weight="600">Prior P(A)</text>
+
+                                <!-- Signal Branch -->
+                                <path d="M50 85 C 80 50, 100 42, 130 42" stroke="#1F1E1C" stroke-width="1.8"
+                                    fill="none"></path>
+                                <path d="M50 95 C 80 130, 100 138, 130 138" stroke="#B84A27" stroke-width="1.8"
+                                    class="svg-flow-line" fill="none"></path>
+
+                                <!-- Likelihood Nodes -->
+                                <circle cx="134" cy="42" r="6" fill="#FAF9F6" stroke="#1F1E1C" stroke-width="2">
+                                </circle>
+                                <circle cx="134" cy="138" r="6" fill="#FAF9F6" stroke="#B84A27" stroke-width="2"
+                                    class="svg-node-pulse"></circle>
+                                <text x="110" y="28" font-family="Fira Code, monospace" font-size="8.5"
+                                    fill="#5C5B57">Signal B (True)</text>
+                                <text x="110" y="156" font-family="Fira Code, monospace" font-size="8.5"
+                                    fill="#B84A27">Signal B (Noise)</text>
+
+                                <!-- Posterior Connections -->
+                                <path d="M140 42 L 192 28" stroke="#2D6A4F" stroke-width="1.8"></path>
+                                <path d="M140 42 L 192 60" stroke="#5C5B57" stroke-width="1.2"></path>
+                                <path d="M140 138 L 192 120" stroke="#C98A1C" stroke-width="1.4"></path>
+                                <path d="M140 138 L 192 152" stroke="#B84A27" stroke-width="1.6"></path>
+
+                                <!-- Posterior Outcome Leaves -->
+                                <rect x="195" y="20" width="44" height="16" rx="2" fill="#E8F3EE" stroke="#2D6A4F">
+                                </rect>
+                                <text x="199" y="31" font-family="Fira Code, monospace" font-size="8.5"
+                                    fill="#2D6A4F">P(A|B)↑</text>
+
+                                <rect x="195" y="52" width="44" height="16" rx="2" fill="#F1EFEA" stroke="#C2BFB6">
+                                </rect>
+                                <text x="199" y="63" font-family="Fira Code, monospace" font-size="8.5"
+                                    fill="#5C5B57">P(¬A|B)</text>
+
+                                <rect x="195" y="112" width="44" height="16" rx="2" fill="#FDF4E3" stroke="#C98A1C">
+                                </rect>
+                                <text x="199" y="123" font-family="Fira Code, monospace" font-size="8.5"
+                                    fill="#9A650D">Uncertain</text>
+
+                                <rect x="195" y="144" width="44" height="16" rx="2" fill="#FCECE8" stroke="#B84A27">
+                                </rect>
+                                <text x="199" y="155" font-family="Fira Code, monospace" font-size="8.5"
+                                    fill="#B84A27">Disregard</text>
+                            </svg>
+                            <div class="doodle-caption">Fig 02.1 — Dynamic Bayesian belief updating topology</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2.1: Mathematical Foundations -->
+                <section id="sec-2-1">
+                    <h2>2.1 Mathematical Foundations of Decisions Under Uncertainty</h2>
+                    <p>In high-stakes corporate management, decision-makers rarely enjoy complete visibility.
+                        Stakeholders obfuscate intentions, clients hide internal budget re-allocations, and vendors hide
+                        operational debt. Rather than defaulting to binary assumptions, the game-theoretic executive
+                        treats every observed stakeholder action as a <strong>noisy signal</strong> and updates beliefs
+                        using strict probability math.</p>
+
+                    <!-- Zero-Dependency HTML/CSS Pipeline Flowchart: Bayesian Belief Updating -->
+                    <div
+                        style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:6px; padding:1.35rem; margin:1.25rem 0; font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">
+
+                        <!-- Header -->
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #DFDDD6; padding-bottom:0.65rem; margin-bottom:1.25rem;">
+                            <div>
+                                <div
+                                    style="font-family:'Fira Code', monospace; font-size:0.7rem; color:#5C5B57; text-transform:uppercase; letter-spacing:0.05em;">
+                                    Imperfect Information Inference · Bayes' Theorem</div>
+                                <div style="font-size:0.96rem; font-weight:600; color:#1F1E1C;">Real-Time Signal
+                                    Calibration &amp; Strategy Posture Pipeline</div>
+                            </div>
+                            <span
+                                style="font-family:'Fira Code', monospace; font-size:0.7rem; background:#F1EFEA; color:#5C5B57; padding:0.2rem 0.55rem; border:1px solid #DFDDD6; border-radius:3px;">6-Step
+                                Loop</span>
+                        </div>
+
+                        <!-- Vertical Pipeline Flow -->
+                        <div
+                            style="max-width:560px; margin:0 auto; display:flex; flex-direction:column; align-items:center;">
+
+                            <!-- Step A: Observed Event / Signal (B) -->
+                            <div
+                                style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:5px; padding:0.7rem 1rem; text-align:center;">
+                                <div
+                                    style="font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; color:#5C5B57; text-transform:uppercase; letter-spacing:0.05em;">
+                                    Step 01 · Evidence Input</div>
+                                <div style="font-size:0.86rem; font-weight:600; color:#1F1E1C; margin-top:0.15rem;">
+                                    Observed Event / Signal (B)</div>
+                                <div style="font-size:0.78rem; color:#5C5B57; margin-top:0.15rem;">e.g., Client Delays
+                                    Sign-Off by 5 Days</div>
+                            </div>
+
+                            <!-- Connector A ==> B -->
+                            <div style="width:1.5px; height:12px; background:#5C5B57;"></div>
+                            <div
+                                style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">
+                                ▼</div>
+
+                            <!-- Step B: Retrieve Prior Probability P(A) -->
+                            <div
+                                style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:5px; padding:0.7rem 1rem; text-align:center;">
+                                <div
+                                    style="font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; color:#5C5B57; text-transform:uppercase; letter-spacing:0.05em;">
+                                    Step 02 · Base Rate</div>
+                                <div style="font-size:0.86rem; font-weight:600; color:#1F1E1C; margin-top:0.15rem;">
+                                    Retrieve Prior Probability <span
+                                        style="font-family:'Fira Code', monospace;">P(A)</span></div>
+                                <div style="font-size:0.78rem; color:#5C5B57; margin-top:0.15rem;">e.g., Baseline Chance
+                                    of Re-Org = 25%</div>
+                            </div>
+
+                            <!-- Connector B ==> C -->
+                            <div style="width:1.5px; height:12px; background:#5C5B57;"></div>
+                            <div
+                                style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">
+                                ▼</div>
+
+                            <!-- Step C: Compute Likelihood P(B|A) -->
+                            <div
+                                style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:5px; padding:0.7rem 1rem; text-align:center;">
+                                <div
+                                    style="font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; color:#5C5B57; text-transform:uppercase; letter-spacing:0.05em;">
+                                    Step 03 · Conditional Fit</div>
+                                <div style="font-size:0.86rem; font-weight:600; color:#1F1E1C; margin-top:0.15rem;">
+                                    Compute Likelihood <span style="font-family:'Fira Code', monospace;">P(B|A)</span>
+                                </div>
+                                <div style="font-size:0.78rem; color:#5C5B57; margin-top:0.15rem;">Prob of Delay IF
+                                    Re-Org is True = 80%</div>
+                            </div>
+
+                            <!-- Connector C ==> D -->
+                            <div style="width:1.5px; height:12px; background:#5C5B57;"></div>
+                            <div
+                                style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">
+                                ▼</div>
+
+                            <!-- Step D: Compute Marginal Likelihood P(B) -->
+                            <div
+                                style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:5px; padding:0.7rem 1rem; text-align:center;">
+                                <div
+                                    style="font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; color:#5C5B57; text-transform:uppercase; letter-spacing:0.05em;">
+                                    Step 04 · Normalizing Constant</div>
+                                <div style="font-size:0.86rem; font-weight:600; color:#1F1E1C; margin-top:0.15rem;">
+                                    Compute Marginal Likelihood <span
+                                        style="font-family:'Fira Code', monospace;">P(B)</span></div>
+                                <div style="font-size:0.78rem; color:#5C5B57; margin-top:0.15rem;">Total Prob of
+                                    Observing Delay Across All Hypotheses</div>
+                            </div>
+
+                            <!-- Connector D ==> E -->
+                            <div style="width:1.5px; height:12px; background:#5C5B57;"></div>
+                            <div
+                                style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">
+                                ▼</div>
+
+                            <!-- Step E: Calculate Posterior Probability P(A|B) -->
+                            <div
+                                style="width:100%; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:5px; padding:0.7rem 1rem; text-align:center;">
+                                <div
+                                    style="font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; color:#5C5B57; text-transform:uppercase; letter-spacing:0.05em;">
+                                    Step 05 · Bayesian Update</div>
+                                <div style="font-size:0.86rem; font-weight:600; color:#1F1E1C; margin-top:0.15rem;">
+                                    Calculate Posterior Probability <span
+                                        style="font-family:'Fira Code', monospace;">P(A|B)</span></div>
+                                <div
+                                    style="font-family:'Fira Code', monospace; font-size:0.74rem; color:#1F1E1C; background:#FAF9F6; border:1px solid #DFDDD6; border-radius:3px; display:inline-block; padding:0.18rem 0.55rem; margin-top:0.35rem;">
+                                    Updated Real-Time Belief = P(B|A) × P(A) / P(B)
+                                </div>
+                            </div>
+
+                            <!-- Connector E ==> F -->
+                            <div style="width:1.5px; height:14px; background:#121110;"></div>
+                            <div
+                                style="font-family:'Fira Code', monospace; font-size:0.75rem; line-height:0.6; color:#121110; margin-bottom:2px;">
+                                ▼</div>
+
+                            <!-- Step F: Select Strategy Posture (nodeAccent) -->
+                            <div
+                                style="width:100%; background:#FAF9F6; border:1.5px solid #121110; border-radius:5px; padding:0.75rem 1rem; text-align:center;">
+                                <div
+                                    style="font-family:'Fira Code', monospace; font-size:0.66rem; font-weight:600; color:#121110; text-transform:uppercase; letter-spacing:0.05em;">
+                                    Step 06 · Action Output</div>
+                                <div style="font-size:0.88rem; font-weight:600; color:#121110; margin-top:0.15rem;">
+                                    Select Strategy Posture</div>
+                                <div style="font-size:0.78rem; color:#5C5B57; margin-top:0.15rem;">Re-frame Business
+                                    Case vs. Immediate Escalation</div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="formula-box">
+                        <div class="formula-label">Bayesian Updating Formula</div>
+                        <p style="margin-bottom: 0.75rem;">When operating with imperfect information, adjust your
+                            probability assessments of risk, motives, and client intentions continuously as new
+                            empirical signals arrive:</p>
+                        $$P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)} = \frac{P(B|A) \cdot P(A)}{P(B|A) \cdot P(A) + P(B|\neg A) \cdot P(\neg A)}$$
+
+                        <ul style="margin-top: 1rem; margin-bottom: 0; font-size: 0.9rem;">
+                            <li><strong>$P(A|B)$ (Posterior Probability):</strong> The updated probability that
+                                Hypothesis $A$ is true given observed Evidence $B$.</li>
+                            <li><strong>$P(B|A)$ (Likelihood):</strong> The probability of observing Evidence $B$ if
+                                Hypothesis $A$ is in fact true.</li>
+                            <li><strong>$P(A)$ (Prior Probability):</strong> Your initial baseline assessment of
+                                Hypothesis $A$ prior to observing Evidence $B$.</li>
+                            <li><strong>$P(B)$ (Marginal Likelihood):</strong> Total probability of observing Evidence
+                                $B$ across all possible hypotheses ($A$ and $\neg A$).</li>
+                        </ul>
+                    </div>
+
+                    <div class="callout callout-math">
+                        <div class="callout-title">Operational Application: The Client Sign-off Delay</div>
+                        <p><strong>Scenario:</strong> A client sponsor delays signing off on a critical project
+                            deliverable by 5 business days. Amateur consultants immediately leap to emotional
+                            conclusions—assuming hostility, incompetence, or scope creep. A Bayesian strategist
+                            decomposes the signal:</p>
+                        <ul>
+                            <li>Let Hypothesis $A =\text{Client faces internal corporate budget restructuring}$.</li>
+                            <li>Let Evidence $B =\text{Client delayed sign-off by 5 business days}$.</li>
+                            <li><strong>Prior $P(A) = 0.20$</strong> (Base rate of re-orgs in enterprise clients per
+                                quarter).</li>
+                            <li><strong>Likelihood $P(B|A) = 0.85$</strong> (If re-org is happening, 85% chance of
+                                delayed sign-offs).</li>
+                            <li><strong>False Alarm $P(B|\neg A) = 0.10$</strong> (If no re-org, 10% chance of routine delay due to
+                                vacation/illness).</li>
+                        </ul>
+                        <p style="margin-top: 0.75rem;">Applying Bayes' Theorem:</p>
+                        $$P(A|B) = \frac{0.85\times 0.20}{(0.85\times 0.20) + (0.10\times 0.80)} = \frac{0.17}{0.17 + 0.08} =
+                        \frac{0.17}{0.25} = 0.68 \quad (68\%)$$
+                        <p style="margin-top: 0.5rem; margin-bottom: 0;"><strong>Strategic Outcome:</strong> Your belief
+                            in an internal budget re-org jumps from <strong>20% to 68%</strong>. Rather than sending
+                            passive-aggressive reminders about SLAs, the optimal move is immediately reframing the
+                            business case around cost-preservation to help the sponsor defend the initiative internally.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 2.1.1: Interactive Simulator -->
+                <section id="sec-2-1-calc">
+                    <h2>2.1.1 Live Bayesian Belief Update Calculator</h2>
+                    <p class="sub">Adjust the prior belief and observational signals below to compute real-time
+                        posterior probabilities and receive immediate strategic action recommendations.</p>
+
+                    <div class="simulator-box">
+                        <div class="sim-grid">
+                            <div>
+                                <div class="slider-group">
+                                    <div class="slider-header">
+                                        <label for="priorSlider">Prior Belief $P(A)$</label>
+                                        <span class="slider-val" id="priorVal">0.25</span>
+                                    </div>
+                                    <span class="slider-desc">Initial baseline probability of Hypothesis A before
+                                        observing new signals.</span>
+                                    <input type="range" id="priorSlider" min="0.05" max="0.95" step="0.05" value="0.25">
+                                </div>
+
+                                <div class="slider-group">
+                                    <div class="slider-header">
+                                        <label for="likelihoodSlider">True Signal Likelihood $P(B|A)$</label>
+                                        <span class="slider-val" id="likelihoodVal">0.80</span>
+                                    </div>
+                                    <span class="slider-desc">Probability of observing Evidence B if Hypothesis A is
+                                        TRUE.</span>
+                                    <input type="range" id="likelihoodSlider" min="0.10" max="0.99" step="0.05"
+                                        value="0.80">
+                                </div>
+
+                                <div class="slider-group" style="margin-bottom: 0;">
+                                    <div class="slider-header">
+                                        <label for="falseAlarmSlider">False Alarm Likelihood $P(B|
+                                            eg A)$</label>
+                                        <span class="slider-val" id="falseAlarmVal">0.15</span>
+                                    </div>
+                                    <span class="slider-desc">Probability of observing Evidence B even if Hypothesis A
+                                        is FALSE.</span>
+                                    <input type="range" id="falseAlarmSlider" min="0.01" max="0.90" step="0.01"
+                                        value="0.15">
+                                </div>
+                            </div>
+
+                            <div class="sim-output">
+                                <span class="badge-tag" id="bayesBadge">POSTERIOR P(A|B)</span>
+                                <div class="sim-result-title" id="bayesPosterior">64.0%</div>
+                                <p id="bayesSummary"
+                                    style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.85rem;">
+                                    The signal significantly increases likelihood of Hypothesis A being true.
+                                </p>
+
+                                <div class="sim-stats-grid">
+                                    <div>
+                                        <span style="color:var(--text-muted); display:block; font-size:0.7rem;">MARGINAL
+                                            P(B)</span>
+                                        <strong id="bayesMarginal" style="color:var(--text-primary);">0.3125</strong>
+                                    </div>
+                                    <div style="border-left:1px solid var(--border-subtle); padding-left:1rem;">
+                                        <span style="color:var(--text-muted); display:block; font-size:0.7rem;">BAYES
+                                            FACTOR</span>
+                                        <strong id="bayesFactor" style="color:var(--text-primary);">5.33x</strong>
+                                    </div>
+                                </div>
+
+                                <div class="sim-prescription">
+                                    <strong
+                                        style="display:block; margin-bottom:0.25rem; color:var(--text-primary);">Prescribed
+                                        Executive Action:</strong>
+                                    <span id="bayesAction" style="color:var(--text-muted);">
+                                        Re-anchor strategic posture immediately; current posterior crosses the 60%
+                                        confidence threshold.
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2.2: Signaling Theory & Screening Mechanics -->
+                <section id="sec-2-2">
+                    <h2>2.2 Signaling Theory &amp; Screening Mechanics</h2>
+                    <p class="sub">When true capabilities, commitments, or motives are obscured by information
+                        asymmetry, stakeholders fall into two categories: <strong>Senders</strong> who must convey
+                        credibility, and <strong>Receivers</strong> who must filter out deception.</p>
+
+                    <!-- Compact Zero-Dependency Sequence Diagram: Signaling & Screening -->
+                    <div
+                        style="background:#FAF9F6;border:1px solid #DFDDD6;border-radius:6px;padding:1.25rem;margin:1.25rem 0;font-family:'Inter',sans-serif;">
+                        <div
+                            style="font-family:'Fira Code',monospace;font-size:0.72rem;font-weight:600;color:#5C5B57;text-transform:uppercase;border-bottom:1px solid #DFDDD6;padding-bottom:0.5rem;margin-bottom:0.9rem;">
+                            Information Asymmetry · Signaling &amp; Screening Sequence
+                        </div>
+
+                        <!-- Actors -->
+                        <div
+                            style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;text-align:center;margin-bottom:0.85rem;">
+                            <div
+                                style="background:#121110;color:#FAF9F6;padding:0.45rem;border-radius:4px;font-size:0.82rem;font-weight:600;">
+                                Receiver (Executive / Client)</div>
+                            <div
+                                style="background:#F1EFEA;color:#1F1E1C;border:1px solid #5C5B57;padding:0.45rem;border-radius:4px;font-size:0.82rem;font-weight:600;">
+                                Sender (You / Vendor / Subordinate)</div>
+                        </div>
+
+                        <!-- Phase 1 -->
+                        <div
+                            style="background:#FCECE8;border:1px solid #B84A27;color:#B84A27;font-family:'Fira Code',monospace;font-size:0.7rem;font-weight:600;text-align:center;padding:0.3rem;border-radius:4px;margin-bottom:0.6rem;">
+                            Phase 1: Cheap Talk (Zero Cost Signal)
+                        </div>
+                        <div style="padding:0 1rem 0.65rem;font-size:0.8rem;color:#1F1E1C;">
+                            <div style="margin-bottom:0.5rem;"><strong>1. Sender ◀━━ Receiver:</strong> “We guarantee
+                                100% on-time delivery with zero technical defects.”</div>
+                            <div style="color:#B84A27;"><strong>2. Receiver ┄┄▶ Sender:</strong> Low Trust Discount
+                                Applied (Informational Value ≈ 0)</div>
+                        </div>
+
+                        <!-- Phase 2 -->
+                        <div
+                            style="background:#E8F3EE;border:1px solid #2D6A4F;color:#2D6A4F;font-family:'Fira Code',monospace;font-size:0.7rem;font-weight:600;text-align:center;padding:0.3rem;border-radius:4px;margin-bottom:0.6rem;">
+                            Phase 2: Costly Signaling (Binding Asset Commitment)
+                        </div>
+                        <div style="padding:0 1rem 0.65rem;font-size:0.8rem;color:#1F1E1C;">
+                            <div style="margin-bottom:0.5rem;"><strong>3. Sender ◀━━ Receiver:</strong> Delivers Fully
+                                Benchmarked Prototype + Risk Mitigation Audit Trail</div>
+                            <div style="color:#2D6A4F;font-weight:600;"><strong>4. Receiver ━━▶ Sender:</strong> High
+                                Trust Assigned (Costly Signal Verified)</div>
+                        </div>
+
+                        <!-- Phase 3 -->
+                        <div
+                            style="background:#FDF4E3;border:1px solid #C98A1C;color:#9A650D;font-family:'Fira Code',monospace;font-size:0.7rem;font-weight:600;text-align:center;padding:0.3rem;border-radius:4px;margin-bottom:0.6rem;">
+                            Phase 3: Screening Mechanism (Forced Choice)
+                        </div>
+                        <div style="padding:0 1rem;font-size:0.8rem;color:#1F1E1C;">
+                            <div style="margin-bottom:0.5rem;"><strong>5. Receiver ━━▶ Sender:</strong> Offers Contract
+                                Choice: Fixed-Fee w/ Penalties vs. T&amp;M Flexible</div>
+                            <div
+                                style="background:#F1EFEA;border:1px solid #DFDDD6;padding:0.4rem 0.6rem;border-radius:4px;">
+                                <strong>6. Sender ◀┄┄ Receiver:</strong> Selection Instantly Reveals Hidden Confidence
+                                &amp; Risk Profile</div>
+                        </div>
+                    </div>
+
+
+                    <h3>1. Costly Signaling (Sender Dynamics)</h3>
+                    <p>In strategic management, <strong>cheap talk</strong>—verbal assurances, optimistic slide decks,
+                        or unbacked promises—carries zero informational weight. Under Spence's Signaling Model, a signal
+                        is credible if and only if it satisfies the <em>Single-Crossing Property</em>: the cost of
+                        sending the signal must be strictly higher for a low-performer than for a high-performer.</p>
+
+                    <ul>
+                        <li><strong>Low-Cost Cheap Talk:</strong> "Our team is deeply experienced in machine learning
+                            architectures." (Zero marginal cost to say; easily faked).</li>
+                        <li><strong>Costly Credible Signal:</strong> "Here is an interactive, fully benchmarked
+                            prototype built over the weekend on real data, complete with latency benchmarks and open
+                            unit test coverage." (Extremely costly for a low-performer to fake; trivial for an elite
+                            team to execute).</li>
+                    </ul>
+
+                    <h3>2. Screening Mechanics (Receiver Dynamics)</h3>
+                    <p>When you are the Receiver dealing with asymmetric counterparties (vendors, prospective hires,
+                        external partners), never ask them for self-assessments. Instead, construct a <strong>Screening
+                            Menu</strong>—a choice architecture where different counterparty types naturally self-select
+                        into different options.</p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Screening Context</th>
+                                    <th>Option A (Low Risk / Low Commitment)</th>
+                                    <th>Option B (High Skin-in-the-Game)</th>
+                                    <th>Screening Signal Revealed</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Vendor / Agency Engagement</strong></td>
+                                    <td>Time &amp; Materials with open-ended hours limit.</td>
+                                    <td>Fixed-Fee with 20% performance bonus on SLA beat + steep delay penalties.</td>
+                                    <td>Option B selection screens for high technical maturity and operational
+                                        confidence.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Executive Hiring / Talent</strong></td>
+                                    <td>High base salary + standard equity vesting schedule.</td>
+                                    <td>Lower base salary + aggressive performance-linked equity triggers.</td>
+                                    <td>Option B selection screens for long-term growth orientation vs. risk aversion.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Client Project Scope</strong></td>
+                                    <td>Flexible milestone timeline with loose deliverables.</td>
+                                    <td>Milestone sign-off tied to strict 48-hour client review turnarounds.</td>
+                                    <td>Selection screens whether client sponsor has real executive backing or internal
+                                        friction.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 2.3: GTO vs. Exploitative Play -->
+                <section id="sec-2-3">
+                    <h2>2.3 Game Theory Optimal (GTO) vs. Exploitative Play</h2>
+                    <p class="sub">Derived from high-stakes game theory and poker theory, executive strategy requires
+                        maintaining a unassailable default baseline while retaining the capability to execute tactical
+                        deviations when counterparties reveal flaws.</p>
+
+                    <!-- Zero-Dependency HTML/CSS State Machine: GTO Baseline vs. Exploitative Adjustment -->
+                    <div
+                        style="background:#FAF9F6; border:1px solid #DFDDD6; border-radius:6px; padding:1.25rem; margin:1.25rem 0; font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">
+
+                        <!-- Header -->
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #DFDDD6; padding-bottom:0.6rem; margin-bottom:1.1rem;">
+                            <span
+                                style="font-family:'Fira Code', monospace; font-size:0.74rem; font-weight:600; color:#5C5B57; text-transform:uppercase; letter-spacing:0.04em;">
+                                Adaptive Equilibrium Loop · State Diagram
+                            </span>
+                            <span
+                                style="font-family:'Fira Code', monospace; font-size:0.7rem; background:#F1EFEA; color:#5C5B57; padding:0.15rem 0.5rem; border:1px solid #DFDDD6; border-radius:3px;">
+                                GTO ↔ Exploit
+                            </span>
+                        </div>
+
+                        <!-- Main Flow Container -->
+                        <div
+                            style="display:flex; flex-direction:column; align-items:center; max-width:620px; margin:0 auto;">
+
+                            <!-- Start Node [*] -->
+                            <div style="width:14px; height:14px; border-radius:50%; background:#121110;" title="Start">
+                            </div>
+                            <div style="width:1.5px; height:10px; background:#5C5B57;"></div>
+                            <div
+                                style="font-family:'Fira Code', monospace; font-size:0.69rem; color:#5C5B57; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:3px; padding:0.15rem 0.55rem;">
+                                Default Operational Mode
+                            </div>
+                            <div style="width:1.5px; height:10px; background:#5C5B57;"></div>
+                            <div
+                                style="font-family:'Fira Code', monospace; font-size:0.72rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">
+                                ▼</div>
+
+                            <!-- State 1: GTO_Baseline -->
+                            <div
+                                style="width:100%; background:#121110; color:#FAF9F6; border-radius:6px; padding:0.65rem 1rem; text-align:center;">
+                                <div
+                                    style="font-family:'Fira Code', monospace; font-size:0.64rem; color:#DFDDD6; text-transform:uppercase; letter-spacing:0.05em;">
+                                    State 01 · Unexploitable Anchor</div>
+                                <div style="font-size:0.88rem; font-weight:600;">GTO Baseline</div>
+                            </div>
+
+                            <!-- Transition 1 -> 2 -->
+                            <div style="width:1.5px; height:10px; background:#5C5B57;"></div>
+                            <div
+                                style="font-family:'Fira Code', monospace; font-size:0.69rem; font-weight:600; color:#9A650D; background:#FDF4E3; border:1px solid #C98A1C; border-radius:3px; padding:0.18rem 0.6rem; text-align:center;">
+                                Detect Stakeholder Inefficiency or Behavioral Bias
+                            </div>
+                            <div style="width:1.5px; height:10px; background:#5C5B57;"></div>
+                            <div
+                                style="font-family:'Fira Code', monospace; font-size:0.72rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">
+                                ▼</div>
+
+                            <!-- Composite State 2: Identify_Exploit -->
+                            <div
+                                style="width:100%; background:#FAF9F6; border:1.5px solid #5C5B57; border-radius:6px; padding:0.85rem;">
+                                <div
+                                    style="font-family:'Fira Code', monospace; font-size:0.71rem; font-weight:600; color:#1F1E1C; text-transform:uppercase; letter-spacing:0.04em; text-align:center; padding-bottom:0.5rem; margin-bottom:0.75rem; border-bottom:1px solid #DFDDD6;">
+                                    State 02 · Identify Exploit
+                                </div>
+
+                                <div
+                                    style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:0.75rem;">
+                                    <!-- Substate 1 -->
+                                    <div
+                                        style="background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #B84A27; border-radius:4px; padding:0.6rem 0.75rem; text-align:center;">
+                                        <div
+                                            style="font-family:'Fira Code', monospace; font-size:0.66rem; color:#5C5B57; margin-bottom:0.2rem;">
+                                            ● Vendor Misses Deadlines</div>
+                                        <div style="font-size:0.83rem; font-weight:600; color:#1F1E1C;">Vendor Slippage
+                                        </div>
+                                    </div>
+
+                                    <!-- Substate 2 -->
+                                    <div
+                                        style="background:#F1EFEA; border:1px solid #DFDDD6; border-left:3px solid #C98A1C; border-radius:4px; padding:0.6rem 0.75rem; text-align:center;">
+                                        <div
+                                            style="font-family:'Fira Code', monospace; font-size:0.66rem; color:#5C5B57; margin-bottom:0.2rem;">
+                                            ● Client Responds Only to Cost Cuts</div>
+                                        <div style="font-size:0.83rem; font-weight:600; color:#1F1E1C;">Executive Cost
+                                            Bias</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Transition 2 -> 3 -->
+                            <div style="width:1.5px; height:10px; background:#5C5B57;"></div>
+                            <div
+                                style="font-family:'Fira Code', monospace; font-size:0.69rem; font-weight:500; color:#1F1E1C; background:#F1EFEA; border:1px solid #DFDDD6; border-radius:3px; padding:0.18rem 0.6rem; text-align:center;">
+                                Pivot Strategy Away from GTO Baseline
+                            </div>
+                            <div style="width:1.5px; height:10px; background:#5C5B57;"></div>
+                            <div
+                                style="font-family:'Fira Code', monospace; font-size:0.72rem; line-height:0.6; color:#5C5B57; margin-bottom:2px;">
+                                ▼</div>
+
+                            <!-- State 3: Exploitative_Adjustment -->
+                            <div
+                                style="width:100%; background:#E8F3EE; border:1.5px solid #2D6A4F; border-radius:6px; padding:0.65rem 1rem; text-align:center;">
+                                <div
+                                    style="font-family:'Fira Code', monospace; font-size:0.64rem; font-weight:600; color:#2D6A4F; text-transform:uppercase; letter-spacing:0.05em;">
+                                    State 03 · Asymmetric EV Capture</div>
+                                <div style="font-size:0.88rem; font-weight:600; color:#1F1E1C;">Exploitative Adjustment
+                                </div>
+                            </div>
+
+                            <!-- Return Loop Banner (Exploitative_Adjustment --> GTO_Baseline) -->
+                            <div
+                                style="width:100%; margin-top:0.85rem; background:#F1EFEA; border:1px dashed #5C5B57; border-radius:4px; padding:0.55rem 0.85rem; display:flex; align-items:center; justify-content:center; gap:0.5rem; font-family:'Fira Code', monospace; font-size:0.71rem; color:#1F1E1C; text-align:center;">
+                                <span style="font-weight:700; color:#2D6A4F;">↺ LOOP BACK TO GTO BASELINE:</span>
+                                <span style="color:#5C5B57;">Stakeholder Adapts / Counter-Adjusts (Revert to Defensible
+                                    Norms)</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="card-grid">
+                        <div class="card">
+                            <span class="badge-tag">DEFAULT BASELINE</span>
+                            <h3>Game Theory Optimal (GTO)</h3>
+                            <p>An unexploitable operational baseline designed to withstand hostile audits, corporate
+                                reorganizations, and office politics. Characterized by strict written RFCs, standardized
+                                metrics, neutral SLAs, and transparent execution trails.</p>
+                            <div class="card-meta">
+                                <strong>Purpose:</strong> Protects you against downside risk, blame-shifting, and
+                                changing stakeholder personnel.
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <span class="badge-tag">TACTICAL DEVIATION</span>
+                            <h3>Exploitative Play</h3>
+                            <p>Temporarily abandoning the GTO baseline to maximize leverage when a counterparty exhibits
+                                predictable behavioral flaws, emotional biases, or cognitive limitations.</p>
+                            <div class="card-meta">
+                                <strong>Purpose:</strong> Captures excess margin, speeds up approvals, or enforces
+                                immediate operational accountability.
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>Tactical Execution Guidelines</h3>
+                    <ol>
+                        <li><strong>GTO as Default:</strong> Never start in exploitative mode without empirical data.
+                            Start with standardized process, neutral documentation, and clear written agreements.</li>
+                        <li><strong>Detect Behavioral Biases:</strong> Observe where counterparties systematically
+                            fail—e.g., a manager who never reads detailed reports, a vendor that always pushes
+                            deliverables to Friday afternoon, or an executive who responds exclusively to emergency
+                            headcount threats.</li>
+                        <li><strong>Apply Exploitative Pivots:</strong>
+                            <ul>
+                                <li><em>If a client sponsor only reads bullet points:</em> Cease multi-page
+                                    architectural memos; deliver 3-bullet BLUF (Bottom Line Up Front) executive
+                                    summaries with dollar-quantified trade-offs.</li>
+                                <li><em>If a sub-contractor slips under flexible timelines:</em> Instantly drop flexible
+                                    management and enforce 24-hour micro-checkpoint governance with mandatory public git
+                                    commits.</li>
+                            </ul>
+                        </li>
+                        <li><strong>The Reversion Trigger:</strong> The moment the counterparty adjusts or fixes their
+                            inefficiency, immediately revert to the unassailable GTO baseline to prevent
+                            counter-exploitation.</li>
+                    </ol>
+                </section>
+
+                <!-- Section 2.4: Leveling Wars & Tilt Management -->
+                <section id="sec-2-4">
+                    <h2>2.4 Leveling Wars &amp; Corporate Tilt Management</h2>
+                    <p class="sub">Corporate politics involves recursive strategic thinking ($k$-level reasoning) and
+                        intense emotional pressure. Mastering both is necessary to prevent severe decision degradation.
+                    </p>
+
+                    <h3>Leveling Wars ($k$-Level Cognitive Hierarchy)</h3>
+                    <p>When anticipating moves in corporate negotiations or office politics, leaders operate at
+                        different cognitive levels:</p>
+
+                    <ul>
+                        <li><strong>Level 0 (Naive):</strong> Acts purely on immediate impulse or static routine. Zero
+                            strategic anticipation. ("I will build what I feel like building.")</li>
+                        <li><strong>Level 1 (Tactical):</strong> Anticipates Level 0 moves. ("The vendor will likely
+                            miss the deadline, so I will add a 1-week buffer.")</li>
+                        <li><strong>Level 2 (Strategic):</strong> Anticipates Level 1 moves. ("The client knows I added
+                            a 1-week buffer, so they will intentionally demand delivery 1 week earlier.")</li>
+                        <li><strong>Level 3 (Recursive):</strong> Over-calculates multi-step mind games. ("The client
+                            knows that I know they moved the deadline, so they are setting a trap...")</li>
+                    </ul>
+
+                    <div class="callout">
+                        <div class="callout-title">The Golden Rule of Leveling</div>
+                        <p><strong>Operate exactly at Level $k+1$ relative to your opponent.</strong> Playing Level 3
+                            strategy against a Level 0 stakeholder leads to hilarious over-complication, wasted effort,
+                            and tactical failure. Assess your counterparty's actual level before designing your
+                            response.</p>
+                    </div>
+
+                    <div class="callout callout-warning" id="tilt-protocol">
+                        <div class="callout-title">Corporate Tilt &amp; The 24-Hour Cooldown Protocol</div>
+                        <p><strong>Corporate Tilt</strong> is the sudden degradation of decision quality following a
+                            "bad beat"—such as a project cancellation, stolen credit, unexpected budget cut, or hostile
+                            board review. Under tilt, leaders make high-variance, emotionally driven mistakes (e.g.,
+                            angry Slack messages, sudden resignations, or hasty escalations).</p>
+
+                        <p style="margin-top:0.75rem; font-weight:600;">The Immutable 24-Hour Cooldown Protocol:</p>
+                        <ol style="margin-bottom:0;">
+                            <li><strong>Enforce Emotional Quarantine:</strong> Impose an absolute 24-hour blackout on
+                                outward communications regarding the event. No emails, no Slack messages, no phone
+                                calls.</li>
+                            <li><strong>Audit Process vs. Variance (Anti-Resulting):</strong> Decouple outcome from
+                                decision quality. Was the bad beat caused by a flawed execution process or statistical
+                                bad luck / macro shift?</li>
+                            <li><strong>Re-anchor to Expected Value ($EV$):</strong> Write down the top 3 tactical
+                                options that possess positive expected value ($+EV$) moving forward.</li>
+                            <li><strong>Execute Cold Re-engagement:</strong> Re-enter the discussion after 24 hours with
+                                factual, non-emotional options presented as executive trade-offs.</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <!-- Section 2.5: Practical Field Manual Case Studies -->
+                <section id="sec-2-5">
+                    <h2>2.5 Practical Deep Game Theory Field Manual</h2>
+                    <p class="sub">Real-world case breakdowns applying Bayesian updating, costly signaling, screening,
+                        and GTO baselines to corporate execution.</p>
+
+                    <div class="case-grid">
+                        <article class="case-card">
+                            <span class="badge-tag">Case 01 · Costly Signaling &amp; Screening</span>
+                            <h3>The RFP Vendor Selection Trap</h3>
+                            <div class="case-body">
+                                <strong>Scenario:</strong> Three consulting agencies submit proposals for an enterprise
+                                data transformation project. All three claim "100% cloud architecture mastery" and
+                                "guaranteed zero-downtime migration" in their RFP decks.<br><br>
+                                <strong>Naive Response:</strong> Select based on hourly rate or deck aesthetics, leading
+                                to massive scope creep and delayed delivery.<br><br>
+                                <strong>Executive Move (Screening via Penalty-Backed Contract):</strong> Offer a
+                                contract structured with a 15% performance bonus for hitting migration benchmarks ahead
+                                of schedule, matched by a mandatory 1.5% daily fee reduction for every day of delay past
+                                the target date. High-capability vendors accept immediately; low-capability pretenders
+                                withdraw or demand fixed-time-and-materials terms, instantly revealing their true
+                                internal capability.
+                            </div>
+                            <div class="case-strategy">
+                                <strong>Core Principle:</strong> Force counterparties to accept asymmetric downside risk
+                                to verify cheap talk claims.
+                            </div>
+                        </article>
+
+                        <article class="case-card">
+                            <span class="badge-tag">Case 02 · Bayesian Updating under Noise</span>
+                            <h3>The Unresponsive Stakeholder in M&amp;A Due Diligence</h3>
+                            <div class="case-body">
+                                <strong>Scenario:</strong> During due diligence for a technology acquisition, the target
+                                firm's VP of Engineering delays delivering technical debt audit reports by two
+                                weeks.<br><br>
+                                <strong>Naive Response:</strong> Assume routine corporate inefficiency and passively
+                                wait, or panic and accuse them of fraud.<br><br>
+                                <strong>Executive Move (Bayesian Evidence Audit):</strong> Assign a prior $P(\text{Hidden
+                                Defect}) = 0.30$. Model $P(\text{Delay} |\text{Defect}) = 0.90$ vs. $P(\text{Delay} |
+                               \text{Clean}) = 0.15$. The 14-day delay updates posterior probability of critical hidden
+                                architectural defects to over 78%. Reframe the negotiation immediately: tie 25% of
+                                purchase price payout into a 12-month escrow indemnity clause before signing.
+                            </div>
+                            <div class="case-strategy">
+                                <strong>Core Principle:</strong> Treat delays as diagnostic telemetry rather than
+                                administrative friction.
+                            </div>
+                        </article>
+
+                        <article class="case-card">
+                            <span class="badge-tag">Case 03 · Tilt Control &amp; Level 2 Re-Framing</span>
+                            <h3>The Flagship Project Cancellation</h3>
+                            <div class="case-body">
+                                <strong>Scenario:</strong> After 6 months of development, an executive sponsor cancels
+                                your platform migration project during a steering committee due to "quarterly budget
+                                re-alignments."<br><br>
+                                <strong>Naive Response (Tilt Execution):</strong> Arguing during the meeting, sending
+                                heated emails to leadership, or publicly questioning executive competence.<br><br>
+                                <strong>Executive Move (24-Hour Cooldown &amp; Modular Harvest):</strong> Enforce
+                                24-hour communication silence. Perform an EV audit: harvest modular components developed
+                                during the project (APIs, data pipelines, auth frameworks) and repackage them as
+                                standalone micro-utilities for two other active business units. Convert a project loss
+                                into a multi-team infrastructure win.
+                            </div>
+                            <div class="case-strategy">
+                                <strong>Core Principle:</strong> Extract reusable option value from cancelled
+                                initiatives without engaging in emotional friction.
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Section 2.6: Pre-Decision Audit Checklist -->
+                <section id="sec-2-6">
+                    <h2>2.6 Pre-Decision Deep Game Theory Audit Checklist</h2>
+                    <p class="sub">Run this diagnostic checklist prior to committing capital, making public
+                        announcements, or responding to high-stakes stakeholder moves:</p>
+
+                    <ul class="checklist" id="deepChecklist">
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>Audit Information Symmetry:</strong> Is any critical
+                                information hidden from you or your counterparty? What signal would reveal it?</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>Calculate Bayes' Factor for Observed Signals:</strong> Are
+                                you treating stakeholder delays or actions as random noise, or updating posterior
+                                probabilities mathematically?</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>Verify Signal Credibility:</strong> Is your
+                                proposal/promise supported by a costly signal that is expensive for a low-performer to
+                                fake?</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>Deploy Screening Menus:</strong> Are you giving
+                                counterparties self-selecting choices that force them to reveal their hidden risk
+                                tolerances?</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>Confirm GTO Baseline Defense:</strong> Do you have written
+                                documentation, neutral metrics, and clear SLAs to defend against political
+                                shifts?</span>
+                        </li>
+                        <li onclick="toggleCheck(this)">
+                            <span class="check-box" aria-hidden="true">✓</span>
+                            <span class="check-text"><strong>Check Cooldown Status:</strong> Are you acting under
+                                emotional tilt? Has a 24-hour quarantine been observed post-bad-beat?</span>
+                        </li>
+                    </ul>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="wrap">
+            <p>Strategic Leadership &amp; Executive Playbook © 2026. Self-Contained Multi-Page Web Application.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // 1. Interactive Bayesian Calculator Logic
+        const bayesSliders = {
+            prior: document.getElementById('priorSlider'),
+            likelihood: document.getElementById('likelihoodSlider'),
+            falseAlarm: document.getElementById('falseAlarmSlider')
+        };
+
+        const bayesVals = {
+            prior: document.getElementById('priorVal'),
+            likelihood: document.getElementById('likelihoodVal'),
+            falseAlarm: document.getElementById('falseAlarmVal')
+        };
+
+        const bayesBadge = document.getElementById('bayesBadge');
+        const bayesPosterior = document.getElementById('bayesPosterior');
+        const bayesSummary = document.getElementById('bayesSummary');
+        const bayesMarginal = document.getElementById('bayesMarginal');
+        const bayesFactor = document.getElementById('bayesFactor');
+        const bayesAction = document.getElementById('bayesAction');
+
+        function updateBayes() {
+            const P_A = parseFloat(bayesSliders.prior.value);
+            const P_B_given_A = parseFloat(bayesSliders.likelihood.value);
+            const P_B_given_notA = parseFloat(bayesSliders.falseAlarm.value);
+
+            bayesVals.prior.textContent = P_A.toFixed(2);
+            bayesVals.likelihood.textContent = P_B_given_A.toFixed(2);
+            bayesVals.falseAlarm.textContent = P_B_given_notA.toFixed(2);
+
+            const P_notA = 1 - P_A;
+            const P_B = (P_B_given_A * P_A) + (P_B_given_notA * P_notA);
+            const P_A_given_B = (P_B_given_A * P_A) / P_B;
+            const factor = P_B_given_A / P_B_given_notA;
+
+            const posteriorPct = (P_A_given_B * 100).toFixed(1) + '%';
+            bayesPosterior.textContent = posteriorPct;
+            bayesMarginal.textContent = P_B.toFixed(4);
+            bayesFactor.textContent = factor.toFixed(2) + 'x';
+
+            if (P_A_given_B >= 0.70) {
+                bayesBadge.textContent = 'HIGH CONFIDENCE POSTERIOR';
+                bayesBadge.style.color = '#2D6A4F';
+                bayesSummary.textContent = 'The observed signal strongly validates Hypothesis A. Risk of false alarm is low.';
+                bayesAction.textContent = 'Pivot strategic posture immediately. Execute high-confidence counter-move or strategic reframing.';
+            } else if (P_A_given_B >= 0.40) {
+                bayesBadge.textContent = 'MODERATE CONFIDENCE';
+                bayesBadge.style.color = '#C98A1C';
+                bayesSummary.textContent = 'Belief in Hypothesis A has increased, but significant signal noise remains.';
+                bayesAction.textContent = 'Deploy a screening mechanism or request secondary diagnostic data before committing heavy capital.';
+            } else {
+                bayesBadge.textContent = 'LOW CONFIDENCE / NOISE';
+                bayesBadge.style.color = '#5C5B57';
+                bayesSummary.textContent = 'The observed signal is dominated by noise or high false alarm rate. Minimal belief shift.';
+                bayesAction.textContent = 'Maintain GTO baseline posture. Do not overreact to noisy external signals.';
+            }
+        }
+
+        Object.values(bayesSliders).forEach(slider => {
+            slider.addEventListener('input', updateBayes);
+        });
+        updateBayes();
+
+        // 2. Interactive Checklist Toggle
+        function toggleCheck(el) {
+            el.classList.toggle('checked');
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>00–08 · Strategic Leadership &amp; Executive Playbook | Master System</title>
+
+    <script>
+        document.documentElement.className = 'js';
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- KaTeX for Fast & Reliable Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
+    <style>
+        :root {
+            --bg-primary: #FAF9F6;
+            --bg-surface: #F1EFEA;
+            --border-subtle: #DFDDD6;
+            --text-muted: #5C5B57;
+            --text-primary: #1F1E1C;
+            --accent-primary: #121110;
+        }
+
+        /* Base Reset & Academic Layout */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Typography Hierarchy */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Newsreader', 'Georgia', serif;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+        }
+
+        h1 {
+            font-size: clamp(2.25rem, 5vw, 3.5rem);
+            margin-bottom: 1.25rem;
+        }
+
+        h2 {
+            font-size: clamp(1.6rem, 3.5vw, 2.35rem);
+            margin-top: 3.5rem;
+            margin-bottom: 1.25rem;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 2rem;
+            scroll-margin-top: 5rem;
+        }
+
+        h2:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        h3 {
+            font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+            margin-top: 2rem;
+            margin-bottom: 0.85rem;
+            scroll-margin-top: 5rem;
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            color: var(--text-primary);
+        }
+
+        p.sub,
+        p.lead {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 52rem;
+            line-height: 1.7;
+        }
+
+        p.act {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Text Links & Interactive States */
+        a {
+            color: var(--text-primary);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border-subtle);
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        a:hover {
+            border-bottom-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Container & Layout */
+        .wrap {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 4.5rem 0;
+            border-bottom: 1px dashed var(--border-subtle);
+            position: relative;
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        section.alt {
+            background-color: var(--bg-surface);
+        }
+
+        /* Header Navigation */
+        header.nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1.1rem 0;
+        }
+
+        header.nav .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        a.brand {
+            font-family: 'Newsreader', 'Georgia', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: none;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.1rem;
+            height: 2.1rem;
+            background-color: var(--accent-primary);
+            color: var(--bg-primary);
+            font-family: 'Newsreader', serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border-radius: 2px;
+        }
+
+        ul.menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+        ul.menu li {
+            position: relative;
+        }
+
+        ul.menu a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            border-bottom: none;
+        }
+
+        ul.menu a:hover,
+        ul.menu a.active {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        ul.menu button {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0;
+        }
+
+        ul.menu button:hover {
+            color: var(--accent-primary);
+        }
+
+        .drop {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 0.75rem 0;
+            min-width: 260px;
+            box-shadow: none;
+            z-index: 10;
+        }
+
+        li:hover .drop,
+        li:focus-within .drop {
+            display: block;
+        }
+
+        .drop a {
+            display: block;
+            padding: 0.5rem 1.25rem;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            border-bottom: none;
+        }
+
+        .drop a:hover {
+            background-color: var(--bg-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Buttons & Call To Action */
+        .btn,
+        a.cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.7rem 1.4rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 2px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn.pri,
+        a.cta {
+            background-color: var(--accent-primary);
+            color: var(--bg-primary);
+            border: 1px solid var(--accent-primary);
+        }
+
+        .btn.pri:hover,
+        a.cta:hover {
+            background-color: var(--bg-surface);
+            color: var(--accent-primary);
+            border: 1px solid var(--accent-primary);
+        }
+
+        .btn.sec {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .btn.sec:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Hero Section Styling */
+        .hero {
+            padding: 5rem 0 4.5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-split {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        @media (max-width: 880px) {
+            .hero-split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .badge-tag {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 0.25rem 0.65rem;
+            display: inline-block;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            font-weight: 400;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-doodle-squiggle {
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            overflow: visible;
+        }
+
+        /* Academic Vector Doodles & Dynamic Keyframe Animations */
+        @keyframes dashFlow {
+            to {
+                stroke-dashoffset: -20;
+            }
+        }
+
+        @keyframes nodePulse {
+            0%, 100% {
+                transform: scale(1);
+                stroke-width: 2;
+            }
+            50% {
+                transform: scale(1.28);
+                stroke-width: 2.6;
+            }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-8px) rotate(1.5deg);
+            }
+        }
+
+        .svg-flow-line {
+            stroke-dasharray: 6 4;
+            animation: dashFlow 2.2s linear infinite;
+        }
+
+        .svg-node-pulse {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: nodePulse 2s ease-in-out infinite;
+        }
+
+        .doodle-float {
+            animation: floatSlow 7s ease-in-out infinite;
+        }
+
+        /* Hero Doodle Card Canvas */
+        .hero-doodle-canvas {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .doodle-caption {
+            margin-top: 0.85rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.02em;
+            text-align: center;
+        }
+
+        .chip-stack {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+            justify-content: center;
+        }
+
+        .chip {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            padding: 0.35rem 0.75rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Act II: Landscape Chapter Grid */
+        .landscape-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-top: 2rem;
+        }
+
+        .chapter-card-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            border-bottom: none;
+        }
+
+        .chapter-card-landscape {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--accent-primary);
+            padding: 1.5rem 1.85rem;
+            display: grid;
+            grid-template-columns: 240px 1fr 140px;
+            gap: 1.75rem;
+            align-items: center;
+            transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+        }
+
+        .chapter-card-landscape:hover {
+            border-color: var(--accent-primary);
+            transform: translateX(6px);
+            background-color: var(--bg-primary);
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .chapter-icon-box {
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .card-num {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .card-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .card-body-text {
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        .card-action {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            gap: 0.4rem;
+        }
+
+        .card-action .arrow {
+            font-size: 1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .chapter-card-landscape:hover .card-action .arrow {
+            transform: translateX(4px);
+        }
+
+        @media (max-width: 900px) {
+            .chapter-card-landscape {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                padding: 1.25rem;
+            }
+            .card-action {
+                justify-content: flex-start;
+            }
+        }
+
+        /* Act III: Horizontal Scroll Principles Gallery */
+        section.leverage-story {
+            padding: 4.5rem 0;
+            background-color: var(--bg-primary);
+        }
+
+        .scroll-header-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .scroll-hint {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .horizontal-scroll-container {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 1.5rem;
+            margin: 0 -2rem;
+            padding-left: 2rem;
+            padding-right: 2rem;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-subtle) transparent;
+        }
+
+        .horizontal-scroll-container::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .horizontal-scroll-container::-webkit-scrollbar-track {
+            background: var(--bg-surface);
+        }
+
+        .horizontal-scroll-container::-webkit-scrollbar-thumb {
+            background-color: var(--border-subtle);
+            border-radius: 3px;
+        }
+
+        .story-card {
+            flex: 0 0 400px;
+            scroll-snap-align: start;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-top: 3px solid var(--accent-primary);
+            padding: 1.85rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 460px;
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .story-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-4px);
+        }
+
+        .story-card .card-svg {
+            height: 130px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            padding: 1rem;
+        }
+
+        .story-card .card-tag {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .story-card h3 {
+            font-size: 1.35rem;
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .story-card p {
+            font-size: 0.92rem;
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .story-card .story-takeaway {
+            margin-top: 1.25rem;
+            padding-top: 0.85rem;
+            border-top: 1px dashed var(--border-subtle);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 600px) {
+            .story-card {
+                flex: 0 0 85vw;
+                min-height: 440px;
+            }
+        }
+
+        /* Act IV: Embedded Executive Video Lectures */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.75rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .video-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--accent-primary);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .video-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .video-card-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            background-color: var(--accent-primary);
+            border: 1px solid var(--border-subtle);
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-takeaway {
+            font-size: 0.88rem;
+            color: var(--text-primary);
+            line-height: 1.55;
+            padding-top: 0.65rem;
+            border-top: 1px dashed var(--border-subtle);
+        }
+
+        /* Act V: Library & Amazon Book Previews Section */
+        .shelf-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .book-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-top: 3px solid var(--accent-primary);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .book-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-3px);
+        }
+
+        .book-cover-art {
+            height: 110px;
+            width: 100%;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+        }
+
+        .book-card h4 {
+            font-family: 'Newsreader', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: var(--text-primary);
+        }
+
+        .book-card p.author {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .book-card p.desc {
+            font-size: 0.88rem;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+            line-height: 1.5;
+        }
+
+        .book-card a.link {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-subtle);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            width: fit-content;
+        }
+
+        .book-card a.link:hover {
+            border-bottom-color: var(--accent-primary);
+        }
+
+        /* Formula Box & Callout Styling */
+        .formula-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-primary);
+            padding: 1.5rem 1.75rem;
+            margin: 1.75rem 0;
+        }
+
+        .formula-label {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 0.65rem;
+        }
+
+        /* Pre-Flight Checklist Styling */
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+            margin: 1.5rem 0;
+        }
+
+        .checklist li {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 0.9rem 1.15rem;
+            margin-bottom: 0.65rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .checklist li:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .checklist li.checked {
+            background-color: var(--bg-primary);
+        }
+
+        .checklist li.checked .check-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .check-box {
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid var(--text-muted);
+            border-radius: 2px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: transparent;
+        }
+
+        .checklist li.checked .check-box {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        /* Beautiful Mermaid Diagram Container */
+        .bm-diagram {
+            width: 100%;
+            overflow-x: auto;
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+            padding: 1.75rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .bm-diagram svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        footer {
+            padding: 3.5rem 0;
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 4rem;
+        }
+    </style>
+
+    <!-- Beautiful Mermaid Import Script -->
+    <script type="module">
+        import { renderMermaid, THEMES } from 'https://esm.sh/beautiful-mermaid';
+
+        async function renderAllBeautifulMermaid() {
+            const blocks = document.querySelectorAll('pre.mermaid');
+            for (const block of blocks) {
+                const rawCode = block.textContent.trim();
+                const theme = THEMES['github-light'];
+
+                try {
+                    const svg = await renderMermaid(rawCode, {
+                        ...theme,
+                        font: 'Inter, system-ui, -apple-system, sans-serif',
+                        line: '#5C5B57',
+                        nodeSpacing: 38,
+                        layerSpacing: 58,
+                        padding: 24,
+                        transparent: true
+                    });
+
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'bm-diagram';
+                    wrapper.innerHTML = svg;
+                    block.replaceWith(wrapper);
+                } catch (err) {
+                    console.error('beautiful-mermaid render failed:', err);
+                }
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', renderAllBeautifulMermaid);
+        } else {
+            renderAllBeautifulMermaid();
+        }
+    </script>
+</head>
+
+<body id="top">
+    <!-- Header Navigation -->
+    <header class="nav">
+        <div class="wrap">
+            <a class="brand" href="index.html"><span class="logo">E</span>Executive Playbook</a>
+            <ul class="menu">
+                <li><a href="#act1">The Inflection</a></li>
+                <li><button type="button" aria-haspopup="true">Chapters ▾</button>
+                    <div class="drop">
+                        <a href="game-diagnostics.html">00 · Game Diagnostics</a>
+                        <a href="mental-model-matrix.html">01 · Mental Model Matrix</a>
+                        <a href="deep-game-theory.html">02 · Deep Game Theory</a>
+                        <a href="rts-consulting.html">03 · RTS &amp; 4X Strategy</a>
+                        <a href="management-playbooks.html">04 · Management Playbooks A–T</a>
+                        <a href="executive-comms.html">05–06 · Executive Comms</a>
+                        <a href="execution-engine.html">07–08 · Execution Engine</a>
+                    </div>
+                </li>
+                <li><a href="#act3">Strategic Leverage</a></li>
+                <li><a href="#lectures">Lectures</a></li>
+                <li><a href="#shelf-section">Library</a></li>
+                <li><a class="cta" href="#act2">Explore Playbook</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="wrap">
+                <div class="hero-split">
+                    <div class="hero-text">
+                        <span class="badge-tag">Leadership Inflection · Strategy &amp; Operating System</span>
+                        <h1>Your career just changed <em>games<svg class="hero-doodle-squiggle" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 12 Q 25 2, 50 12 T 98 12" stroke="#121110" stroke-width="2.5" fill="none"/></svg>.</em></h1>
+                        <p class="lead">Mental models from chess, poker, real-time strategy, and corporate finance—turned into a practical operating system for leading teams, managing stakeholders, and winning budgets.</p>
+                        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
+                            <a class="btn pri" href="#act1">Start the Story →</a>
+                            <a class="btn sec" href="#act2">Explore Chapters</a>
+                        </div>
+                    </div>
+
+                    <!-- Hero Animated SVG Doodle Topology -->
+                    <div class="hero-doodle-canvas">
+                        <svg width="260" height="190" viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Strategic Game Topology">
+                            <!-- Background grid lines -->
+                            <line x1="20" y1="35" x2="240" y2="35" stroke="#DFDDD6" stroke-width="1" stroke-dasharray="2 2"></line>
+                            <line x1="20" y1="95" x2="240" y2="95" stroke="#DFDDD6" stroke-width="1" stroke-dasharray="2 2"></line>
+                            <line x1="20" y1="155" x2="240" y2="155" stroke="#DFDDD6" stroke-width="1" stroke-dasharray="2 2"></line>
+
+                            <!-- Central Engine Core Node -->
+                            <circle cx="130" cy="95" r="20" fill="#F1EFEA" stroke="#1F1E1C" stroke-width="2"></circle>
+                            <text x="117" y="99" font-family="Fira Code, monospace" font-size="9.5" fill="#1F1E1C" font-weight="700">LEADER</text>
+
+                            <!-- Strategic Outer Nodes -->
+                            <circle cx="45" cy="45" r="11" fill="#FAF9F6" stroke="#2D6A4F" stroke-width="2"></circle>
+                            <text x="32" y="28" font-family="Fira Code, monospace" font-size="7.5" fill="#2D6A4F" font-weight="600">Strategy</text>
+
+                            <circle cx="215" cy="45" r="11" fill="#FAF9F6" stroke="#1F1E1C" stroke-width="2"></circle>
+                            <text x="202" y="28" font-family="Fira Code, monospace" font-size="7.5" fill="#1F1E1C" font-weight="600">Leverage</text>
+
+                            <circle cx="215" cy="145" r="11" fill="#FAF9F6" stroke="#B84A27" stroke-width="2"></circle>
+                            <text x="200" y="165" font-family="Fira Code, monospace" font-size="7.5" fill="#B84A27" font-weight="600">Governance</text>
+
+                            <circle cx="45" cy="145" r="11" fill="#FAF9F6" stroke="#1F1E1C" stroke-width="2"></circle>
+                            <text x="35" y="165" font-family="Fira Code, monospace" font-size="7.5" fill="#5C5B57" font-weight="600">Execution</text>
+
+                            <!-- Flow Pathways -->
+                            <path d="M54 53 L112 82" stroke="#2D6A4F" stroke-width="1.8" class="svg-flow-line"></path>
+                            <path d="M148 82 L206 53" stroke="#1F1E1C" stroke-width="1.8"></path>
+                            <path d="M206 137 L148 108" stroke="#B84A27" stroke-width="1.8" class="svg-flow-line"></path>
+                            <path d="M112 108 L54 137" stroke="#5C5B57" stroke-width="1.8"></path>
+
+                            <circle cx="130" cy="95" r="6" fill="#FAF9F6" stroke="#2D6A4F" stroke-width="2" class="svg-node-pulse"></circle>
+                        </svg>
+                        <div class="doodle-caption">Fig 00.1 — Executive Systems Topology &amp; Leverage Matrix</div>
+                        <div class="chip-stack">
+                            <span class="chip">+EV Bets</span>
+                            <span class="chip">Payback &lt; 9 mo</span>
+                            <span class="chip">BLUF Comms</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Act I: The Phase Shift -->
+        <section id="act1" class="alt">
+            <div class="wrap">
+                <p class="act">Act I · The Phase Shift</p>
+                <h2>At the leadership inflection point, the work stops being the work.</h2>
+                <p class="sub">Every career hits a structural inflection point. The habits that earn early promotions—speed, individual output, and deep technical mastery—stop being enough. To advance into senior leadership, you must shift from <strong>direct technical execution</strong> to <strong>systems architecture, strategic influence, stakeholder governance, and team leverage</strong>.</p>
+
+                <div class="formula-box">
+                    <div class="formula-label">The Executive Career Leverage Formula</div>
+                    $$\text{Career Leverage} = \frac{\text{System Capacity} \times \text{Team Scale}}{\text{Personal Direct HoursSpent}} \quad (\text{Target } \rightarrow \infty)$$
+                    <p style="margin-bottom:0; font-size:0.88rem; color:var(--text-muted);">In Stage 1, your value scales linearly with personal hours. In Stage 2, your value scales exponentially through the systems you design and the incentives you align.</p>
+                </div>
+
+                <!-- Structured Stage Shift Table -->
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Operational Dimension</th>
+                                <th>Stage 1: Individual Contributor</th>
+                                <th>Stage 2: Systems Architect &amp; Leader</th>
+                                <th>Governing Framework</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Primary Output</strong></td>
+                               <td>Direct task execution &amp; code/slide delivery</td>
+                                <td>System capacity, team leverage &amp; governance</td>
+                                <td>High Output Management</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Decision Focus</strong></td>
+                                <td>Deterministic technical accuracy</td>
+                                <td>Probabilistic expected value (+EV under uncertainty)</td>
+                                <td>Poker Math &amp; Game Theory</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Time Horizon</strong></td>
+                                <td>Daily sprints &amp; weekly task tickets</td>
+                                <td>Quarterly OKRs &amp; 3-year strategic positioning</td>
+                                <td>RTS Macro &amp; 7 Powers</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Communication</strong></td>
+                                <td>Comprehensive technical detail</td>
+                                <td>Bottom-Line-Up-Front (BLUF) &amp; Frame Control</td>
+                                <td>Pyramid Principle</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Act II: The Core Playbook Chapters -->
+        <section id="act2">
+            <div class="wrap">
+                <p class="act">Act II · The Core Playbook Chapters</p>
+                <h2>Explore the Master Playbook</h2>
+                <p class="sub">Click any chapter card directly to open its complete diagnostic framework, mathematical models, and step-by-step executive guide.</p>
+
+                <div class="landscape-grid">
+                    <!-- Chapter 00 -->
+                    <a href="game-diagnostics.html" class="chapter-card-link">
+                        <article class="chapter-card-landscape">
+                            <div class="card-meta">
+                                <div class="chapter-icon-box">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1E1C" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                                </div>
+                                <div>
+                                    <span class="card-num">Chapter 00</span>
+                                    <h3 class="card-title">Game Diagnostics</h3>
+                                </div>
+                            </div>
+                            <div class="card-body-text">
+                                Diagnose what game your organization is actually playing—Chess, Poker, RTS, or Bureaucratic Defense—and align your strategy to win.
+                            </div>
+                            <div class="card-action">
+                                Open Chapter <span class="arrow">→</span>
+                            </div>
+                        </article>
+                    </a>
+
+                    <!-- Chapter 01 -->
+                    <a href="mental-model-matrix.html" class="chapter-card-link">
+                        <article class="chapter-card-landscape">
+                            <div class="card-meta">
+                                <div class="chapter-icon-box">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1E1C" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                                </div>
+                                <div>
+                                    <span class="card-num">Chapter 01</span>
+                                    <h3 class="card-title">Mental Model Matrix</h3>
+                                </div>
+                            </div>
+                            <div class="card-body-text">
+                                Synthesize core frameworks from economics, behavioral psychology, and military strategy into a rapid decision matrix.
+                            </div>
+                            <div class="card-action">
+                                Open Chapter <span class="arrow">→</span>
+                            </div>
+                        </article>
+                    </a>
+
+                    <!-- Chapter 02 -->
+                    <a href="deep-game-theory.html" class="chapter-card-link">
+                        <article class="chapter-card-landscape">
+                            <div class="card-meta">
+                                <div class="chapter-icon-box">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1E1C" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                                </div>
+                                <div>
+                                    <span class="card-num">Chapter 02</span>
+                                    <h3 class="card-title">Deep Game Theory</h3>
+                                </div>
+                            </div>
+                            <div class="card-body-text">
+                                Nash equilibria, focal points, signaling, and incentive design applied directly to corporate governance and team dynamics.
+                            </div>
+                            <div class="card-action">
+                                Open Chapter <span class="arrow">→</span>
+                            </div>
+                        </article>
+                    </a>
+
+                    <!-- Chapter 03 -->
+                    <a href="rts-consulting.html" class="chapter-card-link">
+                        <article class="chapter-card-landscape">
+                            <div class="card-meta">
+                                <div class="chapter-icon-box">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1E1C" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                                </div>
+                                <div>
+                                    <span class="card-num">Chapter 03</span>
+                                    <h3 class="card-title">RTS &amp; 4X Strategy</h3>
+                                </div>
+                            </div>
+                            <div class="card-body-text">
+                                Real-time strategy macro-mechanics: tech trees, fog of war, supply bottlenecks, and rapid resource allocation in high-growth environments.
+                            </div>
+                            <div class="card-action">
+                                Open Chapter <span class="arrow">→</span>
+                            </div>
+                        </article>
+                    </a>
+
+                    <!-- Chapter 04 -->
+                    <a href="management-playbooks.html" class="chapter-card-link">
+                        <article class="chapter-card-landscape">
+                            <div class="card-meta">
+                                <div class="chapter-icon-box">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1E1C" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                                </div>
+                                <div>
+                                    <span class="card-num">Chapter 04</span>
+                                    <h3 class="card-title">Management Playbooks A–T</h3>
+                                </div>
+                            </div>
+                            <div class="card-body-text">
+                                Field-tested situational playbooks for stakeholder alignment, crisis response, cross-functional friction, and team alignment.
+                            </div>
+                            <div class="card-action">
+                                Open Chapter <span class="arrow">→</span>
+                            </div>
+                        </article>
+                    </a>
+
+                    <!-- Chapter 05-06 -->
+                    <a href="executive-comms.html" class="chapter-card-link">
+                        <article class="chapter-card-landscape">
+                            <div class="card-meta">
+                                <div class="chapter-icon-box">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1E1C" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                </div>
+                                <div>
+                                    <span class="card-num">Chapters 05–06</span>
+                                    <h3 class="card-title">Executive Comms &amp; Framing</h3>
+                                </div>
+                            </div>
+                            <div class="card-body-text">
+                                Executive narrative control, BLUF communication, boardroom presentation mechanics, and strategic stakeholder management.
+                            </div>
+                            <div class="card-action">
+                                Open Chapter <span class="arrow">→</span>
+                            </div>
+                        </article>
+                    </a>
+
+                    <!-- Chapter 07-08 -->
+                    <a href="execution-engine.html" class="chapter-card-link">
+                        <article class="chapter-card-landscape">
+                            <div class="card-meta">
+                                <div class="chapter-icon-box">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1E1C" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                                </div>
+                                <div>
+                                    <span class="card-num">Chapters 07–08</span>
+                                    <h3 class="card-title">Execution Engine &amp; Operations</h3>
+                                </div>
+                            </div>
+                            <div class="card-body-text">
+                                Building scalable operating cadences, 20 business frameworks, single-owner RACI, PERT/CPM schedules, and FMEA risk mitigation.
+                            </div>
+                            <div class="card-action">
+                                Open Chapter <span class="arrow">→</span>
+                            </div>
+                        </article>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Act III: Strategic Leverage & Mental Models Gallery -->
+        <section id="act3" class="leverage-story">
+            <div class="wrap">
+                <div class="scroll-header-wrap">
+                    <div>
+                        <p class="act">Act III · Strategic Leverage</p>
+                        <h2>Why Strategic Leadership Matters</h2>
+                        <p class="sub">How mastering mental models unlocks exponential career velocity and turns uncertainty into decisive structural advantage.</p>
+                    </div>
+                    <div class="scroll-hint">
+                        <span>Swipe Horizontal</span> <span style="font-size: 1.1rem;">→</span>
+                    </div>
+                </div>
+
+                <!-- Apple-style Horizontal Scroll Gallery -->
+                <div class="horizontal-scroll-container">
+                    <!-- Card 1 -->
+                    <article class="story-card">
+                        <div>
+                            <div class="card-svg">
+                                <svg width="180" height="90" viewBox="0 0 180 90" fill="none">
+                                    <path d="M10 75 L60 75 L110 50 L170 15" stroke="#121110" stroke-width="2.2" fill="none"/>
+                                    <path d="M10 75 L170 75" stroke="#DFDDD6" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
+                                    <circle cx="110" cy="50" r="5" fill="#121110"/>
+                                    <circle cx="170" cy="15" r="5" fill="#2D6A4F"/>
+                                </svg>
+                            </div>
+                            <span class="card-tag">Principle 01 · Asymmetric Output</span>
+                            <h3>The Asymmetry of Systems</h3>
+                            <p>Linear effort caps your output at your own working hours. Systems design creates leverage where a single strategic decision alters the yield of entire teams for quarters to come.</p>
+                        </div>
+                        <div class="story-takeaway">
+                            Impact: Shift from 60-hour execution to 10x organizational leverage.
+                        </div>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article class="story-card">
+                        <div>
+                            <div class="card-svg">
+                                <svg width="180" height="90" viewBox="0 0 180 90" fill="none">
+                                    <rect x="20" y="20" width="60" height="50" stroke="#5C5B57" stroke-width="1.5" fill="#FAF9F6"/>
+                                    <rect x="100" y="20" width="60" height="50" stroke="#121110" stroke-width="1.5" fill="#F1EFEA"/>
+                                    <path d="M80 45 L100 45" stroke="#121110" stroke-width="2"/>
+                                    <polygon points="98,41 105,45 98,49" fill="#121110"/>
+                                </svg>
+                            </div>
+                            <span class="card-tag">Principle 02 · Frame Control</span>
+                            <h3>Frame Control in Boardrooms</h3>
+                            <p>Technical merit alone rarely wins budget or approval. The leader who defines the financial and risk frame dictates the evaluation criteria before the discussion even begins.</p>
+                        </div>
+                        <div class="story-takeaway">
+                            Impact: Transform organizational inertia into rapid executive sign-off.
+                        </div>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="story-card">
+                        <div>
+                            <div class="card-svg">
+                                <svg width="180" height="90" viewBox="0 0 180 90" fill="none">
+                                    <circle cx="50" cy="45" r="30" stroke="#DFDDD6" stroke-width="1.5"/>
+                                    <circle cx="130" cy="45" r="30" stroke="#121110" stroke-width="1.5"/>
+                                    <path d="M50 15 Q 90 45, 130 15" stroke="#5C5B57" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+                                    <circle cx="90" cy="45" r="5" fill="#121110"/>
+                                </svg>
+                            </div>
+                            <span class="card-tag">Principle 03 · Poker Probabilities</span>
+                            <h3>Navigating High-Stakes Uncertainty</h3>
+                            <p>Great decisions under incomplete information focus on Expected Value (+EV) and risk truncation rather than emotional outcome bias. Distinguish bad luck from bad strategy.</p>
+                        </div>
+                        <div class="story-takeaway">
+                            Impact: Make calm, mathematically sound bets under intense ambiguity.
+                        </div>
+                    </article>
+
+                    <!-- Card 4 -->
+                    <article class="story-card">
+                        <div>
+                            <div class="card-svg">
+                                <svg width="180" height="90" viewBox="0 0 180 90" fill="none">
+                                    <rect x="20" y="15" width="40" height="60" stroke="#5C5B57" stroke-width="1" fill="#FAF9F6"/>
+                                    <rect x="70" y="35" width="40" height="40" stroke="#5C5B57" stroke-width="1" fill="#FAF9F6"/>
+                                    <rect x="120" y="50" width="40" height="25" stroke="#121110" stroke-width="1.5" fill="#F1EFEA"/>
+                                    <line x1="10" y1="75" x2="170" y2="75" stroke="#121110" stroke-width="1.5"/>
+                                </svg>
+                            </div>
+                            <span class="card-tag">Principle 04 · RTS Macro Strategy</span>
+                            <h3>Protecting Strategic Bandwidth</h3>
+                            <p>In Real-Time Strategy games, micro-managing individual units loses the war. Executive success requires protecting your cognitive focus for high-leverage macro allocation.</p>
+                        </div>
+                        <div class="story-takeaway">
+                            Impact: Eliminate operational burnout by mastering structural delegation.
+                        </div>
+                    </article>
+
+                    <!-- Card 5 -->
+                    <article class="story-card">
+                        <div>
+                            <div class="card-svg">
+                                <svg width="180" height="90" viewBox="0 0 180 90" fill="none">
+                                    <circle cx="40" cy="45" r="12" stroke="#121110" stroke-width="1.5" fill="#FAF9F6"/>
+                                    <circle cx="90" cy="45" r="12" stroke="#121110" stroke-width="1.5" fill="#F1EFEA"/>
+                                    <circle cx="140" cy="45" r="12" fill="#121110"/>
+                                    <line x1="52" y1="45" x2="78" y2="45" stroke="#5C5B57" stroke-width="1.5"/>
+                                    <line x1="102" y1="45" x2="128" y2="45" stroke="#121110" stroke-width="1.5"/>
+                                </svg>
+                            </div>
+                            <span class="card-tag">Principle 05 · Positional Advantage</span>
+                            <h3>Chess &amp; Strategic Positioning</h3>
+                            <p>Tactics are what you do when there is something to do. Strategy is knowing what to do when there is nothing to do. Build unassailable positions so opportunities default to you.</p>
+                        </div>
+                        <div class="story-takeaway">
+                            Impact: Compound long-term influence without constant political friction.
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Act IV: Embedded Executive Video Lectures -->
+        <section id="lectures" class="alt">
+            <div class="wrap">
+                <p class="act">Act IV · Executive Media &amp; Video Lectures</p>
+                <h2>Master Lectures on Strategy &amp; Decision Making</h2>
+                <p class="sub">Curated keynote lectures and masterclasses from world-renowned strategic thinkers and executives.</p>
+
+                <div class="video-grid">
+                    <!-- Lecture 1 -->
+                    <div class="video-card">
+                        <div class="video-card-header">
+                            <div>
+                                <span class="badge-tag">Hamilton Helmer · 7 Powers</span>
+                                <h3 class="video-card-title">Foundations of Structural Business Strategy</h3>
+                            </div>
+                        </div>
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/g2JmP3x5v4s" title="Hamilton Helmer 7 Powers Strategy Lecture" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-takeaway">
+                            <strong>Key Concept:</strong> How Scale Economies, Network Effects, Counter-Positioning, Switching Costs, Cornered Resources, Process Power, and Branding create unassailable economic moats.
+                        </div>
+                    </div>
+
+                    <!-- Lecture 2 -->
+                    <div class="video-card">
+                        <div class="video-card-header">
+                            <div>
+                                <span class="badge-tag">Richard Rumelt · Strategy Kernel</span>
+                                <h3 class="video-card-title">Good Strategy vs. Bad Strategy</h3>
+                            </div>
+                        </div>
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/UxrCzLMOwuE" title="Richard Rumelt Good Strategy Bad Strategy Lecture" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-takeaway">
+                            <strong>Key Concept:</strong> Cutting through corporate jargon to isolate the 3-part Strategy Kernel: Diagnosis, Guiding Policy, and Coherent Focused Action.
+                        </div>
+                    </div>
+
+                    <!-- Lecture 3 -->
+                    <div class="video-card">
+                        <div class="video-card-header">
+                            <div>
+                                <span class="badge-tag">Annie Duke · Decision Science</span>
+                                <h3 class="video-card-title">Thinking in Bets &amp; Truncating Risk</h3>
+                            </div>
+                        </div>
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/5O18S6S_Pmg" title="Annie Duke Thinking in Bets Masterclass" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-takeaway">
+                            <strong>Key Concept:</strong> Disentangling decision quality from outcome luck, managing high-stakes probability, and preventing outcome bias in executive reviews.
+                        </div>
+                    </div>
+
+                    <!-- Lecture 4 -->
+                    <div class="video-card">
+                        <div class="video-card-header">
+                            <div>
+                                <span class="badge-tag">Michael Porter · Competitive Strategy</span>
+                                <h3 class="video-card-title">The Five Competitive Forces</h3>
+                            </div>
+                        </div>
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/mYF2_FBCvXw" title="Michael Porter Competitive Strategy Lecture" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-takeaway">
+                            <strong>Key Concept:</strong> Structural analysis of industry profitability: Supplier Power, Buyer Power, Threat of Substitutes, Threat of New Entrants, and Industry Rivalry.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Act V: Library & Amazon Book Previews -->
+        <section id="shelf-section">
+            <div class="wrap">
+                <p class="act">Act V · Executive Library &amp; Book Previews</p>
+                <h2>Essential Reading for Strategic Leaders</h2>
+                <p class="sub">Foundational texts in strategic theory, competitive dynamics, managerial leverage, and decision science.</p>
+
+                <div class="shelf-grid">
+                    <!-- Book 1 -->
+                    <div class="book-card">
+                        <div class="book-cover-art">
+                            <svg width="60" height="75" viewBox="0 0 60 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="5" y="5" width="50" height="65" rx="2" fill="#FAF9F6" stroke="#1F1E1C" stroke-width="1.5"/>
+                                <line x1="12" y1="20" x2="48" y2="20" stroke="#1F1E1C" stroke-width="2"/>
+                                <line x1="12" y1="28" x2="38" y2="28" stroke="#5C5B57" stroke-width="1.5"/>
+                                <circle cx="30" cy="48" r="10" stroke="#2D6A4F" stroke-width="1.5" fill="none"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Thinking in Bets</h4>
+                            <p class="author">Annie Duke</p>
+                            <p class="desc">Making smarter decisions under incomplete information when outcome variance is high.</p>
+                        </div>
+                        <a class="link" href="https://www.amazon.com/s?k=Thinking+in+Bets+Annie+Duke" target="_blank" rel="noopener">Preview on Amazon ↗</a>
+                    </div>
+
+                    <!-- Book 2 -->
+                    <div class="book-card">
+                        <div class="book-cover-art">
+                            <svg width="60" height="75" viewBox="0 0 60 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="5" y="5" width="50" height="65" rx="2" fill="#FAF9F6" stroke="#1F1E1C" stroke-width="1.5"/>
+                                <path d="M15 50 L30 20 L45 50 Z" stroke="#1F1E1C" stroke-width="1.5" fill="none"/>
+                                <text x="26" y="42" font-family="Fira Code" font-size="10" fill="#1F1E1C">7</text>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>7 Powers</h4>
+                            <p class="author">Hamilton Helmer</p>
+                            <p class="desc">The fundamental mechanics of business strategy and structural competitive advantage.</p>
+                        </div>
+                        <a class="link" href="https://www.amazon.com/s?k=7+Powers+Hamilton+Helmer" target="_blank" rel="noopener">Preview on Amazon ↗</a>
+                    </div>
+
+                    <!-- Book 3 -->
+                    <div class="book-card">
+                        <div class="book-cover-art">
+                            <svg width="60" height="75" viewBox="0 0 60 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="5" y="5" width="50" height="65" rx="2" fill="#FAF9F6" stroke="#1F1E1C" stroke-width="1.5"/>
+                                <line x1="12" y1="18" x2="48" y2="18" stroke="#1F1E1C" stroke-width="2"/>
+                                <rect x="12" y="30" width="36" height="25" stroke="#B84A27" stroke-width="1.5" fill="none"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Good Strategy Bad Strategy</h4>
+                            <p class="author">Richard Rumelt</p>
+                            <p class="desc">Cutting through corporate fluff to isolate the core kernel of actionable strategy.</p>
+                        </div>
+                        <a class="link" href="https://www.amazon.com/s?k=Good+Strategy+Bad+Strategy+Richard+Rumelt" target="_blank" rel="noopener">Preview on Amazon ↗</a>
+                    </div>
+
+                    <!-- Book 4 -->
+                    <div class="book-card">
+                        <div class="book-cover-art">
+                            <svg width="60" height="75" viewBox="0 0 60 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="5" y="5" width="50" height="65" rx="2" fill="#FAF9F6" stroke="#1F1E1C" stroke-width="1.5"/>
+                                <circle cx="30" cy="30" r="12" stroke="#1F1E1C" stroke-width="1.5"/>
+                                <line x1="30" y1="42" x2="30" y2="60" stroke="#1F1E1C" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>High Output Management</h4>
+                            <p class="author">Andrew S. Grove</p>
+                            <p class="desc">The essential playbook for managerial leverage, delegation architecture, and operational output.</p>
+                        </div>
+                        <a class="link" href="https://www.amazon.com/s?k=High+Output+Management+Andrew+Grove" target="_blank" rel="noopener">Preview on Amazon ↗</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Act VI: Pre-Flight Executive Diagnostic Checklist -->
+        <section id="conclusion" class="alt">
+            <div class="wrap">
+                <p class="act">Act VI · Pre-Flight Strategic Audit</p>
+                <h2>Executive Readiness Master Checklist</h2>
+                <p class="sub">Run this diagnostic checklist before leading major corporate initiatives, presenting to board members, or setting annual strategy:</p>
+
+                <ul class="checklist" id="indexMasterChecklist">
+                    <li onclick="toggleCheck(this)">
+                        <span class="check-box" aria-hidden="true">✓</span>
+                        <span class="check-text"><strong>Organizational Game Diagnosed:</strong> Isolated whether the company environment is Chess, Poker, RTS, or Bureaucratic Defense?</span>
+                    </li>
+                    <li onclick="toggleCheck(this)">
+                        <span class="check-box" aria-hidden="true">✓</span>
+                        <span class="check-text"><strong>Frame Control Established:</strong> Re-framed boardroom presentations around financial payback and risk truncation?</span>
+                    </li>
+                    <li onclick="toggleCheck(this)">
+                        <span class="check-box" aria-hidden="true">✓</span>
+                        <span class="check-text"><strong>Probabilistic Bets (+EV) Calculated:</strong> Disentangled decision quality from outcome variance in team post-mortems?</span>
+                    </li>
+                    <li onclick="toggleCheck(this)">
+                        <span class="check-box" aria-hidden="true">✓</span>
+                        <span class="check-text"><strong>Strategic Bandwidth Protected:</strong> Shifted from tactical micromanagement to high-leverage macro allocation?</span>
+                    </li>
+                    <li onclick="toggleCheck(this)">
+                        <span class="check-box" aria-hidden="true">✓</span>
+                        <span class="check-text"><strong>Single-Owner RACI Locked:</strong> Exactly ONE Accountable owner assigned per deliverable across cross-functional initiatives?</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="wrap">
+            <p>Strategic Leadership &amp; Executive Playbook © 2026. Master Systems Architecture.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        function toggleCheck(el) {
+            el.classList.toggle('checked');
+        }
+    </script>
+</body>
+
+</html>
